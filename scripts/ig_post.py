@@ -55,7 +55,7 @@ def build_caption(acc, cur):
                  "👉 スワイプで 正解・全文訳・解説",
                  f"同じ形式の問題を全{total}問、無料で公開しています(プロフィールのリンクから)。"]
     else:
-        body = cur["posts"][0].rstrip()
+        body = cur.get("ig_text", cur["posts"][0]).rstrip()
         body = re.sub(r"\n+#\S+\s*$", "", body)  # Threads 用の単独タグを外す
         lines = [body, "",
                  "👉 スワイプで 1語ずつ例文つき",
