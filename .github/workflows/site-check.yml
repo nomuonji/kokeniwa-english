@@ -24,3 +24,14 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_training_growth.py'
       - name: Build static site and check links
         run: python site/build_site.py
+
+      - name: Inspect actual cursive entry and archive only its public preview files
+        if: github.event_name == 'pull_request' && hashFiles('content/blog/cursive-connections.md') != ''
+        run: python scripts/check-cursive-entry.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && hashFiles('content/blog/cursive-connections.md') != ''
+        with:
+          name: cursive-entry-review
+          path: /tmp/cursive-entry-review/
+          retention-days: 7
+          if-no-files-found: error
