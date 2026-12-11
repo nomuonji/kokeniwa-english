@@ -78,6 +78,14 @@ def build_referral(kind, meta):
     """
     if kind == "training":
         url = f"{PAGES_BASE}/training/{meta['slug']}/#w{meta['first_id']}"
+        answer = meta.get("quiz_answer")
+        if meta.get("format_variant") == "quiz" and answer:
+            body = f"前回のクイズの答え：{answer['word']} = {answer['meaning']}"
+            if answer.get("example_ja"):
+                body += "\n例文の意味：" + answer["example_ja"]
+            body += "\n\n同じ表現を例文付きの無料単語帳で復習できます。\n" + url
+            if len(body) <= 500:
+                return body
         return _word_referral(url, meta["words"], meta["total"])
     if kind == "vocab":
         url = f"{PAGES_BASE}/vocab/{meta['set']}/#w{meta['first_id']}"

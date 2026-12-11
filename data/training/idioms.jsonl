@@ -23,3 +23,78 @@
 {"id":23,"word":"raise a red flag","meaning":"危険信号を示す","example":"That inconsistency raises a red flag.","example_ja":"その矛盾は危険信号だ。","tag":"idioms"}
 {"id":24,"word":"long story short","meaning":"端的に言うと","example":"Long story short, it worked.","example_ja":"端的に言うと、うまくいった。","tag":"idioms"}
 {"id":25,"word":"bottom line","meaning":"結論/要点","example":"The bottom line is we’re late.","example_ja":"結論として、私たちは遅れている。","tag":"idioms"}
+{"id":26,"word":"break the ice","meaning":"緊張をほぐす、会話のきっかけを作る","example":"A silly question about breakfast broke the ice at the workshop.","example_ja":"研修で朝食についてのくだらない質問が場の緊張をほぐした。","tag":"idioms"}
+{"id":27,"word":"get cold feet","meaning":"怖気づく、直前になって不安になる","example":"Nina got cold feet just before her first open-mic performance.","example_ja":"ニナは初めてのオープンマイク出演の直前に怖気づいた。","tag":"idioms"}
+{"id":28,"word":"hit the nail on the head","meaning":"的を射る","example":"Your comment about the missing deadline hit the nail on the head.","example_ja":"締め切りが明記されていないというあなたの指摘は的を射ていた。","tag":"idioms"}
+{"id":29,"word":"read between the lines","meaning":"行間を読む","example":"Read between the lines and you'll notice that the invitation is rather reluctant.","example_ja":"行間を読むと、その招待があまり乗り気ではないことに気づくよ。","tag":"idioms"}
+{"id":30,"word":"beat around the bush","meaning":"遠回しに言う、要点を避ける","example":"Stop beating around the bush and tell me which room you booked.","example_ja":"遠回しに言わず、どの部屋を予約したのか教えて。","tag":"idioms"}
+{"id":31,"word":"spill the beans","meaning":"秘密をうっかり明かす","example":"Leo spilled the beans about the surprise picnic while washing dishes.","example_ja":"レオは皿洗いをしながらサプライズのピクニックについて秘密を漏らした。","tag":"idioms"}
+{"id":32,"word":"let the cat out of the bag","meaning":"秘密を漏らす","example":"The printed receipt let the cat out of the bag before the gift was wrapped.","example_ja":"プレゼントを包む前に、印刷されたレシートで秘密がばれた。","tag":"idioms"}
+{"id":33,"word":"bite the bullet","meaning":"嫌でも覚悟を決めてやる","example":"I bit the bullet and called the plumber instead of trying another quick fix.","example_ja":"応急処置をもう一度試す代わりに、覚悟を決めて配管工に電話した。","tag":"idioms"}
+{"id":34,"word":"face the music","meaning":"自分の行為の結果を受け止める","example":"After ignoring three reminders, he finally had to face the music.","example_ja":"三度の注意を無視した末、彼はついにその結果を受け止めなければならなかった。","tag":"idioms"}
+{"id":35,"word":"pull one's weight","meaning":"自分の分の責任を果たす","example":"Everyone needs to pull their weight if we're going to finish the mural today.","example_ja":"今日中に壁画を完成させるなら、全員が自分の分をきちんとやる必要がある。","tag":"idioms"}
+{"id":36,"word":"a blessing in disguise","meaning":"一見不運だが実は幸運なこと","example":"Missing the bus was a blessing in disguise; I found a quiet bakery nearby.","example_ja":"バスに乗り遅れたのは結果的に幸運だった。近くに静かなパン屋を見つけたのだ。","tag":"idioms"}
+{"id":37,"word":"a piece of cake","meaning":"とても簡単なこと","example":"Assembling the lamp was a piece of cake once we found the right screws.","example_ja":"適切なネジが見つかると、ランプの組み立てはとても簡単だった。","tag":"idioms"}
+{"id":38,"word":"under the weather","meaning":"体調がすぐれない","example":"I'm feeling a little under the weather, so I'll skip tonight's rehearsal.","example_ja":"少し体調がすぐれないので、今夜のリハーサルは休むね。","tag":"idioms"}
+{"id":39,"word":"on cloud nine","meaning":"有頂天で、非常に幸せで","example":"She was on cloud nine after seeing her pottery in the shop window.","example_ja":"彼女は自分の陶芸作品が店頭に並んでいるのを見て有頂天だった。","tag":"idioms"}
+{"id":40,"word":"over the moon","meaning":"大喜びして","example":"My nephew was over the moon when his paper boat survived the race.","example_ja":"おいは紙の船がレースで沈まずに済んで大喜びだった。","tag":"idioms"}
+{"id":41,"word":"in hot water","meaning":"困った立場にある","example":"The volunteer was in hot water for lending out the only spare key.","example_ja":"そのボランティアは唯一の予備鍵を貸してしまい、困った立場になった。","tag":"idioms"}
+{"id":42,"word":"on the same page","meaning":"認識が一致している","example":"Let's check that we're on the same page about the delivery date.","example_ja":"納品日について認識が一致しているか確認しよう。","tag":"idioms"}
+{"id":43,"word":"on the fence","meaning":"決めかねている","example":"I'm still on the fence about joining the evening course.","example_ja":"夜間講座に参加するか、まだ決めかねている。","tag":"idioms"}
+{"id":44,"word":"out of the blue","meaning":"突然、思いがけず","example":"An old classmate sent me a postcard out of the blue.","example_ja":"昔の同級生が突然はがきを送ってきた。","tag":"idioms"}
+{"id":45,"word":"once in a blue moon","meaning":"めったに〜しない、ごくまれに","example":"We order a whole cake once in a blue moon.","example_ja":"私たちがホールケーキを注文するのはごくまれだ。","tag":"idioms"}
+{"id":46,"word":"through thick and thin","meaning":"良い時も悪い時も","example":"The two friends supported each other through thick and thin.","example_ja":"二人の友人は良い時も悪い時も支え合った。","tag":"idioms"}
+{"id":47,"word":"against the clock","meaning":"時間との闘いで","example":"The crew worked against the clock to repair the stage before sunset.","example_ja":"作業員たちは日没前に舞台を修理しようと時間と闘った。","tag":"idioms"}
+{"id":48,"word":"down to earth","meaning":"気取らない、現実的な","example":"Despite her success, the designer is remarkably down to earth.","example_ja":"成功しているにもかかわらず、そのデザイナーは驚くほど気取らない。","tag":"idioms"}
+{"id":49,"word":"up in the air","meaning":"未定で","example":"Our plans for the weekend are still up in the air.","example_ja":"週末の予定はまだ決まっていない。","tag":"idioms"}
+{"id":50,"word":"in the long run","meaning":"長い目で見ると","example":"Buying a repairable chair may save money in the long run.","example_ja":"修理できる椅子を買う方が長い目で見ると節約になるかもしれない。","tag":"idioms"}
+{"id":51,"word":"in a nutshell","meaning":"手短に言えば","example":"In a nutshell, the new system saves time but needs better instructions.","example_ja":"手短に言えば、新しい仕組みは時間を節約できるが、説明を改善する必要がある。","tag":"idioms"}
+{"id":52,"word":"by the book","meaning":"規則どおりに","example":"The librarian handled the damaged book by the book.","example_ja":"図書館員は破損した本を規則どおりに処理した。","tag":"idioms"}
+{"id":53,"word":"off the beaten track","meaning":"人があまり行かない場所に","example":"We found a small museum off the beaten track.","example_ja":"私たちはあまり人が訪れない場所に小さな博物館を見つけた。","tag":"idioms"}
+{"id":54,"word":"at the drop of a hat","meaning":"すぐに、ためらわず","example":"He'll lend you his bicycle at the drop of a hat.","example_ja":"彼はためらわずに自転車を貸してくれるよ。","tag":"idioms"}
+{"id":55,"word":"on thin ice","meaning":"危うい立場にある","example":"You're on thin ice if you miss another rehearsal without notice.","example_ja":"もう一度無断でリハーサルを休むと、危うい立場になるよ。","tag":"idioms"}
+{"id":56,"word":"in the driver's seat","meaning":"主導権を握って","example":"With two offers on the table, she was in the driver's seat.","example_ja":"二つの提案を受けて、彼女は主導権を握っていた。","tag":"idioms"}
+{"id":57,"word":"back to square one","meaning":"振り出しに戻って","example":"The prototype broke during the test, so we're back to square one.","example_ja":"試験中に試作品が壊れたので、振り出しに戻った。","tag":"idioms"}
+{"id":58,"word":"a shot in the dark","meaning":"当てずっぽうの試み","example":"My guess at the old photograph's date was a shot in the dark.","example_ja":"古い写真の撮影年についての私の推測は当てずっぽうだった。","tag":"idioms"}
+{"id":59,"word":"the tip of the iceberg","meaning":"氷山の一角","example":"The leaking pipe was only the tip of the iceberg in that building.","example_ja":"水漏れする配管はその建物の問題の氷山の一角にすぎなかった。","tag":"idioms"}
+{"id":60,"word":"a drop in the bucket","meaning":"全体に比べてごくわずかな量","example":"One repaired bench is a drop in the bucket compared with the park's needs.","example_ja":"修理したベンチ一つでは、公園全体に必要な整備に比べてごくわずかだ。","tag":"idioms"}
+{"id":61,"word":"the last straw","meaning":"我慢の限界を超えさせる最後の出来事","example":"The third canceled appointment was the last straw.","example_ja":"三度目の予約取り消しで、とうとう我慢の限界に達した。","tag":"idioms"}
+{"id":62,"word":"a silver lining","meaning":"悪い状況の中の希望や良い面","example":"The delayed train had a silver lining: we finished our conversation.","example_ja":"電車の遅れにも良い面があった。私たちは最後まで話ができた。","tag":"idioms"}
+{"id":63,"word":"a double-edged sword","meaning":"両刃の剣","example":"A flexible deadline can be a double-edged sword for a small team.","example_ja":"柔軟な締め切りは、小さなチームにとって両刃の剣になり得る。","tag":"idioms"}
+{"id":64,"word":"a wake-up call","meaning":"問題に気づかせる警告","example":"The first customer complaint was a wake-up call for the café.","example_ja":"最初の客からの苦情は、そのカフェにとって問題に気づくきっかけだった。","tag":"idioms"}
+{"id":65,"word":"the ball is in your court","meaning":"次はあなたが行動・判断する番だ","example":"I've sent both options, so the ball is in your court.","example_ja":"二つの案を送ったので、次はあなたが判断する番だ。","tag":"idioms"}
+{"id":66,"word":"a taste of one's own medicine","meaning":"自分がしたことと同じ仕打ちを受けること","example":"The habitual interrupter got a taste of his own medicine at the meeting.","example_ja":"いつも人の話を遮る彼は、会議で同じ仕打ちを受けた。","tag":"idioms"}
+{"id":67,"word":"a tough nut to crack","meaning":"解決・理解するのが難しいもの","example":"Finding the cause of that intermittent noise was a tough nut to crack.","example_ja":"その断続的な音の原因を突き止めるのは難題だった。","tag":"idioms"}
+{"id":68,"word":"a fish out of water","meaning":"場違いで居心地の悪い人","example":"I felt like a fish out of water at the formal dinner.","example_ja":"格式ばった夕食会で、私は場違いな気がした。","tag":"idioms"}
+{"id":69,"word":"a needle in a haystack","meaning":"見つけるのが極めて難しいもの","example":"Finding one unmarked button in those boxes was like looking for a needle in a haystack.","example_ja":"あの箱の中から目印のないボタン一つを探すのは至難の業だった。","tag":"idioms"}
+{"id":70,"word":"an uphill battle","meaning":"困難な闘い","example":"Convincing the committee to replace the old sign was an uphill battle.","example_ja":"委員会を説得して古い看板を取り替えるのは困難だった。","tag":"idioms"}
+{"id":71,"word":"a breath of fresh air","meaning":"新鮮で好ましい変化","example":"The new instructor's relaxed style was a breath of fresh air.","example_ja":"新しい講師の気楽な指導スタイルは新鮮だった。","tag":"idioms"}
+{"id":72,"word":"a storm in a teacup","meaning":"些細なことをめぐる大騒ぎ（主に英）","example":"The argument over the tablecloth was a storm in a teacup.","example_ja":"テーブルクロスをめぐる口論は、些細なことについての大騒ぎだった。","tag":"idioms"}
+{"id":73,"word":"a wild goose chase","meaning":"無駄な探索","example":"The wrong street number sent us on a wild goose chase.","example_ja":"番地が間違っていたせいで、私たちは無駄に探し回った。","tag":"idioms"}
+{"id":74,"word":"a long shot","meaning":"成功する見込みの薄い試み","example":"Getting a same-day appointment is a long shot, but I'll ask.","example_ja":"当日予約が取れる見込みは薄いけれど、聞いてみるよ。","tag":"idioms"}
+{"id":75,"word":"a red herring","meaning":"注意をそらす紛らわしい手掛かり","example":"The unusual label turned out to be a red herring in the puzzle.","example_ja":"その変わったラベルは、パズルでは注意をそらすだけの手掛かりだった。","tag":"idioms"}
+{"id":76,"word":"burn bridges","meaning":"関係を壊して戻れなくする","example":"You can decline the offer without burning bridges.","example_ja":"関係を壊さずにその申し出を断ることもできる。","tag":"idioms"}
+{"id":77,"word":"cut corners","meaning":"手間や費用を省いて質を落とす","example":"The repair failed because the contractor had cut corners.","example_ja":"業者が手抜きをしたため、修理はうまくいかなかった。","tag":"idioms"}
+{"id":78,"word":"go the extra mile","meaning":"期待以上の努力をする","example":"The clerk went the extra mile and located a replacement in another store.","example_ja":"店員は期待以上に対応し、別の店舗で交換品を見つけてくれた。","tag":"idioms"}
+{"id":79,"word":"jump the gun","meaning":"早まった行動をする","example":"We jumped the gun and printed the posters before the venue was confirmed.","example_ja":"会場が確定する前にポスターを印刷してしまい、早まったことをした。","tag":"idioms"}
+{"id":80,"word":"make ends meet","meaning":"収入の範囲内で生活する","example":"They took turns working weekends to make ends meet.","example_ja":"彼らは生活費をやりくりするために交代で週末も働いた。","tag":"idioms"}
+{"id":81,"word":"miss the boat","meaning":"好機を逃す","example":"I missed the boat on the discounted tickets by waiting until Friday.","example_ja":"金曜まで待っていたため、割引チケットを買う機会を逃した。","tag":"idioms"}
+{"id":82,"word":"move the goalposts","meaning":"途中で達成条件を変える","example":"The client kept moving the goalposts after each revision.","example_ja":"依頼主は修正のたびに達成条件を変え続けた。","tag":"idioms"}
+{"id":83,"word":"put all one's eggs in one basket","meaning":"一つの選択肢にすべてを賭ける","example":"Don't put all your eggs in one basket when applying for grants.","example_ja":"助成金に応募するときは、一つの選択肢にすべてを賭けない方がいい。","tag":"idioms"}
+{"id":84,"word":"rock the boat","meaning":"波風を立てる","example":"Nobody wanted to rock the boat by questioning the seating plan.","example_ja":"座席の配置に疑問を呈して波風を立てたい人はいなかった。","tag":"idioms"}
+{"id":85,"word":"see eye to eye","meaning":"意見が一致する","example":"We don't see eye to eye on how to use the empty room.","example_ja":"空き部屋の使い方について私たちの意見は一致しない。","tag":"idioms"}
+{"id":86,"word":"sit tight","meaning":"その場で待つ、じっと待つ","example":"Sit tight while I check whether the hall is open.","example_ja":"ホールが開いているか確認する間、そこで待っていて。","tag":"idioms"}
+{"id":87,"word":"steal someone's thunder","meaning":"人の見せ場や手柄を奪う","example":"Please don't steal Maya's thunder by announcing her news for her.","example_ja":"マヤの知らせを先に発表して、彼女の見せ場を奪わないで。","tag":"idioms"}
+{"id":88,"word":"take a rain check","meaning":"今回は断り、またの機会にする","example":"Can I take a rain check on lunch? My train is about to leave.","example_ja":"ランチはまた今度でもいい？ もうすぐ電車が出るんだ。","tag":"idioms"}
+{"id":89,"word":"take it with a grain of salt","meaning":"話をうのみにしない","example":"Take that anonymous review with a grain of salt.","example_ja":"その匿名レビューをうのみにしないで。","tag":"idioms"}
+{"id":90,"word":"take the plunge","meaning":"思い切って踏み出す","example":"After months of practice, she took the plunge and entered the contest.","example_ja":"数か月の練習の末、彼女は思い切ってコンテストに応募した。","tag":"idioms"}
+{"id":91,"word":"throw in the towel","meaning":"諦める、降参する","example":"We weren't ready to throw in the towel after one failed rehearsal.","example_ja":"一度リハーサルに失敗しただけで、諦める気にはならなかった。","tag":"idioms"}
+{"id":92,"word":"turn a blind eye","meaning":"見て見ぬふりをする","example":"The supervisor refused to turn a blind eye to the blocked exit.","example_ja":"監督者は塞がれた非常口を見て見ぬふりすることを拒んだ。","tag":"idioms"}
+{"id":93,"word":"twist someone's arm","meaning":"強く説得する、無理に承諾させる","example":"I didn't have to twist her arm to get her to join the chess club.","example_ja":"彼女をチェスクラブに誘うのに、無理に説得する必要はなかった。","tag":"idioms"}
+{"id":94,"word":"wear many hats","meaning":"いくつもの役割を担う","example":"At the community radio station, volunteers wear many hats.","example_ja":"地域ラジオ局ではボランティアがいくつもの役割を担う。","tag":"idioms"}
+{"id":95,"word":"keep an eye on","meaning":"注意して見守る","example":"Could you keep an eye on the soup while I set the table?","example_ja":"食卓を整える間、スープを見ていてくれる？","tag":"idioms"}
+{"id":96,"word":"keep a straight face","meaning":"笑わず真顔を保つ","example":"It was hard to keep a straight face when the puppet fell over.","example_ja":"人形が倒れたとき、笑わずにいるのは難しかった。","tag":"idioms"}
+{"id":97,"word":"draw the line","meaning":"許容範囲に一線を引く","example":"I'm happy to help, but I draw the line at doing your entire project.","example_ja":"手伝うのは構わないけれど、あなたの課題を丸ごとやるのは無理だ。","tag":"idioms"}
+{"id":98,"word":"get the hang of","meaning":"コツをつかむ","example":"After three attempts, I got the hang of folding the paper box.","example_ja":"三回試した後、紙の箱を折るコツをつかんだ。","tag":"idioms"}
+{"id":99,"word":"give someone the benefit of the doubt","meaning":"疑わしいときに相手を好意的に解釈する","example":"I gave him the benefit of the doubt when he arrived late without a message.","example_ja":"連絡なしで彼が遅刻したとき、私はひとまず悪意はないと考えた。","tag":"idioms"}
+{"id":100,"word":"leave no stone unturned","meaning":"あらゆる手を尽くす","example":"The organizers left no stone unturned in their search for the missing costume.","example_ja":"主催者はなくなった衣装を探すため、あらゆる手を尽くした。","tag":"idioms"}

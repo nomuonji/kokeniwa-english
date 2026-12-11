@@ -20,5 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Compile site Python
         run: python -m compileall -q site
+      - name: Offline training regression tests
+        run: python -m unittest discover -s tests -p 'test_training_growth.py'
       - name: Build static site and check links
         run: python site/build_site.py

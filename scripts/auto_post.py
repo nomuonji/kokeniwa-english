@@ -20,6 +20,7 @@
   ACCOUNTS="uscpa,legal"  : (任意)対象アカウントを限定
   REFRESH_BEFORE_DAYS=10  : (任意)期限が何日以内でリフレッシュするか
 """
+import copy
 import datetime as dt
 import os
 import sys
@@ -50,9 +51,8 @@ def training_pick(acc):
     acc に rotation / rot_index / cursors(カテゴリ別・語インデックス) を持つ。
     未設定なら既定値で初期化する。
     """
-    rotation = acc.get("rotation") or list(ftp.ROTATION)
+    rotation, rot = ftp.resolve_rotation(acc)
     acc["rotation"] = rotation
-    rot = int(acc.get("rot_index", 0)) % len(rotation)
     cat = rotation[rot]
     words = ftp.load_words(cat)
     cursors = acc.setdefault("cursors", {})
@@ -61,15 +61,26 @@ def training_pick(acc):
     # 前進
     cursors[cat] = (cur + ftp.WORDS_PER_POST) % len(words)
     acc["rot_index"] = (rot + 1) % len(rotation)
-    text = ftp.build_post(cat, rows)
+    variant = ftp.choose_variant(acc, cat)
+    control = ftp.build_post(cat, rows)
+    text = ftp.build_post(cat, rows, variant=variant)
+    if text == control:
+        variant = "control"  # 文字数などによるフォールバックを実績にも反映
+    if len(text) > THREADS_LIMIT:
+        raise ValueError("training post exceeds Threads limit")
     meta = {"slug": ftp.TRAINING[cat]["slug"], "first_id": rows[0]["id"],
-            "total": len(words), "words": [r["word"] for r in rows]}
+            "total": len(words), "words": [r["word"] for r in rows],
+            "format_variant": variant}
+    if variant == "quiz":
+        meta["quiz_answer"] = {"word": rows[0]["word"], "meaning": rows[0]["meaning"],
+                               "example_ja": rows[0].get("example_ja", "")}
     card_rows = [{"id": r["id"], "term": r["word"], "meaning": r["meaning"],
                   "example": r.get("example", ""), "example_sub": r.get("example_ja", ""),
                   "tag": ftp.TRAINING[cat]["title"]} for r in rows]
     return {"posts": [text], "kind": "training", "meta": meta, "rows": rows,
+            "ig_text": control,  # IGでは6語すべてを含む既存のカルーセルと揃える
             "card_rows": card_rows, "cover_title": f"{ftp.TRAINING[cat]['title']} {len(rows)}語",
-            "label": f"training:{cat} cursor={cur}/{len(words)}"}
+            "label": f"training:{cat} cursor={cur}/{len(words)} format={variant}"}
 
 
 def vocab_pick(content_key, acc):
@@ -175,7 +186,9 @@ def do_referral(name, acc):
 # ---- 1アカウントの処理 ----
 
 def post_account(name, acc):
-    cur = build_current(acc)
+    # training のカーソル/形式カウンタは投稿成功まで確定しない。
+    working = copy.deepcopy(acc) if acc["content"] == "training" else acc
+    cur = build_current(working)
     label = f"[{name}] {cur['label']}"
     if DRY_RUN:
         print(f"{label} (DRY_RUN 投稿せず)")
@@ -184,6 +197,8 @@ def post_account(name, acc):
             print("  " + p.replace("\n", "\n  "))
     else:
         ids = tc.post_thread(acc["user_id"], acc["token"], cur["posts"])
+        if working is not acc:
+            acc.update(working)
         print(f"{label} 投稿完了 media_ids={ids}")
         # 次回の誘導用に記録。root_id=親(先頭)、tail_id=ツリー末尾(誘導リプライのぶら下げ先)
         acc["last_post"] = {
