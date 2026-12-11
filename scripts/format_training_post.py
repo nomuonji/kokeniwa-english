@@ -26,8 +26,29 @@ TRAINING = {
     "eiken_pre1": {"slug": "eiken-pre1", "file": "eiken_pre1.jsonl", "title": "英検準1級 英単語", "hashtag": "#英検準1級"},
 }
 
-# 既定のローテーション順(news → drama → phrasal → idioms → eiken_pre1)
-ROTATION = ["news", "drama", "phrasal", "idioms", "eiken_pre1"]
+# 既存の均等配分から、反応が良いイディオムの比率を増やす比較運用。
+LEGACY_ROTATION = ["news", "drama", "phrasal", "idioms", "eiken_pre1"]
+ROTATION = ["idioms", "news", "phrasal", "idioms", "drama",
+            "idioms", "eiken_pre1", "phrasal", "idioms", "drama"]
+IDIOM_VARIANTS = ("control", "hook", "quiz")
+
+
+def resolve_rotation(acc):
+    """旧既定値のみ移行し、独自設定とカテゴリ別カーソルは維持する。"""
+    old = acc.get("rotation") or LEGACY_ROTATION
+    index = int(acc.get("rot_index", 0)) % len(old)
+    if old == LEGACY_ROTATION:
+        return list(ROTATION), ROTATION.index(old[index])
+    return list(old), index
+
+
+def choose_variant(acc, cat):
+    if cat != "idioms":
+        return "control"
+    counts = acc.setdefault("training_format_counts", {})
+    n = int(counts.get(cat, 0))
+    counts[cat] = n + 1
+    return IDIOM_VARIANTS[n % len(IDIOM_VARIANTS)]
 
 
 def load_words(cat):
@@ -47,14 +68,34 @@ def pick_chunk(words, cursor, size=WORDS_PER_POST):
     return [words[(cursor + i) % n] for i in range(size)]
 
 
-def build_post(cat, rows):
+def build_post(cat, rows, variant="control"):
     cfg = TRAINING[cat]
     first, last = rows[0]["id"], rows[-1]["id"]
     head = f"【{cfg['title']} No.{first}-{last}】"
     lines = [head, ""]
     lines += [f"・{r['word']} = {r['meaning']}" for r in rows]
     lines += ["", cfg["hashtag"]]
-    return "\n".join(lines)
+    control = "\n".join(lines)
+    if cat != "idioms" or variant == "control":
+        return control
+    if variant == "hook":
+        lines[0] = f"意味まで言える？ 英語のイディオム{len(rows)}選（No.{first}-{last}）"
+        lines.insert(-1, "毎日、英語表現を少しずつ。")
+    elif variant == "quiz":
+        # 最初の1語を例文付きの問いにし、残り5語は従来どおり。
+        # 原稿は一般英語データだけ。答えは既存の遅延リプライへ。
+        q = rows[0]
+        if not q.get("example"):
+            return control
+        lines = [f"この英語表現、どういう意味？（No.{first}-{last}）", "",
+                 q["example"], f"Q. {q['word']} の意味は？", "",
+                 "今日の残りのイディオム："]
+        lines += [f"・{r['word']} = {r['meaning']}" for r in rows[1:]]
+        lines += ["", "答えは次回の復習リプライで。", cfg["hashtag"]]
+    else:
+        raise ValueError(f"unknown training variant: {variant}")
+    text = "\n".join(lines)
+    return text if len(text) <= THREADS_LIMIT else control
 
 
 def main():
