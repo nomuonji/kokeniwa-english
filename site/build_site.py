@@ -306,6 +306,25 @@ def main():
     cfg["build_version"] = build_version()
     pages = build(cfg)
     broken = check_links(pages)
+    # Static book cards, unlike JS-rendered vocabulary anchors, must exist
+    # exactly once in the destination HTML. Also verify every paid-content
+    # mention from these learning pages has the corresponding destination.
+    books = pages.get("/books/", "")
+    for slug in ("uscpa", "legal", "reading"):
+        if books.count(f'id="book-{slug}"') != 1:
+            broken.append(f"/books/ -> missing or duplicate #book-{slug}")
+    for path, html in pages.items():
+        expected = None
+        if path in ("/vocab/uscpa/", "/vocab/legal/"):
+            expected = path.split("/")[2]
+        elif re.fullmatch(r"/reading/\d+/", path):
+            expected = "reading"
+        if expected and f'href="/books/#book-{expected}"' not in html:
+            broken.append(f"{path} -> missing matching book navigation")
+    for path, html in pages.items():
+        for slug in re.findall(r'href="/books/#book-([^"]+)"', html):
+            if books.count(f'id="book-{slug}"') != 1:
+                broken.append(f"{path} -> /books/#book-{slug}")
     print(f"generated {len(pages) + 1} pages -> {config.DIST_DIR}")  # +1 = 404.html
     if broken:
         print("BROKEN LINKS:")
