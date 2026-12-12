@@ -27,13 +27,22 @@
 
   // Local navigation history contains page titles/URLs only, never answers.
   var key = 'kokeniwa:last-practice';
+  // A resume link is internal navigation, not another social referral.
+  // Strip only campaign parameters, preserving the subject and card anchor.
+  function practiceResumePath(path) {
+    var url = new URL(path, location.origin);
+    Array.from(url.searchParams.keys()).forEach(function (name) {
+      if (/^utm_/i.test(name)) url.searchParams.delete(name);
+    });
+    return url.pathname + url.search + url.hash;
+  }
   function rememberPractice() {
     if (!/^\/(?:reading\/(?:\d+|articles\/[^/]+)|quiz\/\d+|vocab\/[^/]+|training\/[^/]+)\/$/.test(location.pathname)
         || location.pathname === '/vocab/adult/') return;
     var heading = document.querySelector('h1');
     var translated = document.querySelector('.reading-title-en');
     var title = !ja && translated ? translated.textContent : heading.textContent;
-    try { localStorage.setItem(key, JSON.stringify({ path: location.pathname + location.search + location.hash, title: title })); }
+    try { localStorage.setItem(key, JSON.stringify({ path: practiceResumePath(location.pathname + location.search + location.hash), title: title })); }
     catch (_) { /* Navigation works without storage. */ }
   }
   try {
@@ -43,7 +52,7 @@
           && !saved.path.startsWith('/vocab/adult/')) {
         var resume = node('aside', 'resume-study');
         var link = node('a', '', (ja ? '前回の学習を開く → ' : 'Continue your last practice → ') + saved.title);
-        link.href = saved.path;
+        link.href = practiceResumePath(saved.path);
         resume.append(link, node('small', '', ja ? '前回開いた学習ページ' : 'Your last practice page'));
         document.querySelector('.home-hero').after(resume);
       }
