@@ -312,5 +312,85 @@ class AllContentCursorCommitTest(unittest.TestCase):
                 self.assertEqual(acc["referral_receipts"], before["referral_receipts"])
 
 
+class ConfirmedPublicationCheckpointTests(unittest.TestCase):
+    def run_case(self, failure=None, dry=False):
+        import os
+        from contextlib import ExitStack
+        state = {"accounts": {"a": {"cursor": 0}, "b": {"cursor": 0}}}
+        events = []
+
+        def referral(name, acc):
+            if not dry:
+                acc["referral_receipts"] = [{"root_id": name, "status": "published"}]
+
+        def post(name, acc):
+            events.append(("post", name))
+            if failure == "post" and name == "a":
+                raise RuntimeError("root failed")
+            if not dry:
+                acc["cursor"] += 1
+                acc["last_post"] = {"root_id": name}
+            return {}
+
+        def ig(name, acc, cur):
+            events.append(("ig", name))
+            if not dry:
+                acc["instagram"] = {"last_error": "fixture"} if failure == "ig" and name == "a" else {"last_id": name}
+            if failure == "ig" and name == "a":
+                raise RuntimeError("ig failed")
+
+        def save(s):
+            events.append(("save", copy.deepcopy(s)))
+            if failure == "save":
+                raise RuntimeError("storage failed")
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.dict(os.environ, {"ACCOUNTS": ""}))
+            stack.enter_context(patch.object(ap, "DRY_RUN", dry))
+            stack.enter_context(patch.object(ap.gist_state, "load_state", return_value=state))
+            stack.enter_context(patch.object(ap.gist_state, "save_state", side_effect=save))
+            stack.enter_context(patch.object(ap, "do_referral", side_effect=referral))
+            stack.enter_context(patch.object(ap, "maybe_refresh", return_value=False))
+            stack.enter_context(patch.object(ap, "post_account", side_effect=post))
+            stack.enter_context(patch.object(ap, "post_instagram", side_effect=ig))
+            if failure == "save":
+                with self.assertRaisesRegex(RuntimeError, "storage failed"):
+                    ap.main()
+            elif failure:
+                with self.assertRaises(SystemExit) as error:
+                    ap.main()
+                self.assertEqual(error.exception.code, 1)
+            else:
+                ap.main()
+        return events
+
+    def test_confirmed_threads_checkpoint_before_ig_and_next_account(self):
+        events = self.run_case()
+        self.assertEqual([e[0] for e in events], ["post", "save", "ig", "save"] * 2)
+        self.assertEqual(events[1][1]["accounts"]["a"]["last_post"]["root_id"], "a")
+        self.assertEqual(events[1][1]["accounts"]["b"]["cursor"], 0)
+        self.assertEqual(events[3][1]["accounts"]["a"]["instagram"]["last_id"], "a")
+
+    def test_save_failure_prevents_further_publication(self):
+        events = self.run_case("save")
+        self.assertEqual([e[0] for e in events], ["post", "save"])
+
+    def test_referral_survives_root_failure_and_other_account_continues(self):
+        events = self.run_case("post")
+        self.assertEqual([e[0] for e in events], ["post", "save", "post", "save", "ig", "save"])
+        self.assertEqual(events[1][1]["accounts"]["a"]["cursor"], 0)
+        self.assertEqual(events[1][1]["accounts"]["a"]["referral_receipts"][0]["status"], "published")
+
+    def test_ig_failure_preserves_threads_receipt(self):
+        events = self.run_case("ig")
+        self.assertEqual(events[1][1]["accounts"]["a"]["last_post"]["root_id"], "a")
+        self.assertEqual(events[3][1]["accounts"]["a"]["instagram"]["last_error"], "fixture")
+        self.assertEqual(events[4], ("post", "b"))
+
+    def test_dry_run_never_writes(self):
+        events = self.run_case(dry=True)
+        self.assertNotIn("save", [e[0] for e in events])
+
+
 if __name__ == "__main__":
     unittest.main()
