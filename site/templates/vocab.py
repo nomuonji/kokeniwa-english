@@ -123,6 +123,11 @@ def render_trainer(cfg, set_key, by_subject):
   <p class="lead">読み込み中…</p>
   <noscript>このフラッシュカードはJavaScriptが必要です。</noscript>
 </div>
+<section class="note-box" aria-label="次の学習">
+  <strong>単語の意味を覚えたら、文の中で使われる形も確認。</strong>
+  <p>無料カードは見出し語と定訳の復習用です。例文と和訳を含む同じ単語帳はKindle版で確認できます。</p>
+  <p><a href="/books/#book-{esc(set_key)}">{esc(vset["title"])}の例文付き教材を見る →</a></p>
+</section>
 {sns_html}
 """
     return layout.page(

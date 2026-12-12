@@ -392,5 +392,22 @@ class ConfirmedPublicationCheckpointTests(unittest.TestCase):
         self.assertNotIn("save", [e[0] for e in events])
 
 
+class NextStudyLinkTests(unittest.TestCase):
+    def test_specialty_cards_link_to_the_matching_existing_book(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "site"))
+        from lib import config
+        from templates import vocab
+        cfg = config.load_config()
+        cfg["build_version"] = "offline-test"
+        for key in ("uscpa", "legal"):
+            with self.subTest(key=key):
+                html = vocab.render_trainer(cfg, key, {})
+                next_step = html.split('aria-label="次の学習"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'href="/books/#book-{key}"', next_step)
+                self.assertIn("例文と和訳", next_step)
+                self.assertGreater(html.index('aria-label="次の学習"'), html.index('id="vocab-app"'))
+                self.assertNotIn("/kindle/", next_step)
+
+
 if __name__ == "__main__":
     unittest.main()
