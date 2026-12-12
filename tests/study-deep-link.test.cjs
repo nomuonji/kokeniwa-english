@@ -45,3 +45,17 @@ assert.deepEqual(normal.visible(),['w727']);
 const invalid=run({hash:'#w99999',state:{query:'word 727',limit:48}});
 assert.deepEqual(invalid.visible(),['w727']);
 console.log('Study deep-link batch visibility: late anchors, boundary, wrap, search and invalid anchor passed');
+
+const pathStart = source.indexOf('  function practiceResumePath(');
+const pathEnd = source.indexOf('  function rememberPractice(', pathStart);
+assert.ok(pathStart >= 0 && pathEnd > pathStart);
+const resumeContext = {URL, location:{origin:'https://en.kokeniwa.net'}};
+const resume = vm.runInNewContext(source.slice(pathStart,pathEnd)+'\npracticeResumePath;',resumeContext);
+assert.equal(resume('/vocab/uscpa/?utm_source=threads&utm_medium=social&subject=far&utm_content=hook-w727#w727'),'/vocab/uscpa/?subject=far#w727');
+assert.equal(resume('/vocab/n3/?UTM_SOURCE=threads&utm_campaign=a&utm_campaign=b#w727'),'/vocab/n3/#w727');
+assert.equal(resume('/reading/29/'),'/reading/29/');
+assert.equal(resume('/training/idioms/?subject=far#w44'),'/training/idioms/?subject=far#w44');
+// Both the write path and old stored entries must be sanitized.
+assert.ok(source.includes('path: practiceResumePath(location.pathname + location.search + location.hash)'));
+assert.ok(source.includes('link.href = practiceResumePath(saved.path);'));
+console.log('Study resume removes attribution parameters without losing lesson destination');
