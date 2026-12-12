@@ -115,7 +115,7 @@ def render_trainer(cfg, set_key, by_subject):
     content = f"""
 <h1>{esc(vset["title"])}フラッシュカード</h1>
 <p class="lead">全{total}語を科目ごとに学べます。表示中の科目から検索し、カードをめくって意味を確認。
-最初は48語ずつ表示します。例文は<a href="/books/">Kindle版</a>に収録しています。</p>
+最初は48語ずつ表示します。例文は<a href="/books/#book-{esc(set_key)}">{esc(vset["title"])}のKindle版</a>に収録しています。</p>
 <div id="vocab-app"
      data-src="/static/data/{set_key}.json"
      data-set="{set_key}"
