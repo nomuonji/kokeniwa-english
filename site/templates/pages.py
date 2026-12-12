@@ -432,7 +432,7 @@ def _book_card(b):
         status = '<p class="book-status">現在Amazonで審査中です。公開までしばらくお待ちください。</p>'
     path, label = b["site_link"]
     return f"""
-<article class="book-card">
+<article class="book-card" id="book-{esc(b["slug"])}">
   <div class="book-cover">
     <img src="{esc(b["cover"])}" alt="{esc(b["title"])} の表紙"
          width="500" height="800" loading="lazy">
