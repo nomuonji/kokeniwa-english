@@ -112,7 +112,7 @@ def _answer_panel_body(p):
 <p>{esc(p["translation_ja"])}</p>
 <div class="note-box">
 <p>📘 この英文の<strong>詳しい解説</strong>は、Kindle版
-『英文解釈トレーニング200問』に収録しています。</p>
+<a href="/books/#book-reading">『英文解釈トレーニング200問』</a>に収録しています。</p>
 </div>
 """
 
