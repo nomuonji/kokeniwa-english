@@ -1,0 +1,18 @@
+name: Referral attribution test
+on:
+  pull_request:
+    paths:
+      - 'scripts/format_referral.py'
+      - 'scripts/test_referral_attribution.py'
+      - '.github/workflows/referral-attribution-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p test_referral_attribution.py
