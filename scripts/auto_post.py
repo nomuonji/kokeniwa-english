@@ -188,8 +188,8 @@ def do_referral(name, acc):
 # ---- 1アカウントの処理 ----
 
 def post_account(name, acc):
-    # training のカーソル/形式カウンタは投稿成功まで確定しない。
-    working = copy.deepcopy(acc) if acc["content"] == "training" else acc
+    # 全教材のカーソル・形式カウンタは投稿成功まで確定しない。
+    working = copy.deepcopy(acc)
     cur = build_current(working)
     label = f"[{name}] {cur['label']}"
     if DRY_RUN:
@@ -199,8 +199,7 @@ def post_account(name, acc):
             print("  " + p.replace("\n", "\n  "))
     else:
         ids = tc.post_thread(acc["user_id"], acc["token"], cur["posts"])
-        if working is not acc:
-            acc.update(working)
+        acc.update(working)
         print(f"{label} 投稿完了 media_ids={ids}")
         # 次回の誘導用に記録。root_id=親(先頭)、tail_id=ツリー末尾(誘導リプライのぶら下げ先)
         acc["last_post"] = {
