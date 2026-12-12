@@ -398,6 +398,7 @@ class NextStudyLinkTests(unittest.TestCase):
         from lib import config
         from templates import vocab
         cfg = config.load_config()
+        cfg["build_version"] = "offline-test"
         for key in ("uscpa", "legal"):
             with self.subTest(key=key):
                 html = vocab.render_trainer(cfg, key, {})
