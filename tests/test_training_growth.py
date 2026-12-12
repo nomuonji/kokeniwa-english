@@ -279,5 +279,38 @@ class ThreadsBookClicksTest(unittest.TestCase):
         self.assertEqual(result["status"], "api_error")
 
 
+class AllContentCursorCommitTest(unittest.TestCase):
+    def test_failed_nontraining_post_preserves_cursor_and_referral_receipt(self):
+        for kind in ("uscpa", "legal", "reading"):
+            with self.subTest(kind=kind):
+                acc = {"content": kind, "cursor": 0, "user_id": "test-user",
+                       "token": "fixture", "last_post": {"root_id": "previous", "replied": True},
+                       "referral_receipts": [{"root_id": "previous", "status": "published"}]}
+                before = copy.deepcopy(acc)
+                expected = copy.deepcopy(acc)
+                picked = ap.build_current(expected)
+                with patch.object(ap, "DRY_RUN", False), patch.object(
+                    ap.tc, "post_thread", side_effect=RuntimeError("offline failure")
+                ):
+                    with self.assertRaises(RuntimeError):
+                        ap.post_account(kind, acc)
+                self.assertEqual(acc, before)
+                with patch.object(ap, "DRY_RUN", True), patch.object(ap.tc, "post_thread") as post:
+                    ap.post_account(kind, acc)
+                    post.assert_not_called()
+                self.assertEqual(acc, before)
+                ids = [f"posted-{i}" for i in range(len(picked["posts"]))]
+                with patch.object(ap, "DRY_RUN", False), patch.object(
+                    ap.tc, "post_thread", return_value=ids
+                ) as post:
+                    ap.post_account(kind, acc)
+                    self.assertEqual(post.call_args.args[2], picked["posts"])
+                self.assertEqual(acc["cursor"], expected["cursor"])
+                self.assertEqual(acc["last_post"]["root_id"], ids[0])
+                self.assertEqual(acc["last_post"]["tail_id"], ids[-1])
+                self.assertFalse(acc["last_post"]["replied"])
+                self.assertEqual(acc["referral_receipts"], before["referral_receipts"])
+
+
 if __name__ == "__main__":
     unittest.main()
