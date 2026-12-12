@@ -124,6 +124,81 @@ def ga4_report(token, property_id, start, end, dimensions, metrics, limit=100):
     return out
 
 
+THREADS_CAMPAIGN_PREFIX = "kokeniwa_en_"
+
+# Threads attribution was introduced on 2026-12-12 (MY-47).
+THREADS_UTM_START = "2026-12-12"
+THREADS_REPORT_LIMIT = 10000
+
+
+def ga4_threads_report(token, property_id, start, end):
+    """Read session attribution, not clicks, purchases or experimental effects."""
+    start = max(start, THREADS_UTM_START)
+    result = {"start": start, "end": end, "status": "before_rollout",
+              "rows": [], "by_format": [], "limitations": []}
+    if start > end:
+        return result
+
+    dimensions = ["sessionManualCampaignName", "sessionManualAdContent"]
+    def match(field, value, kind="EXACT"):
+        return {"filter": {"fieldName": field, "stringFilter": {
+            "matchType": kind, "value": value, "caseSensitive": True}}}
+
+    payload = {
+        "dateRanges": [{"startDate": start, "endDate": end}],
+        "dimensions": [{"name": d} for d in dimensions],
+        "metrics": [{"name": "sessions"}],
+        "dimensionFilter": {"andGroup": {"expressions": [
+            match("sessionManualSource", "threads"),
+            match("sessionManualMedium", "social"),
+            match("sessionManualCampaignName", THREADS_CAMPAIGN_PREFIX, "BEGINS_WITH"),
+        ]}},
+        "limit": THREADS_REPORT_LIMIT,
+        "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}],
+    }
+    try:
+        res = post(f"{GA4_API}/properties/{property_id}:runReport", token, payload)
+    except (SystemExit, urllib.error.URLError, TimeoutError):
+        result["status"] = "api_error"
+        return result
+
+    metadata = res.get("metadata") or {}
+    raw = res.get("rows") or []
+    limits = result["limitations"]
+    if metadata.get("subjectToThresholding"):
+        limits.append("thresholding")
+    if metadata.get("dataLossFromOtherRow"):
+        limits.append("other_row_data_loss")
+    if metadata.get("samplingMetadatas"):
+        limits.append("sampling")
+    if res.get("rowCount", len(raw)) > len(raw):
+        limits.append("truncated")
+    totals = {}
+    for row in raw:
+        try:
+            campaign, content = [v["value"] for v in row["dimensionValues"]]
+            sessions = int(row["metricValues"][0]["value"])
+            variant, sep, item = content.partition("-")
+            if (not campaign.startswith(THREADS_CAMPAIGN_PREFIX)
+                    or variant not in ("control", "hook", "quiz", "legacy")
+                    or not sep or not item or item == "(other)" or sessions < 0):
+                raise ValueError("unexpected attribution")
+        except (KeyError, TypeError, ValueError, IndexError):
+            if "unclassified_row" not in limits:
+                limits.append("unclassified_row")
+            continue
+        result["rows"].append({"campaign": campaign, "content": content,
+                               "format": variant, "sessions": sessions})
+        key = (campaign, variant)
+        totals[key] = totals.get(key, 0) + sessions
+    result["status"] = "partial" if limits else ("observed" if result["rows"] else "no_rows")
+    result["by_format"] = [
+        {"campaign": campaign, "format": variant, "sessions": count}
+        for (campaign, variant), count in sorted(totals.items())
+    ]
+    return result
+
+
 # --- レポート整形 -----------------------------------------------------------
 
 def table(headers, rows, aligns=None):
@@ -203,6 +278,19 @@ def build_markdown(data):
                           round(r.get("engagementRate", 0) * 100, 1)]
                          for r in a["channels"]]))
 
+    threads = (a or {}).get("threads_referral")
+    if threads is not None:
+        md.append("### Threads誘導：カテゴリ・投稿形式別（セッション）\n")
+        md.append(f"対象期間 {threads['start']}〜{threads['end']} / 状態: {threads['status']}")
+        if threads["limitations"]:
+            md.append("集計制約: " + ", ".join(threads["limitations"]))
+        if threads["by_format"]:
+            md.append(table(["キャンペーン", "投稿形式", "観測セッション"],
+                            [[r["campaign"], r["format"], r["sessions"]]
+                             for r in threads["by_format"]]))
+        else:
+            md.append("観測可能な行なし。流入ゼロとは判定しない。")
+        md.append("legacy は形式不明。配信数・表示数を分母とする効果比較や購入数ではない。\n")
     return "\n".join(md) + "\n"
 
 
@@ -263,6 +351,7 @@ def main():
             "channels": ga4_report(
                 token, ga4_property, s, e, ["sessionDefaultChannelGroup"],
                 ["sessions", "engagementRate"], limit=20),
+            "threads_referral": ga4_threads_report(token, ga4_property, s, e),
         }
     elif not ga4_property:
         print("GA4_PROPERTY_ID が未設定のため、GA4はスキップします。")

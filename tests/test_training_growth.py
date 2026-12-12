@@ -182,5 +182,58 @@ class ReferralDeliveryReceiptTest(unittest.TestCase):
             post.assert_not_called()
         self.assertNotIn("referral_receipts",account)
 
+
+class ThreadsGa4ReportTest(unittest.TestCase):
+    def test_exact_filters_and_format_aggregation(self):
+        import fetch_seo as seo
+        from unittest.mock import patch
+        prefix = seo.THREADS_CAMPAIGN_PREFIX
+        def row(content, count):
+            return {"dimensionValues": [{"value": prefix + "category"}, {"value": content}],
+                    "metricValues": [{"value": str(count)}]}
+        with patch.object(seo, "post", return_value={"rowCount": 3, "rows": [
+                row("hook-w7", 3), row("hook-w8", 2), row("legacy-w1", 4)]}) as post:
+            result = seo.ga4_threads_report("token", "123", "2026-12-01", "2026-12-20")
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(result["start"], "2026-12-12")
+        self.assertEqual({r["format"]: r["sessions"] for r in result["by_format"]},
+                         {"hook": 5, "legacy": 4})
+        payload = post.call_args.args[2]
+        self.assertEqual(payload["dateRanges"][0]["startDate"], "2026-12-12")
+        self.assertEqual([d["name"] for d in payload["dimensions"]],
+                         ["sessionManualCampaignName", "sessionManualAdContent"])
+        filters = {x["filter"]["fieldName"]: x["filter"]["stringFilter"]
+                   for x in payload["dimensionFilter"]["andGroup"]["expressions"]}
+        self.assertEqual(filters["sessionManualSource"]["value"], "threads")
+        self.assertEqual(filters["sessionManualMedium"]["value"], "social")
+        self.assertEqual(filters["sessionManualCampaignName"]["value"], prefix)
+        self.assertEqual(filters["sessionManualCampaignName"]["matchType"], "BEGINS_WITH")
+
+    def test_missing_and_partial_are_not_observed_zero(self):
+        import fetch_seo as seo
+        from unittest.mock import patch
+        with patch.object(seo, "post") as post:
+            result = seo.ga4_threads_report("t", "123", "2026-12-01", "2026-12-11")
+            self.assertEqual(result["status"], "before_rollout")
+            post.assert_not_called()
+        with patch.object(seo, "post", return_value={"rowCount": 0}):
+            result = seo.ga4_threads_report("t", "123", "2026-12-12", "2026-12-20")
+            self.assertEqual(result["status"], "no_rows")
+            self.assertEqual(result["by_format"], [])
+        with patch.object(seo, "post", return_value={
+                "rowCount": 2, "metadata": {"subjectToThresholding": True},
+                "rows": [{"dimensionValues": [{"value": seo.THREADS_CAMPAIGN_PREFIX + "category"},
+                                              {"value": "(other)"}],
+                          "metricValues": [{"value": "3"}]}]}):
+            result = seo.ga4_threads_report("t", "123", "2026-12-12", "2026-12-20")
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(set(result["limitations"]),
+                             {"thresholding", "truncated", "unclassified_row"})
+            self.assertEqual(result["by_format"], [])
+        with patch.object(seo, "post", side_effect=SystemExit("API rejected")):
+            self.assertEqual(seo.ga4_threads_report("t", "123", "2026-12-12",
+                                                   "2026-12-20")["status"], "api_error")
+
+
 if __name__ == "__main__":
     unittest.main()
