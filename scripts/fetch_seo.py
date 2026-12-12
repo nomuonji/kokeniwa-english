@@ -199,6 +199,96 @@ def ga4_threads_report(token, property_id, start, end):
     return result
 
 
+
+def ga4_threads_book_clicks(token, property_id, start, end):
+    """Existing enhanced-measurement outbound events; never interpret as sales."""
+    start = max(start, THREADS_UTM_START)
+    result = {"start": start, "end": end, "status": "before_rollout",
+              "rows": [], "limitations": []}
+    if start > end:
+        return result
+    def match(field, value, kind="EXACT"):
+        return {"filter": {"fieldName": field, "stringFilter": {
+            "matchType": kind, "value": value, "caseSensitive": True}}}
+    payload = {
+        "dateRanges": [{"startDate": start, "endDate": end}],
+        "dimensions": [{"name": d} for d in
+                       ("sessionManualCampaignName", "sessionManualAdContent", "linkUrl")],
+        "metrics": [{"name": "eventCount"}],
+        "dimensionFilter": {"andGroup": {"expressions": [
+            match("sessionManualSource", "threads"),
+            match("sessionManualMedium", "social"),
+            match("sessionManualCampaignName", THREADS_CAMPAIGN_PREFIX, "BEGINS_WITH"),
+            match("eventName", "click"),
+            match("outbound", "true"),
+            match("linkUrl", r"https://www\.amazon\.(co\.jp|com)/dp/[A-Z0-9]{10}([/?#].*)?", "FULL_REGEXP"),
+        ]}},
+        "limit": THREADS_REPORT_LIMIT,
+        "orderBys": [{"metric": {"metricName": "eventCount"}, "desc": True}],
+    }
+    try:
+        response = post(f"{GA4_API}/properties/{property_id}:runReport", token, payload)
+    except (SystemExit, urllib.error.URLError, TimeoutError):
+        result["status"] = "api_error"
+        return result
+    metadata = response.get("metadata") or {}
+    raw = response.get("rows") or []
+    limits = result["limitations"]
+    for key, label in (("subjectToThresholding", "thresholding"),
+                       ("dataLossFromOtherRow", "other_row_data_loss"),
+                       ("samplingMetadatas", "sampling")):
+        if metadata.get(key):
+            limits.append(label)
+    if response.get("rowCount", len(raw)) > len(raw):
+        limits.append("truncated")
+    totals = {}
+    for row in raw:
+        try:
+            campaign, content, url = [v["value"] for v in row["dimensionValues"]]
+            count = int(row["metricValues"][0]["value"])
+            parsed = urllib.parse.urlsplit(url)
+            path = parsed.path.strip("/").split("/")
+            variant, sep, item = content.partition("-")
+            if (not campaign.startswith(THREADS_CAMPAIGN_PREFIX)
+                    or variant not in ("control", "hook", "quiz", "legacy")
+                    or not sep or not item or item == "(other)"
+                    or parsed.scheme != "https"
+                    or parsed.netloc not in ("www.amazon.co.jp", "www.amazon.com")
+                    or len(path) != 2 or path[0] != "dp"
+                    or len(path[1]) != 10 or not path[1].isascii()
+                    or not path[1].isalnum() or path[1] != path[1].upper()
+                    or count < 0):
+                raise ValueError("unclassified book click")
+            key = (campaign, variant, path[1], parsed.netloc)
+        except (KeyError, TypeError, ValueError, IndexError):
+            if "unclassified_row" not in limits:
+                limits.append("unclassified_row")
+            continue
+        totals[key] = totals.get(key, 0) + count
+    result["rows"] = [
+        {"campaign": campaign, "format": variant, "asin": asin,
+         "store": store, "outbound_click_events": count}
+        for (campaign, variant, asin, store), count in sorted(totals.items())
+    ]
+    result["status"] = "partial" if limits else ("observed" if result["rows"] else "no_rows")
+    return result
+
+
+def threads_only_report(token, property_id, days, today=None):
+    # Do not query the incomplete current day. Recent GA4 dates remain provisional.
+    today = today or dt.date.today()
+    end = today - dt.timedelta(days=1)
+    start = end - dt.timedelta(days=days - 1)
+    s, e = start.isoformat(), end.isoformat()
+    return {"generated_at": dt.datetime.now().isoformat(timespec="seconds"),
+            "period": {"start": s, "end": e},
+            "recent_data_provisional": True,
+            "threads_referral": ga4_threads_report(token, property_id, s, e),
+            "book_outbound_clicks": ga4_threads_book_clicks(token, property_id, s, e),
+            "note": "クリックはイベント数。購入数・購入者数・成約率ではない。"
+                    "no_rowsは計測設定・処理遅延を含む欠測の可能性がある。"}
+
+
 # --- レポート整形 -----------------------------------------------------------
 
 def table(headers, rows, aligns=None):
@@ -299,9 +389,25 @@ def main():
     ap.add_argument("--days", type=int, default=28, help="集計期間（既定28日）")
     ap.add_argument("--no-ga4", action="store_true", help="GA4を取得しない")
     ap.add_argument("--sa", default=None, help="サービスアカウント鍵のパス")
+    ap.add_argument("--threads-only", action="store_true", help="GA4のSNS流入と書籍リンクのみ取得")
     args = ap.parse_args()
+    if args.days < 1:
+        ap.error("--days must be positive")
+    if args.threads_only and args.no_ga4:
+        ap.error("--threads-only and --no-ga4 are incompatible")
 
     load_dotenv(ROOT / ".env")
+    if args.threads_only:
+        property_id = os.environ.get("GA4_PROPERTY_ID")
+        if not property_id:
+            sys.exit("GA4_PROPERTY_ID が未設定です")
+        sa_path = Path(args.sa) if args.sa else SA_PATH_DEFAULT
+        data = threads_only_report(get_token(sa_path), property_id, args.days)
+        REPORT_DIR.mkdir(exist_ok=True)
+        path = REPORT_DIR / "threads_latest.json"
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"書き出し: {path}")
+        return
     site_url = os.environ.get("GSC_SITE_URL")
     if not site_url:
         sys.exit(".env に GSC_SITE_URL がありません"

@@ -235,5 +235,49 @@ class ThreadsGa4ReportTest(unittest.TestCase):
                                                    "2026-12-20")["status"], "api_error")
 
 
+
+class ThreadsBookClicksTest(unittest.TestCase):
+    def test_book_clicks_only_and_aggregate_without_url_query(self):
+        import fetch_seo as seo
+        from unittest.mock import patch
+        prefix = seo.THREADS_CAMPAIGN_PREFIX
+        def row(url, content, count):
+            return {"dimensionValues": [{"value": prefix+"reading"},
+                                        {"value": content}, {"value": url}],
+                    "metricValues": [{"value": str(count)}]}
+        with patch.object(seo, "post", return_value={"rowCount": 4, "rows": [
+                row("https://www.amazon.co.jp/dp/B012345678?tag=one", "hook-w1", 2),
+                row("https://www.amazon.co.jp/dp/B012345678?tag=two", "hook-w2", 3),
+                row("https://www.amazon.com/dp/B012345678", "quiz-w3", 1),
+                row("https://www.amazon.com.evil.test/dp/B012345678", "hook-w1", 99)]}) as post:
+            result = seo.ga4_threads_book_clicks("t", "123", "2026-12-12", "2026-12-20")
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([r["outbound_click_events"] for r in result["rows"]], [5, 1])
+        self.assertNotIn("tag=", str(result))
+        payload = post.call_args.args[2]
+        self.assertEqual(payload["metrics"], [{"name": "eventCount"}])
+        filters = {x["filter"]["fieldName"]: x["filter"]["stringFilter"]
+                   for x in payload["dimensionFilter"]["andGroup"]["expressions"]}
+        self.assertEqual(filters["eventName"]["value"], "click")
+        self.assertEqual(filters["outbound"]["value"], "true")
+        self.assertEqual(filters["sessionManualCampaignName"]["value"], prefix)
+        self.assertEqual(filters["linkUrl"]["matchType"], "FULL_REGEXP")
+
+    def test_manual_report_no_gsc_lag_or_zero_inference(self):
+        import datetime as dt
+        import fetch_seo as seo
+        from unittest.mock import patch
+        with patch.object(seo, "post", return_value={"rowCount": 0}) as post:
+            result = seo.threads_only_report("t", "123", 7, dt.date(2026, 12, 13))
+        self.assertEqual(result["period"]["end"], "2026-12-12")
+        self.assertTrue(result["recent_data_provisional"])
+        self.assertEqual(post.call_count, 2)
+        self.assertEqual(result["threads_referral"]["status"], "no_rows")
+        self.assertEqual(result["book_outbound_clicks"]["status"], "no_rows")
+        with patch.object(seo, "post", side_effect=SystemExit("denied")):
+            result = seo.ga4_threads_book_clicks("t", "123", "2026-12-12", "2026-12-20")
+        self.assertEqual(result["status"], "api_error")
+
+
 if __name__ == "__main__":
     unittest.main()
