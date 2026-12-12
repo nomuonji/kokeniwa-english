@@ -233,36 +233,44 @@ def main():
     only = os.environ.get("ACCOUNTS")
     targets = [a.strip() for a in only.split(",")] if only else list(accounts)
 
-    changed = False
     errors = []
     for name in targets:
         acc = accounts.get(name)
         if not acc:
             print(f"[{name}] 状態に存在しないためskip")
             continue
+        before = copy.deepcopy(acc)
+        cur = None
         try:
-            if do_referral(name, acc):
-                changed = True
-            if maybe_refresh(name, acc):
-                changed = True
+            do_referral(name, acc)
+            maybe_refresh(name, acc)
             cur = post_account(name, acc)
-            changed = True
-        except Exception as e:  # 1アカウントの失敗で他を止めない
+        except Exception as e:  # 1アカウントの投稿失敗で他を止めない
             errors.append(name)
             print(f"[{name}] 失敗: {e}")
             traceback.print_exc()
+
+        # Confirmed Threads progress (including a referral or token refresh
+        # preceding a failed root post) must survive later account/IG failures.
+        # Persistence errors deliberately escape: do not issue more remote
+        # publications if the state of a completed publication is uncertain.
+        if not DRY_RUN and acc != before:
+            gist_state.save_state(state)
+            print(f"[{name}] Threads 状態を Gist へ保存しました")
+        if cur is None:
             continue
+        before_ig = copy.deepcopy(acc)
         try:
             post_instagram(name, acc, cur)
-        except Exception as e:  # Instagram の失敗で Threads の進捗を失わない
+        except Exception as e:
             errors.append(f"{name}(instagram)")
             print(f"[{name}] Instagram 失敗: {e}")
             traceback.print_exc()
+        if not DRY_RUN and acc != before_ig:
+            gist_state.save_state(state)
+            print(f"[{name}] Instagram 状態を Gist へ保存しました")
 
-    if changed and not DRY_RUN:
-        gist_state.save_state(state)
-        print("状態を Gist へ保存しました")
-    elif DRY_RUN:
+    if DRY_RUN:
         print("DRY_RUN のため Gist は更新しません")
 
     if errors:
