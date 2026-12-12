@@ -1,15 +1,18 @@
 """Offline regression coverage for the general-English training experiment."""
 import copy
+import random
 import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import auto_post as ap
 import format_training_post as ftp
 from format_referral import build_referral
+import format_referral as referral
 
 
 class TrainingGrowthTest(unittest.TestCase):
@@ -55,7 +58,10 @@ class TrainingGrowthTest(unittest.TestCase):
             self.assertEqual(len(cur["card_rows"]), 6)
             self.assertEqual(cur["ig_text"], ftp.build_post("idioms", cur["rows"]))
             referral = build_referral(cur["kind"], cur["meta"])
-            self.assertIn(f"/training/idioms/#w{cur['meta']['first_id']}", referral)
+            parts = urlsplit(next(line for line in referral.splitlines() if line.startswith("http")))
+            self.assertEqual(parts.path, "/training/idioms/")
+            self.assertEqual(parts.fragment, f"w{cur['meta']['first_id']}")
+            self.assertEqual(parse_qs(parts.query)["utm_content"], [f"{expected}-w{cur['meta']['first_id']}"])
             self.assertNotIn("/kindle/", referral)
             self.assertLessEqual(len(referral), 500)
             if expected == "quiz":
@@ -67,7 +73,10 @@ class TrainingGrowthTest(unittest.TestCase):
     def test_old_referral_meta_works(self):
         result = build_referral("training", {"slug": "idioms", "first_id": 1,
                                              "words": ["meet halfway"], "total": 25})
-        self.assertIn("/training/idioms/#w1", result)
+        parts = urlsplit(next(line for line in result.splitlines() if line.startswith("http")))
+        self.assertEqual(parts.path, "/training/idioms/")
+        self.assertEqual(parts.fragment, "w1")
+        self.assertEqual(parse_qs(parts.query)["utm_content"], ["legacy-w1"])
 
     def test_failed_post_does_not_advance_training_state(self):
         acc = {"content": "training", "user_id": "test", "token": "dummy",
@@ -91,6 +100,45 @@ class TrainingGrowthTest(unittest.TestCase):
             rows = ftp.pick_chunk(ftp.load_words(cat), 0)
             self.assertEqual(ftp.build_post(cat, rows, "hook"), ftp.build_post(cat, rows))
             self.assertEqual(ftp.choose_variant({}, cat), "control")
+
+
+class ReferralAttributionTests(unittest.TestCase):
+    def cases(self):
+        common = {"first_id": 7, "total": 100, "words": ["a", "b"]}
+        return [
+            ("training", dict(common, slug="idioms", format_variant="quiz",
+                 quiz_answer={"word": "a", "meaning": "意味"}), "training_idioms", "quiz-w7", "w7"),
+            ("training", dict(common, slug="idioms", format_variant="hook"), "training_idioms", "hook-w7", "w7"),
+            ("training", dict(common, slug="idioms", format_variant="control"), "training_idioms", "control-w7", "w7"),
+            ("vocab", dict(common, set="uscpa"), "vocab_uscpa", "legacy-w7", "w7"),
+            ("reading", {"id": 17, "total": 100}, "reading_reading", "legacy-17", ""),
+        ]
+
+    def test_cohorts_and_original_text(self):
+        for kind, meta, campaign, content, fragment in self.cases():
+            with self.subTest(kind=kind, content=content):
+                random.seed(47)
+                original = referral._build_referral(kind, meta)
+                random.seed(47)
+                result = referral.build_referral(kind, meta)
+                url = next(line for line in result.splitlines() if line.startswith(referral.PAGES_BASE))
+                parts = urlsplit(url)
+                self.assertEqual(parts.fragment, fragment)
+                self.assertEqual(parse_qs(parts.query), {
+                    "utm_source": ["threads"], "utm_medium": ["social"],
+                    "utm_campaign": ["kokeniwa_en_" + campaign],
+                    "utm_content": [content],
+                })
+                self.assertEqual(result.replace(url, urlunsplit(
+                    (parts.scheme, parts.netloc, parts.path, "", parts.fragment)), 1), original)
+                self.assertLessEqual(len(result), 500)
+
+    def test_length_fallback_preserves_answer_and_destination(self):
+        kind, meta, *_ = self.cases()[0]
+        short = referral._build_referral(kind, meta)
+        original = short + "x" * (500 - len(short))
+        with patch.object(referral, "_build_referral", return_value=original):
+            self.assertEqual(referral.build_referral(kind, meta), original)
 
 
 if __name__ == "__main__":
