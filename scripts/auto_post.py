@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gist_state
 import threads_client as tc
 import format_training_post as ftp
-from format_referral import build_referral
+from format_referral import build_referral, referral_receipt, append_referral_receipt
 from format_vocab_post import build_post as build_vocab_post, load_rows, chunk_rows
 import format_reading_post as reading
 
@@ -176,9 +176,11 @@ def do_referral(name, acc):
         rid = tc.post_text(acc["user_id"], acc["token"], text, reply_to_id=parent_id)
         lp["replied"] = True
         lp["reply_id"] = rid
+        append_referral_receipt(acc, referral_receipt(text, lp, "published", NOW.isoformat(), rid))
         print(f"[{name}] 誘導リプライ完了 reply_id={rid}")
     except tc.ThreadsError as e:
         lp["replied"] = True  # 諦めて次へ(親が消えている等)
+        append_referral_receipt(acc, referral_receipt(text, lp, "failed", NOW.isoformat()))
         print(f"[{name}] 誘導リプライskip: {e}")
     return True
 
