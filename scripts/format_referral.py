@@ -137,3 +137,45 @@ def build_referral(kind, meta):
     # existing 500-character limit. Such replies are not attributable by UTM.
     result = text.replace(original, tracked, 1)
     return result if len(result) <= 500 else text
+
+
+def referral_receipt(text, last_post, status, observed_at, reply_id=None):
+    """Record only delivered campaign identifiers; never infer traffic."""
+    from urllib.parse import parse_qs
+    campaign = content = None
+    if status == "published":
+        for line in text.splitlines():
+            if not line.startswith(PAGES_BASE + "/"):
+                continue
+            try:
+                parts = urlsplit(line.strip())
+                query = parse_qs(parts.query)
+            except ValueError:
+                continue
+            c = query.get("utm_campaign", [])
+            t = query.get("utm_content", [])
+            if (query.get("utm_source") == ["threads"]
+                    and query.get("utm_medium") == ["social"]
+                    and len(c) == len(t) == 1 and c[0].startswith("kokeniwa_en_")):
+                campaign, content = c[0], t[0]
+                break
+    return {
+        "root_id": str(last_post["root_id"]),
+        "reply_id": str(reply_id) if reply_id is not None else None,
+        "observed_at": observed_at,
+        "status": status,
+        "campaign": campaign,
+        "content": content,
+        "attributed": campaign is not None,
+    }
+
+
+def append_referral_receipt(account, receipt):
+    """Retain a bounded 40-day equivalent at three posts/day; no extra writes."""
+    history = account.get("referral_receipts") or []
+    if not isinstance(history, list):
+        history = []
+    account["referral_receipts"] = [
+        r for r in history if isinstance(r, dict)
+        and r.get("root_id") != receipt["root_id"]
+    ][-119:] + [receipt]

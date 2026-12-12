@@ -141,5 +141,46 @@ class ReferralAttributionTests(unittest.TestCase):
             self.assertEqual(referral.build_referral(kind, meta), original)
 
 
+
+class ReferralDeliveryReceiptTest(unittest.TestCase):
+    def test_receipt_tracks_actual_sent_url_and_survives_next_post(self):
+        import auto_post as ap
+        from format_referral import build_referral, referral_receipt, append_referral_receipt
+        from unittest.mock import patch
+        meta = {"slug":"idioms","first_id":7,"total":100,"words":["test"],"format_variant":"hook"}
+        last = {"kind":"training","meta":meta,"root_id":"root","replied":False}
+        account = {"last_post":last,"token":"not-in-receipt","user_id":"test"}
+        with patch.object(ap, "DRY_RUN", False), patch.object(ap.tc, "post_text", return_value="reply") as post:
+            self.assertTrue(ap.do_referral("test", account))
+            actual = post.call_args.args[2]
+        receipt = account["referral_receipts"][0]
+        self.assertEqual(receipt["status"], "published")
+        self.assertEqual(receipt["campaign"], "kokeniwa_en_training_idioms")
+        self.assertEqual(receipt["content"], "hook-w7")
+        self.assertEqual(receipt["root_id"], "root")
+        self.assertEqual(receipt["reply_id"], "reply")
+        self.assertNotIn("not-in-receipt", str(receipt))
+        self.assertEqual(receipt, referral_receipt(actual,last,"published",receipt["observed_at"],"reply"))
+        account["last_post"] = {"root_id":"next"}
+        self.assertEqual(account["referral_receipts"][0],receipt)
+        failed = referral_receipt(actual,last,"failed","date")
+        self.assertFalse(failed["attributed"])
+        self.assertIsNone(failed["campaign"])
+        self.assertIsNone(referral_receipt("https://example.com/",last,"published","date","other")["content"])
+        for i in range(130):
+            append_referral_receipt(account, dict(receipt,root_id=str(i)))
+        self.assertEqual(len(account["referral_receipts"]),120)
+        append_referral_receipt(account,dict(receipt,root_id="129"))
+        self.assertEqual(len(account["referral_receipts"]),120)
+
+    def test_dry_run_does_not_add_receipt(self):
+        import auto_post as ap
+        from unittest.mock import patch
+        account = {"last_post":{"kind":"training","meta":{"slug":"idioms","first_id":7,"total":100,"words":["test"],"format_variant":"hook"},"root_id":"root","replied":False}}
+        with patch.object(ap,"DRY_RUN",True), patch.object(ap.tc,"post_text") as post:
+            self.assertFalse(ap.do_referral("test",account))
+            post.assert_not_called()
+        self.assertNotIn("referral_receipts",account)
+
 if __name__ == "__main__":
     unittest.main()
