@@ -110,7 +110,12 @@
       if (next) next.scrollIntoView({ block: 'nearest' });
     });
     var target = items.findIndex(function (item) { return '#' + item.id === location.hash; });
-    if (cards && target >= 0) { input.value = ''; limit = Math.max(48, target + 1); }
+    if (cards && target >= 0) {
+      input.value = '';
+      // A linked SNS vocabulary post contains up to six consecutive cards.
+      // Keep its following five cards visible, including near the end of a set.
+      limit = Math.min(items.length, Math.max(48, target + 6));
+    }
     render();
     return save;
   }
