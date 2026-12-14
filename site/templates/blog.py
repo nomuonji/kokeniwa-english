@@ -203,6 +203,25 @@ def render_topic(cfg, name, articles, all_articles):
         breadcrumbs=[("/blog/", "ブログ"), (path, name)], active_nav="/blog/")
 
 
+
+
+# Topic-level defaults; specific article links can be selected during editorial review.
+PRACTICE_LINKS = {
+    "英文解釈": ("/reading/", "英文解釈の問題を解く", "読んだだけで終わらせず、実際の英文で理解を確認。", "/books/#book-reading", "書籍で詳しい解説を読む"),
+    "英単語": ("/training/", "英単語を練習する", "英検・ニュース・ドラマの語彙をカードで復習。", "/library/", "関連教材を探す"),
+    "会計英語": ("/vocab/uscpa/", "USCPA英単語を練習する", "科目別の無料カードで会計用語を確認。", "/books/#book-uscpa", "例文付き書籍を見る"),
+    "法律英語": ("/vocab/legal/", "法律英単語を練習する", "契約・会社法・訴訟など分野別に復習。", "/books/#book-legal", "例文付き書籍を見る"),
+    "学習法": ("/library/", "自分に合う教材を探す", "読む・覚える・専門英語から、今日の学習を選ぶ。", "/books/", "書籍一覧を見る"),
+}
+
+
+def _practice_next(name):
+    href, action, desc, secondary, secondary_label = PRACTICE_LINKS.get(name, ("/library/", "学習ライブラリを開く", "この記事から次の学習へ。", "/books/", "書籍一覧を見る"))
+    return (f'<aside class="note-box" aria-label="読んだあとに、使ってみる"><h2>読んだあとに、使ってみる</h2>'
+            f'<p>{esc(desc)}</p><p><a class="follow-btn" href="{esc(href)}">{esc(action)} →</a> '
+            f'<a class="book-sitelink" href="{esc(secondary)}">{esc(secondary_label)} →</a></p></aside>')
+
+
 def render_article(cfg, article, related=()):
     path = article_url(article)
     name, cls, _ = _topic(article)
@@ -230,6 +249,7 @@ def render_article(cfg, article, related=()):
 {article["html"]}
 </div>
 </article>
+{_practice_next(name)}
 {related_html}
 """
     jsonld = {
