@@ -729,6 +729,34 @@ def main():
                 exercises.first.scroll_into_view_if_needed()
                 exercises.first.locator("summary").click()
                 page.screenshot(path=str(OUT / ("seo-without-prejudice-meaning-exercise-"+name+".png")))
+                inspect(page,base+"/blog/hereinafter-meaning/","seo-hereinafter-meaning-"+name)
+                assert "/blog/hereinafter-meaning/" in articles
+                assert page.locator(".kw-diagram-row").count()==3
+                diagram=page.locator(".kw-concept")
+                diagram.scroll_into_view_if_needed()
+                assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
+                panel=page.locator('svg[aria-label^="Original defined-term map"]')
+                assert panel.count()==1 and panel.is_visible()
+                assert panel.evaluate("(el)=>el.getBoundingClientRect().width <= document.documentElement.clientWidth")
+                panel.scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT / ("seo-hereinafter-meaning-panel-"+name+".png")))
+                exercises=page.locator(".editorial-practice details")
+                assert exercises.count()==8
+                for detail in exercises.all():
+                    assert detail.get_attribute("open") is None
+                    detail.locator("summary").click()
+                    assert detail.locator("p").is_visible()
+                    detail.locator("summary").click()
+                    assert detail.get_attribute("open") is None
+                for link in page.locator(".ke-toc a").all():
+                    assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",link.get_attribute("href"))
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                og=page.locator('meta[property="og:image"]').get_attribute("content")
+                assert "/static/og/blog/hereinafter-meaning.png" in og
+                assert page.request.get(base+"/static/og/blog/hereinafter-meaning.png").ok
+                exercises.first.scroll_into_view_if_needed()
+                exercises.first.locator("summary").click()
+                page.screenshot(path=str(OUT / ("seo-hereinafter-meaning-exercise-"+name+".png")))
                 inspect(page,base+"/blog/english-subject-verb-identification/","seo-twentyfirst-"+name)
                 assert "/blog/english-subject-verb-identification/" in articles
                 assert page.locator(".kw-diagram-row").count()==3
