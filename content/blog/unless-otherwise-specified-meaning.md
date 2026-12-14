@@ -4,7 +4,7 @@ date: 2026-12-14
 topic: 法律英語
 description: unless otherwise specifiedの意味を、規格書・注文書・契約の原則と例外、参照先の違い、8問の読解演習で理解する。
 seo_tracking: {"group":"E-04","market":"JP","language":"ja","research_date":"2026-12-14","volume_period":"2025-12/2026-11","source":"docs/seo/keyword-stock.md (Google Ads historical)","primary":"unless otherwise specified 意味","keywords":[{"query":"unless otherwise specified 意味","monthly_searches":30,"ads_competition":0}]}
-seo_cover: {"headline":"UNLESS OTHERWISE SPECIFIED","subheadline":"原則を覆す指定はどこにある？","line1":"別段の指定がない限り","line2":"規格書・注文書・契約書を読む","panels":[["Default","原則"],["Exception","例外条件"],["Scope","指定先・適用範囲"]],"footer":"独自文書読解8問"}
+seo_cover: {"headline":"UNLESS OTHERWISE","subheadline":"SPECIFIED — 原則と例外","line1":"別段の指定がない限り","line2":"規格書・注文書・契約書を読む","panels":[["Default","原則"],["Exception","例外条件"],["Scope","指定先・適用範囲"]],"footer":"独自文書読解8問"}
 raw_html: true
 ---
 <div class="note-box"><p><strong>unless otherwise specified は「別段の指定がない限り」「特に指定がない限り」という意味です。</strong> 文の中心に書かれた原則が適用されるのは、別の指定がない場合です。別の指定があるとき、その原則を機械的に適用してはいけません。</p><p>ただし、別の指定があれば何でも原則に優先するという意味ではありません。どの文書の誰による指定が例外なのか、例外の対象が何かを読みます。本記事は独自の英文読解教材で、特定の契約に対する法的助言ではありません。</p></div>
@@ -28,6 +28,7 @@ raw_html: true
 <h2>否定文と unless：例外は許可なのか？</h2>
 <blockquote><p lang="en">The files must not be shared outside the project team unless otherwise agreed in writing by both parties.</p><p>双方が別段の書面合意をしない限り、ファイルをプロジェクトチーム外に共有してはならない。</p></blockquote>
 <p>ここでは主文が禁止です。双方の書面合意がない場合、禁止が適用されます。書面合意がある場合でも、共有が無制限に許されるとは限りません。書面の内容、対象ファイル、共有相手、他の条項を確認します。unless は禁止の例外条件を示すだけで、例外内容まで自動的に決めません。</p>
+<h2>応用：原則と例外の参照先を一語ずつ変える</h2><p>架空の第4条を次の三つに差し替えます。いずれも支払期限の原則は30暦日ですが、例外を示す情報が違います。承認済み注文書には45暦日、契約の別紙には60暦日と書かれています。別途の書面合意の有無は不明です。この練習では各案を独立に読み、他の優先順位条項は提示されていないものとします。</p><table><caption>同じ資料でも、unless以下の参照先を変えると読むべき箇所が変わる</caption><thead><tr><th scope="col">差し替えた条件</th><th scope="col">英文から読めること</th></tr></thead><tbody><tr><td lang="en">unless otherwise specified in the accepted Purchase Order</td><td>注文書の45日という記載がこの例外条件に対応する。</td></tr><tr><td lang="en">unless otherwise provided in Schedule A</td><td>別紙Aの60日という記載がこの例外条件に対応する。</td></tr><tr><td lang="en">unless otherwise agreed by both parties in a separate written amendment</td><td>別途の書面による変更合意が必要。注文書・別紙の数字だけではこの条件を満たすとは断定できない。</td></tr></tbody></table><p>これは実際の契約書の優先順位を判断するものではありません。異なる契約文言の参照先を追うための架空例です。</p><details><summary>応用問題：別紙Aが未入手なら？</summary><p>2番目の案では、原則が30日であることだけが分かります。別紙A未入手を「別紙Aに例外の記載なし」と取り違えないようにします。</p></details>
 <h2>独自演習8問</h2><ol class="editorial-practice">
 <li><p lang="en">All temperatures are in degrees Celsius unless otherwise specified.</p><p>温度欄に 15 とだけ書かれている。凡例の原則は？</p><details><summary>解答と根拠</summary><p>摂氏15度です。この例では他の指定がない欄に原則を適用します。</p></details></li>
 <li><p>同じ表の別の欄に 68°F と明記された。残りの欄も華氏になる？</p><details><summary>解答と根拠</summary><p>いいえ。明示指定が個別欄だけなら、他の欄の摂氏という原則は変わりません。</p></details></li>
@@ -40,4 +41,4 @@ raw_html: true
 </ol>
 <h2>FAQ</h2><h3>unless otherwise notedも同じ？</h3><p>別段の注記がない限り、という訳が自然です。表や図面では注記の対象範囲を確認します。</p><h3>if not otherwise specifiedと同じ？</h3><p>この構文では「別段の指定がない場合」という条件を表す近い言い方です。複雑な否定文を訳す場合は主文の肯定・否定を保ってください。</p><h3>例外があれば契約全体が変わる？</h3><p>一律にはいえません。例外の対象条項と指定の範囲、他の条件を確認します。</p>
 <h2>関連する契約英語を学ぶ</h2><p><a href="/blog/subject-to-meaning/">subject to・provided that・notwithstanding</a>で条件と優先関係、<a href="/blog/as-applicable-meaning/">as applicable</a>で選択の範囲、<a href="/blog/material-breach-meaning/">material breach</a>で救済の条件を復習できます。<a href="/vocab/legal/">法律英単語カード</a>と<a href="/books/">書籍一覧</a>も参照してください。</p>
-<h2>参考資料</h2><ul><li><a href="https://www.mkikuchi-law.com/article/14738682.html">菊地総合法律事務所：Unless otherwise...</a>（別段の定めと書面合意の例）。</li><li><a href="https://www.english-contract.jp/faq/detail/post_4503/">栗林総合法律事務所：unlessの表現について</a>（英文契約におけるunlessの読み方）。</li><li><a href="https://www.ings-web.co.jp/archives/4652">INGS：英文契約書の用語・単語 unlessについて</a>（注文書などの参照先の例）。</li></ul><p>図面、契約、注文書、図解、演習は独自制作です。専門家による監修はありません。</p>
+<h2>参考資料</h2><ul><li><a href="https://www.mkikuchi-law.com/article/14738682.html">片山法律会計事務所・弁護士 菊地正登：Unless otherwise...</a>（別段の定めと書面合意の例）。</li><li><a href="https://www.ings-web.co.jp/archives/4652">INGS：英文契約書の用語・単語 unlessについて</a>（specified・stated・noted等の類似表現）。</li></ul><p>図面、契約、注文書、図解、演習は独自制作です。専門家による監修はありません。</p>
