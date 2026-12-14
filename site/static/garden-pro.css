@@ -72,3 +72,14 @@
 @media(min-width:940px){.ke-article-grid:has(>.ke-toc){grid-template-columns:minmax(0,220px) minmax(0,1fr)}.ke-toc{position:sticky;top:116px;max-height:calc(100vh - 150px);overflow-y:auto}}
 @media(max-width:939px){.ke-article-grid>.article-body{max-width:none}.ke-toc ol{max-height:250px;overflow-y:auto}}
 @media(max-width:480px){.ke-article .article-header{border-radius:12px;padding:17px}.ke-article .article-body{border-radius:12px;padding:16px;font-size:1rem}.ke-article .article-body h2,.ke-article .article-body h3{scroll-margin-top:90px}}
+
+/* Book selection is a navigation aid, not an additional purchase prompt. */
+.kg-choose{padding:clamp(1rem,3vw,1.75rem);margin:22px 0 30px;border:1px solid var(--kg-line);border-radius:18px;background:var(--kg-paper)}
+.kg-choose h2{margin:0 0 15px;font-size:1.25rem;color:var(--kg-ink)}
+.kg-choose-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.kg-choose-grid a{display:flex;flex-direction:column;gap:6px;min-height:108px;padding:14px;background:var(--kg-mist);border:1px solid var(--kg-line);border-radius:12px;color:var(--kg-ink);text-decoration:none}
+.kg-choose-grid a span{font-size:.72rem;letter-spacing:.06em;color:var(--kg-leaf)}
+.kg-choose-grid a strong{font-size:1rem;line-height:1.4}
+.kg-choose-grid a small{color:var(--text-muted);line-height:1.4}
+.kg-choose-grid a:hover{text-decoration:underline}
+[id^="book-"]{scroll-margin-top:120px}
