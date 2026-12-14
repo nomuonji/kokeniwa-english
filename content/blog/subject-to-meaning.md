@@ -65,3 +65,5 @@ raw_html: true
 <h2>参考資料・編集方針</h2>
 <ul><li><a href="https://www.english-contract.jp/faq/detail/post_4526/">栗林総合法律事務所：subject to の表現</a>（条件・準拠の用法）</li><li><a href="https://legal.ipec.or.jp/learning-guide2/">IPEC国際法務英語：初心者のための英文契約書学習ガイド 第2回</a>（notwithstanding と条項の優先関係）</li><li><a href="https://www.gov.uk/government/publications/drafting-bills-for-parliament/2024-03-19-drafting-guidance">英国 Office of the Parliamentary Counsel, Drafting guidance (2024), §11.1.32–38</a>（法令起草では subject to だけでは参照先との関係を特定しにくいと指摘。契約の法的解釈ではなく、参照先を読む必要性の裏付けとして参照）</li><li><a href="https://dictionary.cambridge.org/ja/dictionary/english/provided-that">Cambridge Dictionary: provided (that)</a>（一般英語の条件表現）</li></ul>
 <p>参考資料は用法の照合に使用し、契約例・比較表・演習は独自に作成しました。個別契約の解釈は、準拠法・定義・契約全体を踏まえた専門家の確認が必要です。</p>
+
+<p>範囲を限定する接続表現は、<a href="/blog/insofar-as-meaning/">insofar as の意味と範囲・条件・理由の比較演習</a>で詳しく確認できます。</p>
