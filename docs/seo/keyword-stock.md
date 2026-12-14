@@ -486,6 +486,17 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | 英語 イディオム 一覧 | 880 | 4 |
 | 英語 イディオム | 1900 | 5 |
 
+### E-19 | 空耳から単語境界を聞き直す
+- Priority: B (existing stock; no new volume measurement).
+- Destination: /blog/funny-english-mishearings/
+- Edge: 日本語に似る音を使った独自の言葉遊びと英語内の単語境界の対照、端末依存の音声合成で先に聞いてから答えを確認。実測の聞き間違いとは区別し、歌詞・番組素材は転載しない。
+- Organic competition: https://pintotimes.jp/trivia/0578/ ; https://gizmiration.com/g-soramimi/ ; https://www.naiway.jp/topics/t120/
+- Sources: https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2022.780279/full ; https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/connected-speech-part-1
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 空耳 面白い | 50 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
