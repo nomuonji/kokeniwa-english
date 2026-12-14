@@ -28,5 +28,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_library.py'
       - name: Library JavaScript syntax check
         run: node --check site/static/library.js
+      - name: Editorial anchor regression tests
+        run: python -m unittest discover -s tests -p 'test_editorial.py'
       - name: Build static site and check links
         run: python site/build_site.py
