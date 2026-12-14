@@ -1187,7 +1187,7 @@ def main():
                 first.locator("details summary").click()
                 page.locator("[data-stop-speech]").click()
                 assert page.locator("[data-speech-status]").inner_text()=="停止しました。"
-                page.evaluate("window.speechSynthesis.speak = u => u.onerror()")
+                page.evaluate("() => { window.speechSynthesis.speak = u => u.onerror(); }")
                 first.locator(':scope > .soramimi-controls button[data-rate="1"]').click()
                 assert "再生できませんでした" in page.locator("[data-speech-status]").inner_text()
                 page.evaluate("Object.defineProperty(window,'speechSynthesis',{configurable:true,value:undefined})")
