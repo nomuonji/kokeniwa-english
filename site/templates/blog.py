@@ -11,6 +11,7 @@ from pathlib import Path
 
 from lib.render import esc
 from templates import layout
+from templates.editorial import article_navigation
 
 # front matter の topic → (CSSのアクセントクラス, アイコン, URLスラッグ, アーカイブの説明)
 # 未登録の topic はデフォルト（苔緑・アーカイブ無し）で表示する。
@@ -223,6 +224,7 @@ def _practice_next(name):
 
 
 def render_article(cfg, article, related=()):
+    article_body, toc = article_navigation(article['html'], True)
     path = article_url(article)
     name, cls, _ = _topic(article)
     related_html = ""
@@ -240,13 +242,17 @@ def render_article(cfg, article, related=()):
     if name and badge:
         badge = f'<a class="post-topic-link" href="{topic_url(name)}">{badge}</a>'
     content = f"""
-<article class="topic-{cls}">
+<article class="topic-{cls} ke-article">
 <header class="article-header">
 <div class="post-head">{badge}{_meta_line(article)}</div>
 <h1>{esc(article["title"])}</h1>
+<p class="ke-dek">{esc(article.get("description", ""))}</p>
 </header>
+<div class="ke-article-grid">
+{toc}
 <div class="article-body">
-{article["html"]}
+{article_body}
+</div>
 </div>
 </article>
 {_practice_next(name)}
@@ -277,4 +283,4 @@ def render_article(cfg, article, related=()):
         cfg, title=article["title"],
         description=article.get("description", article["title"]),
         path=path, content=content, jsonld=jsonld, og_type="article",
-        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/")
+        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/", wide=True)
