@@ -24,7 +24,7 @@ def asset(path):
     h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
     return f"{path}?v={h}"
 
-NAV_ITEMS = [('/reading/articles/', '長文精読'), ('/reading/', '一文問題'), ('/training/', '英単語'), ('/vocab/', '専門英語'), ('/blog/', '学習ブログ'), ('/books/', '書籍')]
+NAV_ITEMS = [('/library/', '教材を探す'), ('/reading/articles/', '長文精読'), ('/reading/', '一文問題'), ('/training/', '英単語'), ('/vocab/', '専門英語'), ('/blog/', '学習ブログ'), ('/books/', '書籍')]
 
 
 
@@ -233,6 +233,7 @@ def page(cfg, *, title, description, path, content, breadcrumbs=None,
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap">
 <link rel="stylesheet" href="{esc(asset("/static/pop.css"))}">
+{'<link rel="stylesheet" href="' + esc(asset('/static/library.css')) + '">' if path == '/library/' else ''}
 {_analytics_html(cfg)}{jsonld_html}
 </head>
 <body class="{'site-home' if path == '/' else 'site-inner'}" data-section="{section_of(path)}">
