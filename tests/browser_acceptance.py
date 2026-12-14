@@ -100,6 +100,12 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
                 inspect(page,base+"/books/","books-"+name)
                 assert page.locator(".kg-choose-grid a").count() >= 3
+                covers=page.locator(".kg-shelf img")
+                assert covers.count() == page.locator(".kg-shelf .kg-choose-grid a").count()
+                for cover in covers.all():
+                    cover.scroll_into_view_if_needed()
+                    cover.evaluate("(img)=>img.decode()")
+                    assert cover.evaluate("(img)=>img.naturalWidth > 0")
                 if articles:
                     inspect(page,base+articles[0],"article-"+name)
                     toc=page.locator(".ke-toc details")
