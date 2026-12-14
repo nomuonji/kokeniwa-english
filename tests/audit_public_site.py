@@ -78,6 +78,13 @@ def audit(root, base):
     library = (root / "library" / "index.html").read_text(encoding="utf-8")
     if any(x in library for x in ['data-resource="/kindle/', 'data-resource="/downloads/', 'data-resource="/my-study/']):
         errors.append("Excluded route in library")
+    # Public practice decks are deliberately searchable inside the site, not in sitemap.
+    if 'data-resource="/vocab/adult/' in library:
+        errors.append("Excluded mature vocabulary in library")
+    expected = ("/vocab/uscpa/", "/vocab/legal/", "/training/eiken-pre1/", "/training/idioms/")
+    for route in expected:
+        if f'data-resource="{route}"' not in library:
+            errors.append(f"Public practice missing from library: {route}")
     if (root / "my-study" / "index.html").exists():
         errors.append("Personal workspace must not be published")
     if errors:
