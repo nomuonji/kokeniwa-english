@@ -207,10 +207,17 @@
     } catch (_) { /* A shared link without session history uses the default route. */ }
   }
 
+  var editorialToc = document.querySelector('.ke-toc details');
+  if (editorialToc) {
+    var desktopToc = matchMedia('(min-width: 940px)');
+    function fitToc() { editorialToc.open = desktopToc.matches; }
+    fitToc();
+    desktopToc.addEventListener('change', fitToc);
+  }
   var body = document.querySelector('.article-body');
   if (body) {
     var headings = Array.from(body.querySelectorAll('h2'));
-    if (headings.length > 2 && !document.querySelector('.toc, .article-toc')) {
+    if (headings.length > 2 && !document.querySelector('.toc, .article-toc, .ke-toc')) {
       var toc = node('details', 'article-toc');
       toc.append(node('summary', '', ja ? 'この記事の目次' : 'On this page'));
       headings.forEach(function (heading, index) {

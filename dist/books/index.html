@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://en.kokeniwa.net/static/og/books.png?v=dd353293">
 <meta name="theme-color" content="#4d6a38">
 <meta name="application-name" content="Kokeniwa English">
-<meta name="app-version" content="951c3eb85c90617d">
+<meta name="app-version" content="ce381b563991abbf">
 <link rel="icon" href="/static/favicon.svg?v=934cb3c0" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=d06e301b">
 <link rel="manifest" href="/static/manifest.webmanifest">
@@ -36,11 +36,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap">
 <link rel="stylesheet" href="/static/pop.css?v=1ac1a8fb">
+<link rel="stylesheet" href="/static/garden-pro.css?v=318d141b">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5KC79PZK8"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G-R5KC79PZK8");}
+if(location.hostname==="en.kokeniwa.net"){window.KokeniwaAnalyticsEnabled=true;gtag("js",new Date());gtag("config","G-R5KC79PZK8");}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://en.kokeniwa.net/"}, {"@type": "ListItem", "position": 2, "name": "教材", "item": "https://en.kokeniwa.net/books/"}]}</script>
 </head>
@@ -104,7 +106,7 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
       <span>Kokeniwa English</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>メニュー</button>
-    <nav id="main-nav" class="site-nav" aria-label="メイン"><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/" class="active" aria-current="page">書籍</a></nav>
+    <nav id="main-nav" class="site-nav" aria-label="メイン"><a href="/library/">教材を探す</a><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/" class="active" aria-current="page">書籍</a></nav>
   </div>
 </header>
 </div>
@@ -116,6 +118,12 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
 <p class="lead">英語学習のためのKindle書籍を2シリーズ、全6冊出版しています。
 当サイトの学習コンテンツをまとめた<strong>英語トレーニングシリーズ</strong>と、
 名著を一文ごとの対訳で読む<strong>名作で学ぶ英語多読シリーズ</strong>です。</p>
+
+<section class="kg-choose kg-shelf" aria-labelledby="book-chooser"><h2 id="book-chooser">目的に合う一冊を選ぶ</h2><div class="kg-choose-grid">
+<a href="#book-reading"><img src="/static/covers/reading.jpg" alt="" width="500" height="800"><span>読解 / 200問</span><strong>英文解釈トレーニング200問</strong><small>詳しい構文解説を見る →</small></a>
+<a href="#book-uscpa"><img src="/static/covers/uscpa.jpg" alt="" width="500" height="800"><span>会計 / 1,000語</span><strong>USCPA頻出英単語1000</strong><small>科目別の収録内容を見る →</small></a>
+<a href="#book-legal"><img src="/static/covers/legal.jpg" alt="" width="500" height="800"><span>法務 / 1,000語</span><strong>法律英単語1000</strong><small>実務分野別の収録内容を見る →</small></a>
+</div></section>
 
 <div class="ku-hero">
   <div class="ku-hero-body">
@@ -238,6 +246,7 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
 Kindle版には、これに加えて<strong>単語の例文と対訳</strong>、
 <strong>英文解釈の詳しい解説</strong>を収録しています。</p>
 
+<table class="kg-books-scope"><thead><tr><th scope="col">教材</th><th scope="col">無料サイト</th><th scope="col">Kindle版</th></tr></thead><tbody><tr><th scope="row">英文解釈</th><td><a href="/reading/">200問・正解・全文訳</a></td><td>各問の詳しい解説・読者特典</td></tr><tr><th scope="row">USCPA</th><td><a href="/vocab/uscpa/">見出し語・定訳</a></td><td>例文・和訳・読者特典</td></tr><tr><th scope="row">法律英語</th><td><a href="/vocab/legal/">見出し語・定訳</a></td><td>例文・和訳・読者特典</td></tr></tbody></table>
 <h2>読者特典</h2>
 <p>英語トレーニングシリーズ（全3巻）には、内容をそのまま暗記アプリ <strong>Anki</strong> に
 取り込める学習用データの特典がついています。ダウンロード方法は書籍の巻末に記載しています。
@@ -250,13 +259,14 @@ Kindle版には、これに加えて<strong>単語の例文と対訳</strong>、
   <div class="container">
     <p class="footer-brand"><img src="/static/kokemaru.svg?v=b8325e6d" alt="" width="44" height="46" loading="lazy">Kokeniwa English</p>
     <p class="footer-tagline">苔むすように、言葉を育てる。英語を毎日すこしずつ。</p>
-    <nav class="footer-nav" aria-label="フッタ"><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/" class="active" aria-current="page">書籍</a><a href="/sns/">SNS</a></nav>
+    <nav class="footer-nav" aria-label="フッタ"><a href="/library/">教材を探す</a><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/" class="active" aria-current="page">書籍</a><a href="/sns/">SNS</a></nav>
 <p class="footer-sister">姉妹サイト <a href="https://ja.kokeniwa.net" hreflang="en" rel="noopener">Kokeniwa Japanese</a><span class="footer-sister-note">日本語を学ぶ英語話者向け（サイトは英語）</span></p>
     <p class="footer-legal"><a href="/privacy/">プライバシーポリシー</a></p>
     <p class="copyright">&copy; Kokeniwa English</p>
   </div>
 </footer>
-<script src="/static/experience.js?v=38b074b3" defer></script>
+<script src="/static/experience.js?v=07b273b6" defer></script>
+<script src="/static/public-navigation.js?v=ddde0f0e" defer></script>
 
 <script src="/static/announce.js?v=4e6f519c" defer></script>
 <script src="/static/pwa.js?v=5d9f4db9" defer></script>

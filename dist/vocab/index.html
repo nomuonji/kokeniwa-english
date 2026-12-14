@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://en.kokeniwa.net/static/og/uscpa.png?v=2c7be193">
 <meta name="theme-color" content="#4d6a38">
 <meta name="application-name" content="Kokeniwa English">
-<meta name="app-version" content="951c3eb85c90617d">
+<meta name="app-version" content="ce381b563991abbf">
 <link rel="icon" href="/static/favicon.svg?v=934cb3c0" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=d06e301b">
 <link rel="manifest" href="/static/manifest.webmanifest">
@@ -36,11 +36,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap">
 <link rel="stylesheet" href="/static/pop.css?v=1ac1a8fb">
+<link rel="stylesheet" href="/static/garden-pro.css?v=318d141b">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5KC79PZK8"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G-R5KC79PZK8");}
+if(location.hostname==="en.kokeniwa.net"){window.KokeniwaAnalyticsEnabled=true;gtag("js",new Date());gtag("config","G-R5KC79PZK8");}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://en.kokeniwa.net/"}, {"@type": "ListItem", "position": 2, "name": "専門英単語", "item": "https://en.kokeniwa.net/vocab/"}]}</script>
 </head>
@@ -93,7 +95,7 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
       <span>Kokeniwa English</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>メニュー</button>
-    <nav id="main-nav" class="site-nav" aria-label="メイン"><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/" class="active" aria-current="page">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a></nav>
+    <nav id="main-nav" class="site-nav" aria-label="メイン"><a href="/library/">教材を探す</a><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/" class="active" aria-current="page">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a></nav>
   </div>
 </header>
 </div>
@@ -104,7 +106,9 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
 <h1>専門英単語フラッシュカード</h1>
 <p class="lead">試験・実務に直結する専門英単語を、科目別のフラッシュカードで。
 カードをめくって意味を思い出せるかテストできます。すべて無料。</p>
+<p><a class="kw-entry" href="/word-search/">すべての公開単語帳を横断検索 →</a></p>
 <div class="card-grid"><a class="card card-uscpa" href="/vocab/uscpa/"><span class="card-icon">📊</span><h2>USCPA英単語</h2><p>USCPA（米国公認会計士）試験の頻出英単語1000語。FAR・AUD・REGなど科目別に、日本語訳と例文つきで学べます。</p><div class="card-meta">全1000語・科目別フラッシュカード</div></a><a class="card card-legal" href="/vocab/legal/"><span class="card-icon">⚖️</span><h2>法律英単語</h2><p>契約書・訴訟・会社法など実務で使う法律英単語1000語。分野別に、日本語訳と例文つきで学べます。</p><div class="card-meta">全1000語・科目別フラッシュカード</div></a></div>
+<section class="ks-preview"><h2>科目・実務分野から直接選ぶ</h2><p>収録語数と分野を確認して、必要な単語帳を開けます。</p><section class="ks-set"><h3>USCPA英単語</h3><div class="ks-subjects"><a href="/vocab/uscpa/?subject=FAR"><strong>財務会計</strong><small>Financial Accounting and Reporting · 330語</small></a><a href="/vocab/uscpa/?subject=AUD"><strong>監査・証明業務</strong><small>Auditing and Attestation · 160語</small></a><a href="/vocab/uscpa/?subject=REG"><strong>税法・ビジネス法</strong><small>Regulation · 200語</small></a><a href="/vocab/uscpa/?subject=BAR"><strong>ビジネス分析</strong><small>Business Analysis and Reporting · 120語</small></a><a href="/vocab/uscpa/?subject=ISC"><strong>情報システム</strong><small>Information Systems and Controls · 90語</small></a><a href="/vocab/uscpa/?subject=TCP"><strong>税務コンプライアンス</strong><small>Tax Compliance and Planning · 100語</small></a></div></section><section class="ks-set"><h3>法律英単語</h3><div class="ks-subjects"><a href="/vocab/legal/?subject=CONTRACT"><strong>契約一般</strong><small>Contracts · 200語</small></a><a href="/vocab/legal/?subject=CLAUSE"><strong>契約条項</strong><small>Contract Clauses · 180語</small></a><a href="/vocab/legal/?subject=CORP"><strong>会社法</strong><small>Corporate Law · 120語</small></a><a href="/vocab/legal/?subject=LIT"><strong>訴訟</strong><small>Litigation · 130語</small></a><a href="/vocab/legal/?subject=FIN"><strong>金融</strong><small>Finance · 90語</small></a><a href="/vocab/legal/?subject=IP"><strong>知的財産</strong><small>Intellectual Property · 80語</small></a><a href="/vocab/legal/?subject=EMP"><strong>労働・雇用</strong><small>Employment Law · 70語</small></a><a href="/vocab/legal/?subject=CRIM"><strong>刑事</strong><small>Criminal Law · 50語</small></a><a href="/vocab/legal/?subject=PROP"><strong>不動産・財産</strong><small>Property Law · 50語</small></a><a href="/vocab/legal/?subject=GEN"><strong>法律一般</strong><small>General Legal Terms · 30語</small></a></div></section></section>
 <div class="note-box">📕 <strong>例文つきの完全版はKindleで。</strong>
 当サイトは日々の投稿の復習・自己テスト用です。全語を例文つきでまとめて学びたい方は、
 Kindle版（Anki用データのおまけつき）をご検討ください。</div>
@@ -127,13 +131,14 @@ USCPAはFAR・AUD・REG・BAR・ISC・TCP、法律英語は契約一般・契約
   <div class="container">
     <p class="footer-brand"><img src="/static/kokemaru.svg?v=b8325e6d" alt="" width="44" height="46" loading="lazy">Kokeniwa English</p>
     <p class="footer-tagline">苔むすように、言葉を育てる。英語を毎日すこしずつ。</p>
-    <nav class="footer-nav" aria-label="フッタ"><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/" class="active" aria-current="page">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a><a href="/sns/">SNS</a></nav>
+    <nav class="footer-nav" aria-label="フッタ"><a href="/library/">教材を探す</a><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/" class="active" aria-current="page">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a><a href="/sns/">SNS</a></nav>
 <p class="footer-sister">姉妹サイト <a href="https://ja.kokeniwa.net" hreflang="en" rel="noopener">Kokeniwa Japanese</a><span class="footer-sister-note">日本語を学ぶ英語話者向け（サイトは英語）</span></p>
     <p class="footer-legal"><a href="/privacy/">プライバシーポリシー</a></p>
     <p class="copyright">&copy; Kokeniwa English</p>
   </div>
 </footer>
-<script src="/static/experience.js?v=38b074b3" defer></script>
+<script src="/static/experience.js?v=07b273b6" defer></script>
+<script src="/static/public-navigation.js?v=ddde0f0e" defer></script>
 
 <script src="/static/announce.js?v=4e6f519c" defer></script>
 <script src="/static/pwa.js?v=5d9f4db9" defer></script>

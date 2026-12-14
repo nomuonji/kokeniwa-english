@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://en.kokeniwa.net/static/og/default.png?v=06c8fbe7">
 <meta name="theme-color" content="#4d6a38">
 <meta name="application-name" content="Kokeniwa English">
-<meta name="app-version" content="951c3eb85c90617d">
+<meta name="app-version" content="ce381b563991abbf">
 <link rel="icon" href="/static/favicon.svg?v=934cb3c0" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=d06e301b">
 <link rel="manifest" href="/static/manifest.webmanifest">
@@ -36,11 +36,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap">
 <link rel="stylesheet" href="/static/pop.css?v=1ac1a8fb">
+<link rel="stylesheet" href="/static/garden-pro.css?v=318d141b">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5KC79PZK8"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G-R5KC79PZK8");}
+if(location.hostname==="en.kokeniwa.net"){window.KokeniwaAnalyticsEnabled=true;gtag("js",new Date());gtag("config","G-R5KC79PZK8");}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Kokeniwa English", "alternateName": "苔庭 英語", "description": "英文解釈トレーニング200問、USCPA英単語1000語、法律英単語1000語、英検準1級ほか一般英単語トレーニングを無料で学べる英語学習サイト「Kokeniwa（苔庭）」。ThreadsのSNS投稿と連動しています。", "url": "https://en.kokeniwa.net/", "inLanguage": "ja", "publisher": {"@id": "https://en.kokeniwa.net/#publisher"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://en.kokeniwa.net/#publisher", "name": "Kokeniwa English", "url": "https://en.kokeniwa.net/", "logo": "https://en.kokeniwa.net/static/apple-touch-icon.png", "sameAs": ["https://www.threads.com/@eibun_reading", "https://www.threads.com/@uscpa_vocab_jp", "https://www.threads.com/@legal_english_vocab", "https://www.threads.com/@english_vocabulary_kotsukotsu"]}</script>
 </head>
@@ -104,7 +106,7 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
       <span>Kokeniwa English</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>メニュー</button>
-    <nav id="main-nav" class="site-nav" aria-label="メイン"><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a></nav>
+    <nav id="main-nav" class="site-nav" aria-label="メイン"><a href="/library/">教材を探す</a><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a></nav>
   </div>
 </header>
 </div>
@@ -112,19 +114,33 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
 
 
 
-<section class="hero home-hero">
-  <p class="eyebrow">Kokeniwa English · 無料・登録不要</p>
-  <h1>一文を読む。<br>ひとつ、身につける。</h1>
-  <p>英文をじっくり読む日も、単語を少し覚える日も。<br>今日の学びたいことから始めましょう。</p>
-  <div class="hero-actions"><a class="follow-btn" href="/reading/articles/">長文を精読する →</a><a href="/training/">英単語を練習する →</a></div>
-  <p class="hero-bubble" aria-hidden="true">きょうも こつこつ!</p>
-  <img class="hero-mascot" src="/static/kokemaru.svg" alt="" width="132" height="142">
+<section class="hero home-hero kg-front">
+  <div class="kg-intro">
+    <p class="eyebrow"><img src="/static/kokemaru.svg" alt="" width="30" height="32">KOKENIWA ENGLISH · 無料・登録不要</p>
+    <h1>英語を、<br>読めることばに。</h1>
+    <p>英文解釈から、ニュース・会計・法律の語彙まで。読む力と、専門のことばを少しずつ育てる英語学習サイト。</p>
+    <div class="hero-actions"><a class="kg-primary" href="/reading/">英文解釈を練習する →</a><a href="/library/">教材を探す →</a></div>
+  </div>
+  
+<div class="kg-lesson">
+  <div class="kg-lesson-label"><span>TRY A SENTENCE</span><span>No.1 / 構文把握</span></div>
+  <p class="kg-lesson-sentence" lang="en">That the committee approved the proposal without a single objection surprised even its most optimistic supporters.</p>
+  <p class="kg-lesson-prompt">意味を思い浮かべてから、全文訳を開いてみましょう。</p>
+  <details><summary>全文訳を確かめる</summary><p>委員会が一つの異議もなくその提案を承認したことは、最も楽観的な支持者たちさえ驚かせた。</p></details>
+  <a href="/reading/1/">この英文の問題を解く →</a>
+</div>
 </section>
+<nav class="kg-facts" aria-label="公開教材の収録数">
+  <a href="/reading/"><strong>200</strong><small>英文解釈の問題</small></a>
+  <a href="/vocab/"><strong>2,000</strong><small>会計・法律の英単語</small></a>
+  <a href="/training/"><strong>2,995</strong><small>一般英単語カード</small></a>
+</nav>
 <div class="learning-paths" aria-label="目的から選ぶ">
   <a href="/reading/"><span>01 / 読む</span><strong>一文の理解を確かめる</strong><small>英文解釈・全文訳つき →</small></a>
   <a href="/training/"><span>02 / 覚える</span><strong>使える語彙を増やす</strong><small>英検・ニュース・ドラマ →</small></a>
   <a href="/vocab/"><span>03 / 専門を学ぶ</span><strong>仕事と資格の英語</strong><small>USCPA・法律英単語 →</small></a>
 </div>
+<section class="kg-home-entry"><div><h2>今日の学びを見つける</h2><p>英文解釈・英単語・専門英語・学習ガイドを横断して探す。</p></div><a class="kg-primary" href="/library/">教材を探す →</a></section>
 <div class="section-head"><h2>学習メニュー</h2></div>
 
 <div class="card-grid">
@@ -240,13 +256,14 @@ if(location.hostname==="en.kokeniwa.net"){gtag("js",new Date());gtag("config","G
   <div class="container">
     <p class="footer-brand"><img src="/static/kokemaru.svg?v=b8325e6d" alt="" width="44" height="46" loading="lazy">Kokeniwa English</p>
     <p class="footer-tagline">苔むすように、言葉を育てる。英語を毎日すこしずつ。</p>
-    <nav class="footer-nav" aria-label="フッタ"><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a><a href="/sns/">SNS</a></nav>
+    <nav class="footer-nav" aria-label="フッタ"><a href="/library/">教材を探す</a><a href="/reading/articles/">長文精読</a><a href="/reading/">一文問題</a><a href="/training/">英単語</a><a href="/vocab/">専門英語</a><a href="/blog/">学習ブログ</a><a href="/books/">書籍</a><a href="/sns/">SNS</a></nav>
 <p class="footer-sister">姉妹サイト <a href="https://ja.kokeniwa.net" hreflang="en" rel="noopener">Kokeniwa Japanese</a><span class="footer-sister-note">日本語を学ぶ英語話者向け（サイトは英語）</span></p>
     <p class="footer-legal"><a href="/privacy/">プライバシーポリシー</a></p>
     <p class="copyright">&copy; Kokeniwa English</p>
   </div>
 </footer>
-<script src="/static/experience.js?v=38b074b3" defer></script>
+<script src="/static/experience.js?v=07b273b6" defer></script>
+<script src="/static/public-navigation.js?v=ddde0f0e" defer></script>
 
 <script src="/static/announce.js?v=4e6f519c" defer></script>
 <script src="/static/pwa.js?v=5d9f4db9" defer></script>
