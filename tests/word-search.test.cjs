@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");
+const {search}=require("../site/static/word-search.js");
+const decks=[{path:"/vocab/legal/",label:"Legal",words:[{id:12,t:"subject to",m:"条件に従う",s:"CLAUSE"},{id:13,t:"subject",m:"主語"},{id:14,t:"notwithstanding",m:"にもかかわらず"}]},{path:"/vocab/n5/",label:"N5",words:[{id:1,j:"学校",k:"がっこう",r:"gakkou",e:"school"},{id:2,j:"学校の先生",k:"がっこうのせんせい",e:"school teacher"}]}];
+assert.equal(search(decks,"ＳＵＢＪＥＣＴ　ＴＯ").items[0].link,"/vocab/legal/?subject=CLAUSE#w12");
+assert.equal(search(decks,"school").items[0].term,"学校");
+assert.equal(search(decks,"gakkou").items[0].term,"学校");
+assert.equal(search(decks,"school teacher").total,1);
+assert.equal(search(decks,"条件").total,1);
+assert.equal(search(decks,"nonsense").total,0);
+assert.equal(search(decks,"").total,0);
+assert.equal(search(decks,"school",1).items.length,1);
+console.log("Word search: exact/prefix ranking, multilingual normalization, direct card links, limit OK");
