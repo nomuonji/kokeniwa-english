@@ -394,6 +394,16 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 分詞構文 問題 | 210 | 0 |
 
+### E-11 | 関係代名詞の格・節境界の診断
+
+- Priority: P2 (existing stock regrouped; no new demand measurement)
+- Destination: /blog/english-relative-pronoun-exercises/
+- Edge: 文法の誤読診断・独自演習・関連読解教材への接続。一般的な問題一覧ではなく、構造と意味を比較する。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 関係代名詞 問題 | 880 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
