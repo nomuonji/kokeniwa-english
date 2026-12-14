@@ -12,8 +12,8 @@ raw_html: true
 <p>英文の構造を理解する能力がいらない、という主張と、英文解釈だけを扱う参考書を別に買う必要がない、という主張は違います。前者は読むこと自体と切り離しにくい能力の話で、後者は学習手段の選択です。長文の復習で誤読した文を丁寧に調べれば、独立した解釈書なしでも構造の練習はできます。</p>
 <p>逆に、一冊終わらせても未知の英文で同じ誤読を繰り返すなら、解釈書を終えた事実は読解力の証明になりません。</p>
 <figure class="kw-concept"><p class="kw-diagram-title">どこで読み違えているかを見つける</p><div class="kw-diagram-row"><strong>語彙</strong><div class="kw-diagram-flow"><span>意味を確認</span><b>→</b><span>それだけで読める？</span></div></div><div class="kw-diagram-row"><strong>構文</strong><div class="kw-diagram-flow"><span>全単語が既知</span><b>→</b><span>主体・否定・修飾が正しい？</span></div></div><div class="kw-diagram-row"><strong>文脈・速度</strong><div class="kw-diagram-flow"><span>一文は正確</span><b>→</b><span>段落の結論と根拠を選べる？</span></div></div><figcaption>この分類は学習配分を決める目安です。標準化された能力検査ではありません。</figcaption></figure>
-<h2>最初に実演：単語は同じなのに意味が逆転する</h2>
-<table><caption>not の位置だけを変更した例</caption><thead><tr><th scope="col">英文</th><th scope="col">文が保証すること</th></tr></thead><tbody><tr><td lang="en">Not all applicants passed the test.</td><td>合格しなかった応募者がいる。全員不合格かどうかは不明。</td></tr><tr><td lang="en">All applicants failed the test.</td><td>応募者は全員不合格だった。</td></tr></tbody></table>
+<h2>最初に実演：知っている単語だけでも、否定の範囲で意味が変わる</h2>
+<table><caption>全員合格の否定と全員不合格の違い</caption><thead><tr><th scope="col">英文</th><th scope="col">文が保証すること</th></tr></thead><tbody><tr><td lang="en">Not all applicants passed the test.</td><td>合格しなかった応募者がいる。全員不合格かどうかは不明。</td></tr><tr><td lang="en">All applicants failed the test.</td><td>応募者は全員不合格だった。</td></tr></tbody></table>
 <p>どちらにも応募者・試験という共通の語がありますが、第一文は全員合格を否定するだけです。「一部は合格した」とまで断定するのも、文面だけでは行き過ぎです。第二文は全員について不合格を述べています。否定の範囲を取らずに「だいたい不合格の話」と処理すると、設問の結論を間違えます。</p>
 <p>もう一組、語彙の増加では直せない違いを試しましょう。</p>
 <blockquote><p lang="en">The students who missed the meeting received an email.</p><p lang="en">The students, who missed the meeting, received an email.</p></blockquote>
