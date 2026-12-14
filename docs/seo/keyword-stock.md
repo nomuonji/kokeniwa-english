@@ -425,6 +425,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | 英文解釈 問題 | 210 | 1 |
 | 英文解釈 問題 無料 | 20 | 1 |
 
+### E-14 | 長文読解の実戦・根拠照合
+
+- Priority: P2 (existing reading stock regrouped; no new demand measurement)
+- Destination: /blog/english-long-reading-practice/ → /reading/
+- Edge: 文章全体の理解を求める無料長文演習。事実の照合・複数段落の統合・主張の限界・推論と事実の区別を、二つの自作長文と根拠箇所付きの設問で練習する。総合構文診断（E-13）とは目的を分ける。
+- Competitor check (2026-12-14): https://juken-supportnav.com/english_chobun_part1/ ; https://school-plus.org/library/kou-en/chobun/ . Multiple free passages with translations and explanations already exist. Do not claim a market gap; emphasize explicit evidence and tempting but unsupported inferences.
+- Source: original reading baseline, no new volume observation. Paid-ad competition is not organic difficulty.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 長文 問題 無料 | 140 | 5 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
