@@ -218,3 +218,134 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 | 英文解釈 勉強法 | 210 | 2 |
 | 英文解釈 問題集 | 170 | 20 |
 
+## Grouped edge expansion — 2026-12-14
+
+Scope: follow-up research for the previous five edge themes. All rows below have nonzero Google Ads historical volume (Dec 2025–Nov 2026; Japan/ja or US/en as above). Priority A/B is research priority, not predicted SEO ease. Organic competition is a qualitative cluster assessment, not paid competition or a complete localized Google ranking check. Sources are observed public search results, not evidence of absent features. Treat related variants as overlapping; do not sum volumes. Zero/missing-volume ideas omitted.
+
+Use group IDs as the planning units. Each group maps to an existing or proposed hub; individual rows are query opportunities, not a mandate for individual pages. Preserve intentional noindex and Kindle paid material. Broad/high-volume meaning queries must satisfy basic translation intent before the distinctive exercise. No pages published in this research pass.
+
+### E-01 | 英文解釈は本当に必要か
+
+- Priority: A
+- Destination: /blog/eibun-kaishaku-how-to/
+- Edge: 反論を入口にして、短い実演で必要な人・不要な人を分ける。TOEIC/共通テスト/大学別は独立した証拠がない限り同じページの節にする。
+- Organic competition: 中〜高、関連する読解診断は塾も提供。『いらない』個別の順位は未取得。
+- Competitor/own-site evidence (2026-12-14): https://www.e-yobi.com/e-yobi/e-yobi-blog/7145/
+- Next gate: 自作の3問で語彙・構文・推論の誤答を分ける。既存問題へ。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英文解釈 いらない 人 | 70 | 0 |
+| 英文解釈 いらない 共通テスト | 20 | 0 |
+| toeic 英文解釈 いらない | 30 | 0 |
+| 英文解釈 いらない 知恵袋 | 20 | 0 |
+| 早稲田 英文解釈 いらない | 20 | 0 |
+| 東大 英文解釈 いらない | 10 | 0 |
+
+### E-02 | 読めるのに解けない・頭に残らない
+
+- Priority: A
+- Destination: /reading/ + /blog/english-long-reading-method/
+- Edge: 既存短文診断に、短い段落と設問を追加し、構文・段落の要旨・根拠選択のどこで失点するか分離する。記憶・集中の問題を英語力だけに帰さない。
+- Organic competition: 高。塾記事は既に原因分類、同一英文での比較、設問処理まで説明。実際の採点体験で比較する。
+- Competitor/own-site evidence (2026-12-14): https://www.e-yobi.com/e-yobi/e-yobi-blog/7145/ ; https://katsu-juku.jp/20260913_3391 ; https://fast-up.jp/blog/1234
+- Next gate: 既存演習の短文と段落問題の量を確認。診断後に別問題へ進めることを試す。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 長文 読めるのに 解けない | 20 | 1 |
+| 英語 長文 単語はわかる | 10 | 0 |
+| 英文 読んでも 頭に入らない | 10 | 0 |
+| 英語 長文 スラッシュ リーディング | 30 | 11 |
+| 英語 主語 見つけ方 | 20 | 0 |
+| 英語 動詞 見つけ方 | 10 | 0 |
+| 英語 二重否定 例文 | 20 | 0 |
+| 部分否定 全否定 違い | 10 | 0 |
+
+### E-03 | 皮肉の解読：褒められたのか嫌味か
+
+- Priority: B
+- Destination: /reading/category/tone-irony/ + /blog/phrasal-verbs-and-idioms/
+- Edge: 同じ英語発話を成功時/失敗時に置き、文字通りの評価と意図を答えさせる。音声・状況・相手を変える。実在映画台詞の転載ではなく自作会話。
+- Organic competition: 高。映画フレーズ41選やビジネス英語の例文が既にある。フレーズ集では競争しない。
+- Competitor/own-site evidence (2026-12-14): https://www.haradaeigo.com/movie/phrases/theme/sarcasm/ ; https://www.hitachi-systems.com/report/specialist/business-english/13/index.html
+- Next gate: 一問の解説だけでなく未知の文脈への転移を確認する。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 皮肉 一覧 | 90 | 0 |
+| 英語 皮肉 ジョーク | 260 | 0 |
+| 英語 皮肉 名言 | 20 | 0 |
+| 英語 皮肉 フレーズ | 170 | 0 |
+
+### E-04 | 原則・例外・適用範囲を反転させる語
+
+- Priority: A
+- Destination: /blog/legal-english-contract-terms/ → 条件表現の比較演習（候補）
+- Edge: 一般的な意味を先に答え、架空契約文で条件を差し替え、どの事実が必要かを選ぶ。各用語の例文と比較ハブをつなぐ。
+- Organic competition: 高。専門家解説が存在する。個別語の順位未精査。
+- Competitor/own-site evidence (2026-12-14): https://www.mkikuchi-law.com/category/1850518.html
+- Next gate: 契約学習の意図と一般翻訳意図を切り分け、個別法的結論を出さない。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| notwithstanding anything to the contrary 意味 | 10 | 0 |
+| unless otherwise specified 意味 | 30 | 0 |
+| provided however that 意味 | 10 | 0 |
+| subject to change 意味 | 170 | 0 |
+| subject to approval 意味 | 10 | 0 |
+| in the event that 意味 | 40 | 0 |
+| insofar as 意味 | 260 | 0 |
+| to the extent that 意味 | 140 | 0 |
+| as applicable 意味 | 70 | 0 |
+| as the case may be 意味 | 40 | 0 |
+
+### E-05 | 契約書内の参照先・根拠を追う
+
+- Priority: A
+- Destination: /blog/legal-english-contract-terms/ → 参照語比較（候補）
+- Edge: herein/hereof/thereof等を短い2条の契約で解き、何を指しているか色分け。in accordance with/pursuant toは根拠の違いを文脈別に扱う。
+- Organic competition: 高。弁護士Q&Aに実際の条文例と訳がある。辞書で競わない。
+- Competitor/own-site evidence (2026-12-14): https://www.english-contract.jp/faq/detail/post_4517/ ; https://www.mkikuchi-law.com/category/1850518.html
+- Next gate: 参照先を正答できる問題を用意。対象・根拠の曖昧さを無理に一意化しない。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| in accordance with 意味 | 880 | 0 |
+| pursuant to 意味 | 390 | 0 |
+| herein 意味 | 260 | 0 |
+| hereof 意味 | 40 | 0 |
+| thereof 意味 | 320 | 0 |
+| therein 意味 | 110 | 0 |
+| hereunder 意味 | 50 | 0 |
+| for and on behalf of 意味 | 50 | 0 |
+
+### E-06 | 契約の前提・みなし・義務・補償
+
+- Priority: A
+- Destination: /blog/legal-english-contract-terms/ → 役割別演習（候補）
+- Edge: whereasは前文と義務条項を区別、deemedは事実と扱いの差、shall notは否定の範囲、indemnify/hold harmlessは文中の主体と対象を読む。一般英語の意味も先に答える。
+- Organic competition: 高。Whereas条項の弁護士解説が存在。法律解釈を競わず読解教育で検証。
+- Competitor/own-site evidence (2026-12-14): https://www.english-contract.jp/faq/detail/post_4509/ ; https://www.mkikuchi-law.com/category/1850518.html
+- Next gate: 各語は別の意図が成立する場合のみページ化。法的効力・翻訳の保証なし。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| whereas 意味 | 4400 | 0 |
+| deemed 意味 | 880 | 0 |
+| deem 意味 契約書 | 10 | 0 |
+| shall 意味 契約書 | 10 | 0 |
+| shall not 意味 | 170 | 0 |
+| including but not limited to 意味 | 40 | 0 |
+| reasonable efforts 意味 | 10 | 0 |
+| material breach 意味 | 20 | 0 |
+| hold harmless 意味 | 40 | 0 |
+| indemnify 意味 | 1000 | 0 |
+
+### Planning cautions
+
+- Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
+- Commercial ita bag variants with strong retail intent are not default article targets; target fit/layout queries using existing tools.
+- Avoid copying competitor article structure, copyrighted manga panels or paid Kindle examples. Use original examples and evidence-backed definitions.
+- No new keyword database write; this repository is the canonical stock.
+
