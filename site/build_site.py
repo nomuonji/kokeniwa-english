@@ -246,7 +246,7 @@ def build(cfg):
 
     # --- sitemap（noindexページは除外） / RSS / robots / _headers ---
     # 更新日が分かるコンテンツだけ lastmod を付ける
-    lastmod = {blog_tpl.article_url(a): a["date"] for a in articles}
+    lastmod = {blog_tpl.article_url(a): a.get("updated", a["date"]) for a in articles}
     lastmod.update({reading_articles_tpl.article_url(a): a["date"] for a in reading_articles})
     urls = "\n".join(
         f"  <url><loc>{cfg['base_url']}{path}</loc>"
