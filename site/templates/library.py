@@ -81,10 +81,7 @@ def render(cfg, pages, indexable):
         cards = []
         for path, label, desc in items:
             cards.append(f'<li class="kl-item" data-resource="{esc(path)}"><a href="{esc(path)}">'
-                         f'<strong>{esc(label)}</strong><span>{esc(desc)}</span></a>'
-                         f'<button class="kl-save" type="button" hidden aria-pressed="false" '
-                         f'aria-label="{esc(("保存: " if ja else "Save: ") + label)}">'
-                         f'{"保存" if ja else "Save"}</button></li>')
+                         f'<strong>{esc(label)}</strong><span>{esc(desc)}</span></a></li>')
         root = next((i for i in items if i[0] == prefix), None)
         link = (f'<a class="kl-hub" href="{esc(prefix)}">{"カテゴリを開く" if ja else "Explore section"} →</a>'
                 if root else "")
@@ -100,16 +97,13 @@ def render(cfg, pages, indexable):
 </section>
 <div class="kl-controls" hidden>
   <label for="kl-search">{"教材・記事を検索" if ja else "Find a resource"}</label>
-  <input id="kl-search" type="search" autocomplete="off" placeholder="{"英文解釈・法律・句動詞…" if ja else "Grammar, reading, JLPT…"}">
-  <label class="kl-only"><input id="kl-saved" type="checkbox">{"保存済みだけ" if ja else "Saved only"}</label>
+  <div class="kl-searchline"><input id="kl-search" type="search" autocomplete="off" placeholder="{"英文解釈・法律・句動詞…" if ja else "Grammar, reading, JLPT…"}"><button id="kl-clear" type="button" hidden>{"クリア" if ja else "Clear"}</button></div>
   <p id="kl-status" role="status" aria-live="polite"></p>
 </div>
-<div class="kl-catalog" data-save="{"保存" if ja else "Save"}" data-saved="{"保存済み" if ja else "Saved"}"
- data-count="{"件の教材・記事" if ja else "matching resources"}"
- data-error="{"このブラウザでは保存できません。" if ja else "Saving is unavailable in this browser."}">
+<div class="kl-catalog" data-count="{"件の教材・記事" if ja else "matching resources"}" data-empty="{"別の語句で検索してください" if ja else "Try a different search"}">
   {"".join(sections)}
 </div>
-<p class="kl-foot">{"保存はこのブラウザ内に記録されます。書籍の読者特典はライブラリに含まれません。" if ja else "Saved resources stay in this browser. Purchaser-only bonus pages are not listed."}</p>
+<p class="kl-foot">{"書籍の読者特典と非公開対象ページは一覧に含めていません。" if ja else "Purchaser bonus pages and excluded resources are not listed."}</p>
 """
     return layout.page(cfg, title=title, description=description, path="/library/", content=content,
                        breadcrumbs=[("/library/", title)], active_nav="/library/", wide=True,
