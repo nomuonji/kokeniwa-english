@@ -106,3 +106,6 @@ USCPA対策では、TOEICの点数だけでなく次の処理ができるかを�
 単語の**例文と対訳**は[Kindle版『USCPA頻出英単語1000』](/books/)にまとめています（Kindle Unlimited 対象、Anki用データの読者特典つき）。
 
 毎日少しずつ触れたい方は、[Threadsでの配信](/sns/)も復習のきっかけとして使えます。
+
+
+英語の指示・会計用語・会計知識のどれでつまずくかは、[USCPAの英語力診断8問](/blog/uscpa-english-level-diagnosis/)で実際に確かめられます。
