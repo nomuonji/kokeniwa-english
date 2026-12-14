@@ -361,6 +361,81 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Avoid copying competitor article structure, copyrighted manga panels or paid Kindle examples. Use original examples and evidence-backed definitions.
 - No new keyword database write; this repository is the canonical stock.
 
+## Evidence-first keyword stock — 2026-12-14
+
+Purpose: prioritize queries for which original, inspectable learning resources or real-world evidence deliver material value beyond generated prose. This is an editorial quality hypothesis, not a measured AI-classification or Google-ranking probability. Google guidance: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content/ . Demand: Google Ads historical proxy, Dec 2025–Nov 2026, Japan/ja. Ads competition is not SEO difficulty. Organic competition labels below are cluster-level observations or explicitly unverified. Do not add volumes of close variants. No page creation is authorized by this list alone.
+
+Audience hypotheses: english-restart-consumer v0.1 r1; workplace-reading-consumer v0.1 r1; qualification-investment-consumer v0.1 r1; search demand measured independently. Production gate: identify actual sources/rights, inspect existing page, specify original artifact, verify factual/educational correctness and usability; if these cannot be delivered, do not produce an article. Never claim first-hand experience or tests not actually performed. Prefer substantive upgrades of existing canonical pages. For an unassigned group, related rows are not individual page mandates.
+
+### Q-E01 | 難文を実際に解く・誤読箇所を確かめる
+
+- Organic competition: High: free entrance-exam exercises already exist (https://www.kokonyushieigokyozai.com/英文解釈特訓/); individual query rankings unverified.
+- Required original deliverable / release gate: 自作難文の構造・誤訳選択・解答根拠をセットにする。既存長文カテゴリを拡張し、有料例文は使わない。PDFは実際に印刷検証したもののみ。
+
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文解釈 難問 | 50 | 4 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英文解釈 例文 | 50 | 0 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英語 構文 例文 | 10 | 0 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英語 長文 問題 pdf | 50 | 4 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英語 長文 プリント | 50 | 0 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英語 長文 問題集 無料 | 110 | 7 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+
+### Q-E02 | 文型・構造を自力で判定する
+
+- Organic competition: Unverified: exact SERPs not sampled; tools and worksheets require separate intent checks.
+- Required original deliverable / release gate: 同一英文に対する誤った係り受けと正しい係り受けを提示し、段階開示・採点・転移問題を実装。解析ツール需要は実際に動作する場合だけ対象。
+
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英語 構文 一覧 pdf | 260 | 3 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 構文解析 サイト | 30 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英文 構造 分析 | 50 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 構文解析 ツール | 10 | 4 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 文型 問題 | 320 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 文型 クイズ | 20 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 文型 問題 pdf | 90 | 4 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| svoc 問題 | 70 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 比較 問題 | 70 | 0 | review | [/reading/category/comparison/](https://en.kokeniwa.net/reading/category/comparison/) |
+| 英語 長文 スラッシュ | 170 | 4 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+
+### Q-E03 | 実物の英文財務諸表を読み解く
+
+- Organic competition: High: specialist guides already cover BS/PL/CF (https://uscpa.prism-ai.jp/financial-statements-english/). Official source starting point: https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements
+- Required original deliverable / release gate: SEC等の原文の会社・年度・項目を特定し、数字と注記の対応を読解する独自設問を作る。翻訳用語表だけでは不可。投資助言・会計判断は対象外。
+
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文 財務諸表 読み方 | 10 | 0 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英文 決算書 読み方 | 10 | 12 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英文 決算書 | 10 | 0 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英語 決算書 | 480 | 1 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+
+### Q-E04 | 資格試験の設問を自力で読む
+
+- Organic competition: High: official AICPA sample test exists https://www.aicpa-cima.com/resources/article/get-familiar-with-the-cpa-exam-by-practicing-with-our-sample-tests ; exact rankings unverified.
+- Required original deliverable / release gate: 公式サンプルへのリンクと、独自の練習設問で会計知識不足と英文の条件読み違いを分ける。実際の試験問題・Kindle限定素材の転載不可。
+
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| uscpa サンプル問題 | 10 | 7 | review | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
+| 英文会計 問題 | 10 | 0 | review | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
+| 英検準1級 語彙問題 | 260 | 12 | review | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
+| 英検準1級 大問1 | 110 | 1 | review | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
+
+### Q-E05 | 契約文の構造と条項の読み方
+
+- Organic competition: Unverified exact SERPs; template/download and language-learning intentions differ.
+- Required original deliverable / release gate: 教育用の架空契約書の構造を図解し、条件を変えたときの読解の違いを示す。実用ひな形を提供できない場合はテンプレート意図を狙わない。個別契約の法的判断はしない。
+
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文契約書 サンプル | 50 | 7 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| 英文契約書 ひな形 | 10 | 33 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| nda 英語 ひな形 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| 英文契約書 秘密保持 | 10 | 19 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+
+
 ## Existing articles without covered stock keywords
 
 The following legacy articles already existed on 2026-12-14. Their target queries may be outside this research stock, or precise coverage still needs review. They are **not** new article candidates. Check them before choosing any keyword. When a covered keyword is assigned, remove the corresponding exception. New non-SEO articles require an explicit per-file explanation here; new SEO articles must instead be linked to a covered keyword in this stock.
