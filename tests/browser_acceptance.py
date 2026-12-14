@@ -39,6 +39,13 @@ def main():
                 context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base+"/") else route.abort())
                 page=context.new_page()
                 inspect(page,base+"/","home-"+name)
+                lesson=page.locator(".kg-lesson details")
+                assert lesson.count() == 1
+                lesson.locator("summary").click()
+                assert lesson.get_attribute("open") is not None
+                assert lesson.locator("p").is_visible()
+                assert page.locator(".kg-facts a").count() == 3
+                lesson.locator("summary").click()
                 if width==390:
                     toggle=page.locator(".menu-toggle")
                     toggle.click()
