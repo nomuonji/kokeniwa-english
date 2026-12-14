@@ -1154,6 +1154,54 @@ def main():
                 exercises.first.scroll_into_view_if_needed()
                 exercises.first.locator("summary").click()
                 page.screenshot(path=str(OUT / ("seo-english-sentence-parsing-exercises-exercise-"+name+".png")))
+                inspect(page,base+"/blog/funny-english-mishearings/","seo-funny-english-mishearings-"+name)
+                assert "/blog/funny-english-mishearings/" in articles
+                assert page.locator(".kw-diagram-row").count()==3
+                panel=page.locator('svg[aria-label^="Original word boundary diagram"]')
+                assert panel.count()==1 and panel.is_visible()
+                assert panel.evaluate("(el)=>el.getBoundingClientRect().width <= document.documentElement.clientWidth")
+                assert page.locator("#soramimi-lab button[data-say]").count()==16
+                assert page.request.get(base+"/static/soramimi-listening.js").ok
+                page.evaluate("""() => {
+                    window.__speechCalls = [];
+                    Object.defineProperty(window, 'speechSynthesis', {configurable:true,value:{
+                        cancel(){ window.__speechCalls.push('cancel'); },
+                        getVoices(){return [];},
+                        speak(u){window.__speechCalls.push([u.text,u.lang,u.rate]); u.onstart(); u.onend();}
+                    }});
+                    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {
+                        constructor(text){this.text=text;}
+                    }});
+                }""")
+                first=page.locator("#soramimi-lab .editorial-practice li").first
+                first.locator('button[data-rate="1"]').click()
+                first.locator('button[data-rate="0.75"]').click()
+                assert page.evaluate("window.__speechCalls")==["cancel",["Show you.","en-US",1],"cancel",["Show you.","en-US",0.75]]
+                assert page.locator("[data-speech-status]").inner_text()=="再生終了。"
+                page.locator("[data-stop-speech]").click()
+                assert page.locator("[data-speech-status]").inner_text()=="停止しました。"
+                page.evaluate("window.speechSynthesis.speak = u => u.onerror()")
+                first.locator('button[data-rate="1"]').click()
+                assert "再生できませんでした" in page.locator("[data-speech-status]").inner_text()
+                page.evaluate("Object.defineProperty(window,'speechSynthesis',{configurable:true,value:undefined})")
+                first.locator('button[data-rate="1"]').click()
+                assert "この環境では" in page.locator("[data-speech-status]").inner_text()
+                for selector,count in [(".editorial-practice details",8),(".transfer-practice details",4)]:
+                    exercises=page.locator(selector)
+                    assert exercises.count()==count
+                    for detail in exercises.all():
+                        answer=detail.locator("p").first
+                        assert detail.get_attribute("open") is None and not answer.is_visible()
+                        detail.locator("summary").click()
+                        assert answer.is_visible()
+                        detail.locator("summary").click()
+                        assert detail.get_attribute("open") is None and not answer.is_visible()
+                for link in page.locator(".ke-toc a").all():
+                    assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",link.get_attribute("href"))
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                og=page.locator('meta[property="og:image"]').get_attribute("content")
+                assert "/static/og/blog/funny-english-mishearings.png" in og
+                assert page.request.get(base+"/static/og/blog/funny-english-mishearings.png").ok
                 inspect(page,base+"/blog/english-idioms-list/","seo-english-idioms-list-"+name)
                 assert "/blog/english-idioms-list/" in articles
                 assert page.locator("table td strong[lang=en]").count()==48
