@@ -24,7 +24,7 @@ def asset(path):
     h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
     return f"{path}?v={h}"
 
-NAV_ITEMS = [('/my-study/', '学習記録'), ('/library/', '教材を探す'), ('/reading/articles/', '長文精読'), ('/reading/', '一文問題'), ('/training/', '英単語'), ('/vocab/', '専門英語'), ('/blog/', '学習ブログ'), ('/books/', '書籍')]
+NAV_ITEMS = [('/library/', '教材を探す'), ('/reading/articles/', '長文精読'), ('/reading/', '一文問題'), ('/training/', '英単語'), ('/vocab/', '専門英語'), ('/blog/', '学習ブログ'), ('/books/', '書籍')]
 
 
 
@@ -309,8 +309,6 @@ def page(cfg, *, title, description, path, content, breadcrumbs=None,
 {extra_scripts}
 <script src="{esc(asset("/static/announce.js"))}" defer></script>
 <script src="{esc(asset("/static/pwa.js"))}" defer></script>
-<script src="{esc(asset("/static/study-garden-model.js"))}" defer></script>
-<script src="{esc(asset("/static/study-garden.js"))}" defer></script>
 </body>
 </html>
 """
