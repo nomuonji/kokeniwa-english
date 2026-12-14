@@ -1156,7 +1156,7 @@ def main():
                 page.screenshot(path=str(OUT / ("seo-english-sentence-parsing-exercises-exercise-"+name+".png")))
                 inspect(page,base+"/blog/uscpa-vocabulary-list/","seo-uscpa-vocabulary-list-"+name)
                 assert "/blog/uscpa-vocabulary-list/" in articles
-                assert page.locator("table td strong[lang=en]").count()==32
+                assert page.locator("table td strong[lang=en]").count()==48
                 assert page.locator(".kw-diagram-row").count()==3
                 diagram=page.locator(".kw-concept")
                 assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
@@ -1165,6 +1165,15 @@ def main():
                 assert panel.evaluate("(el)=>el.getBoundingClientRect().width <= document.documentElement.clientWidth")
                 panel.scroll_into_view_if_needed()
                 page.screenshot(path=str(OUT / ("seo-uscpa-vocabulary-list-panel-"+name+".png")))
+                recall=page.locator(".uscpa-recall details")
+                assert recall.count()==6
+                for detail in recall.all():
+                    answer=detail.locator("p")
+                    assert not answer.is_visible()
+                    detail.locator("summary").click()
+                    assert answer.is_visible()
+                    detail.locator("summary").click()
+                    assert not answer.is_visible()
                 for selector,count in [(".editorial-practice details",8),(".transfer-practice details",4)]:
                     exercises=page.locator(selector)
                     assert exercises.count()==count
