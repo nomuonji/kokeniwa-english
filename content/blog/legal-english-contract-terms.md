@@ -22,6 +22,9 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 
 例示列挙と限定列挙の違いは、[including but not limited toの意味と契約書読解演習](/blog/including-but-not-limited-to-meaning/)で確認できます。
 
+
+努力と結果、具体的な行動を区別する練習には、[reasonable effortsの意味と努力義務の読解演習](/blog/reasonable-efforts-meaning/)を参照してください。
+
 ## shallは義務の標識
 
 助動詞を見つけたら、主語・動詞・対象・期限を四つの欄に書き出します。`may` は許可や裁量、`shall` は契約上の義務を示すことが多いものの、定義条項や文書全体の用法が優先されます。単語だけでなく、条項の役割と相手方の行為を確認します。
