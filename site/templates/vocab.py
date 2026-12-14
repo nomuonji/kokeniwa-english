@@ -71,11 +71,23 @@ def render_vocab_home(cfg, counts, vocab_data):
             f'<table><caption>{esc(vset["title"])}・収録データから6語</caption>'
             '<thead><tr><th scope="col">英単語</th><th scope="col">日本語の意味</th><th scope="col">練習</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div><p><a href="{href}">{label}</a></p></section>')
+    subject_sections = []
+    for key, vset in config.VOCAB_SETS.items():
+        links = []
+        for subject, meta in vset["subjects"].items():
+            n = len(vocab_data[key].get(subject, []))
+            if n:
+                links.append(f'<a href="{set_url(key)}?subject={esc(subject)}"><strong>{esc(meta["ja"])}</strong>'
+                             f'<small>{esc(meta["full"])} · {n}語</small></a>')
+        subject_sections.append(f'<section class="ks-set"><h3>{esc(vset["title"])}</h3>'
+                                f'<div class="ks-subjects">{"".join(links)}</div></section>')
     content = f"""
 <h1>専門英単語フラッシュカード</h1>
 <p class="lead">試験・実務に直結する専門英単語を、科目別のフラッシュカードで。
 カードをめくって意味を思い出せるかテストできます。すべて無料。</p>
+<p><a class="kw-entry" href="/word-search/">すべての公開単語帳を横断検索 →</a></p>
 <div class="card-grid">{"".join(cards)}</div>
+<section class="ks-preview"><h2>科目・実務分野から直接選ぶ</h2><p>収録語数と分野を確認して、必要な単語帳を開けます。</p>{"".join(subject_sections)}</section>
 <div class="note-box">📕 <strong>例文つきの完全版はKindleで。</strong>
 当サイトは日々の投稿の復習・自己テスト用です。全語を例文つきでまとめて学びたい方は、
 Kindle版（Anki用データのおまけつき）をご検討ください。</div>

@@ -19,6 +19,8 @@ from lib import config, data_loader, md
 from lib.render import esc, write_page
 from templates import blog as blog_tpl
 from templates import pages as pages_tpl
+from templates import library as library_tpl
+from templates import word_search as word_search_tpl
 from templates import reading as reading_tpl
 from templates import reading_articles as reading_articles_tpl
 from templates import training as training_tpl
@@ -188,7 +190,7 @@ def build(cfg):
 
     # --- 英単語トレーニング（確認＋ディクテーション。本体はnoindex、JSON同梱） ---
     training_counts = {k: len(v) for k, v in training_data.items()}
-    emit("/training/", training_tpl.render_training_home(cfg, training_counts))
+    emit("/training/", training_tpl.render_training_home(cfg, training_counts, training_data))
     for set_key, words in training_data.items():
         emit(training_tpl.set_url(set_key),
              training_tpl.render_trainer(cfg, set_key, words), noindex=True)
@@ -212,7 +214,7 @@ def build(cfg):
     emit("/", pages_tpl.render_home(
         cfg, reading_count=len(problems), uscpa_count=counts["uscpa"],
         legal_count=counts["legal"], training_count=sum(training_counts.values()),
-        articles=articles))
+        articles=articles, reading_problems=problems))
     emit("/sns/", pages_tpl.render_sns(cfg))
     emit("/books/", pages_tpl.render_books(cfg))
     emit("/privacy/", pages_tpl.render_privacy(cfg))
@@ -225,6 +227,10 @@ def build(cfg):
     write_page("404.html", pages_tpl.render_404(cfg))
 
     # --- 静的アセット（static/data は上で作成済みのため dirs_exist_ok） ---
+    # Public library includes sitemap routes and explicitly allowed public trainers.
+    emit("/word-search/", word_search_tpl.render(cfg), noindex=True)
+    emit("/library/", library_tpl.render(cfg, pages, indexable))
+
     static_src = config.SITE_DIR / "static"
     shutil.copytree(static_src, config.DIST_DIR / "static", dirs_exist_ok=True)
     sw_source = (static_src / "sw.js").read_text(encoding="utf-8")
@@ -242,7 +248,7 @@ def build(cfg):
 
     # --- sitemap（noindexページは除外） / RSS / robots / _headers ---
     # 更新日が分かるコンテンツだけ lastmod を付ける
-    lastmod = {blog_tpl.article_url(a): a["date"] for a in articles}
+    lastmod = {blog_tpl.article_url(a): a.get("updated", a["date"]) for a in articles}
     lastmod.update({reading_articles_tpl.article_url(a): a["date"] for a in reading_articles})
     urls = "\n".join(
         f"  <url><loc>{cfg['base_url']}{path}</loc>"

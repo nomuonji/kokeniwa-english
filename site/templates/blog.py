@@ -11,6 +11,7 @@ from pathlib import Path
 
 from lib.render import esc
 from templates import layout
+from templates.editorial import article_navigation
 
 # front matter の topic → (CSSのアクセントクラス, アイコン, URLスラッグ, アーカイブの説明)
 # 未登録の topic はデフォルト（苔緑・アーカイブ無し）で表示する。
@@ -203,7 +204,27 @@ def render_topic(cfg, name, articles, all_articles):
         breadcrumbs=[("/blog/", "ブログ"), (path, name)], active_nav="/blog/")
 
 
+
+
+# Topic-level defaults; specific article links can be selected during editorial review.
+PRACTICE_LINKS = {
+    "英文解釈": ("/reading/", "英文解釈の問題を解く", "読んだだけで終わらせず、実際の英文で理解を確認。", "/books/#book-reading", "書籍で詳しい解説を読む"),
+    "英単語": ("/training/", "英単語を練習する", "英検・ニュース・ドラマの語彙をカードで復習。", "/library/", "関連教材を探す"),
+    "会計英語": ("/vocab/uscpa/", "USCPA英単語を練習する", "科目別の無料カードで会計用語を確認。", "/books/#book-uscpa", "例文付き書籍を見る"),
+    "法律英語": ("/vocab/legal/", "法律英単語を練習する", "契約・会社法・訴訟など分野別に復習。", "/books/#book-legal", "例文付き書籍を見る"),
+    "学習法": ("/library/", "自分に合う教材を探す", "読む・覚える・専門英語から、今日の学習を選ぶ。", "/books/", "書籍一覧を見る"),
+}
+
+
+def _practice_next(name):
+    href, action, desc, secondary, secondary_label = PRACTICE_LINKS.get(name, ("/library/", "学習ライブラリを開く", "この記事から次の学習へ。", "/books/", "書籍一覧を見る"))
+    return (f'<aside class="note-box" aria-label="読んだあとに、使ってみる"><h2>読んだあとに、使ってみる</h2>'
+            f'<p>{esc(desc)}</p><p><a class="follow-btn" href="{esc(href)}">{esc(action)} →</a> '
+            f'<a class="book-sitelink" href="{esc(secondary)}">{esc(secondary_label)} →</a></p></aside>')
+
+
 def render_article(cfg, article, related=()):
+    article_body, toc = article_navigation(article['html'], True)
     path = article_url(article)
     name, cls, _ = _topic(article)
     related_html = ""
@@ -221,15 +242,20 @@ def render_article(cfg, article, related=()):
     if name and badge:
         badge = f'<a class="post-topic-link" href="{topic_url(name)}">{badge}</a>'
     content = f"""
-<article class="topic-{cls}">
+<article class="topic-{cls} ke-article">
 <header class="article-header">
 <div class="post-head">{badge}{_meta_line(article)}</div>
 <h1>{esc(article["title"])}</h1>
+<p class="ke-dek">{esc(article.get("description", ""))}</p>
 </header>
+<div class="ke-article-grid">
+{toc}
 <div class="article-body">
-{article["html"]}
+{article_body}
+</div>
 </div>
 </article>
+{_practice_next(name)}
 {related_html}
 """
     jsonld = {
@@ -257,4 +283,4 @@ def render_article(cfg, article, related=()):
         cfg, title=article["title"],
         description=article.get("description", article["title"]),
         path=path, content=content, jsonld=jsonld, og_type="article",
-        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/")
+        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/", wide=True)

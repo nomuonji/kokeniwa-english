@@ -7,12 +7,16 @@ on:
       - feature/reading-articles
   pull_request:
 
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,5 +28,37 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_training_growth.py'
       - name: Study deep-link visibility regression
         run: node tests/study-deep-link.test.cjs
+      - name: Public library regression tests
+        run: python -m unittest discover -s tests -p 'test_library.py'
+      - name: Library JavaScript syntax check
+        run: node --check site/static/library.js
+      - name: Editorial anchor regression tests
+        run: python -m unittest discover -s tests -p 'test_editorial.py'
+      - name: Public navigation analytics regression
+        run: node tests/public-navigation.test.cjs
+      - name: Public word search regression
+        run: node tests/word-search.test.cjs
       - name: Build static site and check links
         run: python site/build_site.py
+      - name: Audit generated public SEO pages
+        run: python tests/audit_public_site.py
+      - name: Install browser acceptance dependencies
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install chromium
+          if ! fc-list :lang=ja | grep -q .; then
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends fonts-noto-cjk
+          fi
+          test -n "$(fc-list :lang=ja)"
+      - name: Browser acceptance
+        if: github.event_name == 'pull_request'
+        run: python tests/browser_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: browser-review
+          path: browser-review/
+          if-no-files-found: ignore
+          retention-days: 7

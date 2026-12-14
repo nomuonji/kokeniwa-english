@@ -2,6 +2,7 @@
 from lib.render import esc
 from templates import blog as blog_tpl
 from templates import layout
+from templates import reading as reading_tpl
 
 SNS_ICONS = {"reading": "📖", "uscpa": "📊", "legal": "⚖️", "kotsukotsu": "✍️"}
 
@@ -33,7 +34,7 @@ def _sns_card(key, sns, heading="h3"):
 </div>"""
 
 
-def render_home(cfg, *, reading_count, uscpa_count, legal_count, training_count, articles):
+def render_home(cfg, *, reading_count, uscpa_count, legal_count, training_count, articles, reading_problems=()):
     latest = ""
     if articles:
         items = "".join(blog_tpl.post_card(a) for a in articles[:3])
@@ -43,20 +44,40 @@ def render_home(cfg, *, reading_count, uscpa_count, legal_count, training_count,
 
     sns_cards = "".join(_sns_card(k, s) for k, s in cfg["sns"].items())
 
+    # Use a short existing public reading question; never copy the Kindle explanation.
+    candidates = [p for p in reading_problems if 32 <= len(p["sentence_en"]) <= 120 and p.get("translation_ja")]
+    sample = candidates[0] if candidates else (reading_problems[0] if reading_problems else None)
+    lesson = ""
+    if sample:
+        lesson = f"""
+<div class="kg-lesson">
+  <div class="kg-lesson-label"><span>TRY A SENTENCE</span><span>No.{sample["id"]} / {esc(sample["category"])}</span></div>
+  <p class="kg-lesson-sentence" lang="en">{esc(sample["sentence_en"])}</p>
+  <p class="kg-lesson-prompt">意味を思い浮かべてから、全文訳を開いてみましょう。</p>
+  <details><summary>全文訳を確かめる</summary><p>{esc(sample["translation_ja"])}</p></details>
+  <a href="{reading_tpl.problem_url(sample)}">この英文の問題を解く →</a>
+</div>"""
     content = f"""
-<section class="hero home-hero">
-  <p class="eyebrow">Kokeniwa English · 無料・登録不要</p>
-  <h1>一文を読む。<br>ひとつ、身につける。</h1>
-  <p>英文をじっくり読む日も、単語を少し覚える日も。<br>今日の学びたいことから始めましょう。</p>
-  <div class="hero-actions"><a class="follow-btn" href="/reading/articles/">長文を精読する →</a><a href="/training/">英単語を練習する →</a></div>
-  <p class="hero-bubble" aria-hidden="true">きょうも こつこつ!</p>
-  <img class="hero-mascot" src="/static/kokemaru.svg" alt="" width="132" height="142">
+<section class="hero home-hero kg-front">
+  <div class="kg-intro">
+    <p class="eyebrow"><img src="/static/kokemaru.svg" alt="" width="30" height="32">KOKENIWA ENGLISH · 無料・登録不要</p>
+    <h1>英語を、<br>読めることばに。</h1>
+    <p>英文解釈から、ニュース・会計・法律の語彙まで。読む力と、専門のことばを少しずつ育てる英語学習サイト。</p>
+    <div class="hero-actions"><a class="kg-primary" href="/reading/">英文解釈を練習する →</a><a href="/library/">教材を探す →</a></div>
+  </div>
+  {lesson}
 </section>
+<nav class="kg-facts" aria-label="公開教材の収録数">
+  <a href="/reading/"><strong>{reading_count:,}</strong><small>英文解釈の問題</small></a>
+  <a href="/vocab/"><strong>{uscpa_count + legal_count:,}</strong><small>会計・法律の英単語</small></a>
+  <a href="/training/"><strong>{training_count:,}</strong><small>一般英単語カード</small></a>
+</nav>
 <div class="learning-paths" aria-label="目的から選ぶ">
   <a href="/reading/"><span>01 / 読む</span><strong>一文の理解を確かめる</strong><small>英文解釈・全文訳つき →</small></a>
   <a href="/training/"><span>02 / 覚える</span><strong>使える語彙を増やす</strong><small>英検・ニュース・ドラマ →</small></a>
   <a href="/vocab/"><span>03 / 専門を学ぶ</span><strong>仕事と資格の英語</strong><small>USCPA・法律英単語 →</small></a>
 </div>
+<section class="kg-home-entry"><div><h2>今日の学びを見つける</h2><p>英文解釈・英単語・専門英語・学習ガイドを横断して探す。</p></div><a class="kg-primary" href="/library/">教材を探す →</a></section>
 <div class="section-head"><h2>学習メニュー</h2></div>
 
 <div class="card-grid">
@@ -479,6 +500,12 @@ def render_books(cfg):
 当サイトの学習コンテンツをまとめた<strong>英語トレーニングシリーズ</strong>と、
 名著を一文ごとの対訳で読む<strong>名作で学ぶ英語多読シリーズ</strong>です。</p>
 
+<section class="kg-choose kg-shelf" aria-labelledby="book-chooser"><h2 id="book-chooser">目的に合う一冊を選ぶ</h2><div class="kg-choose-grid">
+<a href="#book-reading"><img src="/static/covers/reading.jpg" alt="" width="500" height="800"><span>読解 / 200問</span><strong>英文解釈トレーニング200問</strong><small>詳しい構文解説を見る →</small></a>
+<a href="#book-uscpa"><img src="/static/covers/uscpa.jpg" alt="" width="500" height="800"><span>会計 / 1,000語</span><strong>USCPA頻出英単語1000</strong><small>科目別の収録内容を見る →</small></a>
+<a href="#book-legal"><img src="/static/covers/legal.jpg" alt="" width="500" height="800"><span>法務 / 1,000語</span><strong>法律英単語1000</strong><small>実務分野別の収録内容を見る →</small></a>
+</div></section>
+
 <div class="ku-hero">
   <div class="ku-hero-body">
     <span class="ku-hero-label">Kindle Unlimited 対象</span>
@@ -507,6 +534,7 @@ def render_books(cfg):
 Kindle版には、これに加えて<strong>単語の例文と対訳</strong>、
 <strong>英文解釈の詳しい解説</strong>を収録しています。</p>
 
+<table class="kg-books-scope"><thead><tr><th scope="col">教材</th><th scope="col">無料サイト</th><th scope="col">Kindle版</th></tr></thead><tbody><tr><th scope="row">英文解釈</th><td><a href="/reading/">200問・正解・全文訳</a></td><td>各問の詳しい解説・読者特典</td></tr><tr><th scope="row">USCPA</th><td><a href="/vocab/uscpa/">見出し語・定訳</a></td><td>例文・和訳・読者特典</td></tr><tr><th scope="row">法律英語</th><td><a href="/vocab/legal/">見出し語・定訳</a></td><td>例文・和訳・読者特典</td></tr></tbody></table>
 <h2>読者特典</h2>
 <p>英語トレーニングシリーズ（全3巻）には、内容をそのまま暗記アプリ <strong>Anki</strong> に
 取り込める学習用データの特典がついています。ダウンロード方法は書籍の巻末に記載しています。

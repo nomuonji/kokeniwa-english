@@ -30,7 +30,7 @@ def build_json(set_key, words):
     return {"title": tset["title"], "set": set_key, "slug": tset["slug"], "words": items}
 
 
-def render_training_home(cfg, counts):
+def render_training_home(cfg, counts, training_data=None):
     """/training/ — 5カテゴリへの入口（このページはindex可）。"""
     total = sum(counts.values())
     cards = []
@@ -41,11 +41,27 @@ def render_training_home(cfg, counts):
             f'<span class="card-icon">{tset["icon"]}</span>'
             f'<h2>{esc(tset["title"])}</h2><p>{esc(tset["description"])}</p>'
             f'<div class="card-meta">全{n}語・フラッシュカード</div></a>')
+    samples = []
+    for key in ("eiken_pre1", "news", "drama", "phrasal", "idioms"):
+        words = (training_data or {}).get(key, [])
+        if not words:
+            continue
+        tset = config.TRAINING_SETS[key]
+        cards_html = "".join(
+            f'<details class="ks-word"><summary lang="en">{esc(w["word"])}</summary>'
+            f'<p>{esc(w["meaning"])}</p><a href="{set_url(key)}#w{w["id"]}">カードで復習 →</a></details>'
+            for w in words[:4])
+        samples.append(f'<section class="ks-set"><h3>{esc(tset["title"])}</h3>'
+                       f'<div class="ks-grid">{cards_html}</div><p><a href="{set_url(key)}">全{counts[key]}語を練習 →</a></p></section>')
+    preview = ('<section class="ks-preview"><h2>まず4語、意味を思い出せるか試す</h2>'
+               '<p>単語を見て意味を思い出し、開いて答えを確認してください。各セットの収録語から抜粋しています。</p>'
+               + "".join(samples) + '</section>') if samples else ""
     content = f"""
 <h1>英単語トレーニング</h1>
 <p class="lead">英検準1級・ニュース・ドラマ・句動詞・イディオムの一般英単語を、
 全{total}語収録。カードをタップすると英単語⇄意味が裏返ります。すべて無料。</p>
 <div class="card-grid">{"".join(cards)}</div>
+{preview}
 """
     return layout.page(
         cfg, title="英単語トレーニング（英検準1級・ニュース・ドラマ・句動詞・イディオム）",
