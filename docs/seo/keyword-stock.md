@@ -541,6 +541,14 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | to the extent 意味 | 320 | 0 |
 | to the extent that 意味 | 140 | 0 |
 
+### E-24 | 条件と義務の読み分け
+- Destination: /blog/provided-that-meaning/
+- Dedicated search intent; move keyword ownership from subject-to-meaning. Existing stock metrics, not a new measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| provided that 意味 | 1300 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
