@@ -189,7 +189,7 @@ def build(cfg):
 
     # --- 英単語トレーニング（確認＋ディクテーション。本体はnoindex、JSON同梱） ---
     training_counts = {k: len(v) for k, v in training_data.items()}
-    emit("/training/", training_tpl.render_training_home(cfg, training_counts))
+    emit("/training/", training_tpl.render_training_home(cfg, training_counts, training_data))
     for set_key, words in training_data.items():
         emit(training_tpl.set_url(set_key),
              training_tpl.render_trainer(cfg, set_key, words), noindex=True)
@@ -226,7 +226,7 @@ def build(cfg):
     write_page("404.html", pages_tpl.render_404(cfg))
 
     # --- 静的アセット（static/data は上で作成済みのため dirs_exist_ok） ---
-    # Public library uses the exact sitemap eligibility set; no private decks or bonuses.
+    # Public library includes sitemap routes and explicitly allowed public trainers.
     emit("/library/", library_tpl.render(cfg, pages, indexable))
 
     static_src = config.SITE_DIR / "static"
