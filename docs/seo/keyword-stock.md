@@ -342,6 +342,22 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | hold harmless 意味 | 40 | 0 |
 | indemnify 意味 | 1000 | 0 |
 
+### E-07 | USCPAの英語力不安を分解する
+
+- Priority: A (existing qualification-anxiety research reorganized; no new demand measurement)
+- Destination: /blog/accounting-english-basics/ → independent diagnostic article.
+- Edge: distinguish reading the instruction, understanding accounting terminology, and applying the accounting concept. Compare original English and Japanese versions of the same task; no predicted pass rate or TOEIC cutoff.
+- Competitor check: https://www.abitus.co.jp/column_voice/uscpa/interview03.html ; https://kairo-ai.jp/uscpa/blog/uscpa-english-skills
+- Official reference: https://www.aicpa-cima.com/resources/article/find-answers-to-frequently-asked-questions-about-cpa-exam ; https://www.aicpa-cima.com/resources/article/learn-what-is-tested-on-the-cpa-exam
+- Demand values carried forward from 資格不安の自己診断 above (2025-12/2026-11). Paid-ad competition is not organic difficulty. Do not duplicate broad accounting vocabulary articles.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| uscpa 英語できない | 90 | 34 |
+| uscpa 英語力 ゼロ | 30 | 32 |
+| uscpa 英語レベル | 30 | 26 |
+| uscpa 英語 苦手 | 10 | 29 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
