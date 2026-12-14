@@ -361,3 +361,19 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Avoid copying competitor article structure, copyrighted manga panels or paid Kindle examples. Use original examples and evidence-backed definitions.
 - No new keyword database write; this repository is the canonical stock.
 
+## Existing articles without covered stock keywords
+
+The following legacy articles already existed on 2026-12-14. Their target queries may be outside this research stock, or precise coverage still needs review. They are **not** new article candidates. Check them before choosing any keyword. When a covered keyword is assigned, remove the corresponding exception. New non-SEO articles require an explicit per-file explanation here; new SEO articles must instead be linked to a covered keyword in this stock.
+
+- `content/blog/eiken-pre1-vocabulary.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/english-dictation-method.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/english-extensive-reading.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/english-listening-practice.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/english-news-reading-method.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/english-sentence-structure.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/how-to-memorize-english-words.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/how-to-use-this-site.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/inanimate-subject.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/legal-english-first-steps.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/sentence-parsing-how-to.md` — legacy article; no confirmed covered stock keyword yet.
+- `content/blog/why-sentence-parsing-matters.md` — legacy article; no confirmed covered stock keyword yet.
