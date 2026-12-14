@@ -245,3 +245,5 @@ body{background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--
 .ke-article .note-box p{margin:0 0 8px}
 .ke-article .note-box p:last-child{margin-bottom:0}
 @media(max-width:480px){.ke-article .kw-concept{padding:10px}.kw-diagram-row{padding:10px}.kw-diagram-flow{font-size:.86rem}.ke-article:has(.kw-concept) .article-header .ke-dek{font-size:.88rem;line-height:1.55;margin:8px 0 0}}
+
+.ke-article .editorial-practice[start="5"]{counter-reset:practice 4}
