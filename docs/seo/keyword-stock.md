@@ -462,6 +462,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | 英語 句動詞 一覧 | 320 | 6 |
 | 英語 句動詞 | 720 | 12 |
 
+### E-17 | 勘定科目の日英対応と取引前後の残高
+
+- Priority: P2 (existing accounting stock regrouped; no new demand measurement).
+- Destination: /blog/accounting-account-titles-english/
+- Edge: BS/PLの対訳表を提供し、同じ取引を売手・買手から読み分ける。科目名・現金移動・収益費用の認識時点を分離した独自ミニ決算書と演習。基準差・会社別の表示差に注意。既存の会計用語総論と仕訳記事に接続。
+- Competitors: https://www.freee.co.jp/kb/kb-journal/journal-english/ ; https://yunokiryu.net/guide/english/account-title-english-list/
+- Reference: https://www.sec.gov/Archives/edgar/data/1023313/000119312526105114/R2.htm ; https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 勘定科目 英語 一覧 | 110 | 2 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
