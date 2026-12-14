@@ -50,5 +50,5 @@ def article_navigation(body, ja):
     label = "この記事の目次" if ja else "On this page"
     links = "".join(f'<li class="ke-toc-level-{level}"><a href="#{esc(target)}">{esc(title)}</a></li>'
                     for level, target, title in items)
-    toc = f'<nav class="ke-toc" aria-label="{label}"><h2>{label}</h2><ol>{links}</ol></nav>'
+    toc = f'<nav class="ke-toc" aria-label="{label}"><details><summary>{label}</summary><ol>{links}</ol></details></nav>'
     return rendered, toc
