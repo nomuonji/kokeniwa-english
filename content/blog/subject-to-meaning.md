@@ -3,7 +3,7 @@ title: subject to の意味と使い方｜英文契約書の条件・例外・�
 date: 2026-12-14
 topic: 法律英語
 description: subject to の意味・訳し分けを、provided that、notwithstandingとの比較と8問の読解演習で学びます。
-seo_tracking: {"group":"E-04","market":"JP","language":"ja","research_date":"2026-12-14","volume_period":"2025-12/2026-11","source":"docs/seo/keyword-stock.md (Google Ads historical)","primary":"subject to 意味","keywords":[{"query":"subject to 意味","monthly_searches":1900,"ads_competition":0},{"query":"provided that 意味","monthly_searches":1300,"ads_competition":0},{"query":"subject to change 意味","monthly_searches":170,"ads_competition":0},{"query":"subject to approval 意味","monthly_searches":10,"ads_competition":0},{"query":"unless otherwise 意味","monthly_searches":210,"ads_competition":1}]}
+seo_tracking: {"group":"E-04","market":"JP","language":"ja","research_date":"2026-12-14","volume_period":"2025-12/2026-11","source":"docs/seo/keyword-stock.md (Google Ads historical)","primary":"subject to 意味","keywords":[{"query":"subject to 意味","monthly_searches":1900,"ads_competition":0},{"query":"subject to change 意味","monthly_searches":170,"ads_competition":0},{"query":"subject to approval 意味","monthly_searches":10,"ads_competition":0},{"query":"unless otherwise 意味","monthly_searches":210,"ads_competition":1}]}
 seo_cover: {"headline":"subject to","subheadline":"意味は「制約」から読む","line1":"同じ支払条項を、3つの表現で比較。","line2":"条件・例外・優先順位","panels":[["subject to","第5条 → 第8条：制約"],["provided that","承認条件 → 支払"],["notwithstanding","第8条 → 第5条：優先"]],"footer":"8問の実践演習"}
 raw_html: true
 ---
@@ -71,3 +71,5 @@ raw_html: true
 <p>notwithstanding の一般英語での語順や契約条項の優先範囲については、<a href="/blog/notwithstanding-meaning/">notwithstanding の意味・使い方</a>で詳しく扱います。</p>
 
 <p>適用範囲・程度を読む <a href="/blog/to-the-extent-meaning/">to the extent の意味と使い方</a>も参照してください。</p>
+
+<p>条件と義務の違いについては <a href="/blog/provided-that-meaning/">provided that の意味と使い方</a>で詳しく解説します。</p>
