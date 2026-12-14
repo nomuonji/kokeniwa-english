@@ -98,6 +98,16 @@ def main():
                 assert "flipped" not in cell.get_attribute("class")
                 page.screenshot(path=str(OUT / ("deck-loaded-"+name+".png")))
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                inspect(page,base+"/word-search/","word-search-"+name)
+                assert page.locator('meta[name="robots"]').get_attribute("content").startswith("noindex")
+                assert "adult" not in page.locator("#kw-app").get_attribute("data-decks")
+                page.locator("#kw-query").fill("accounts receivable")
+                page.locator("#kw-app button").click()
+                hit=page.locator(".kw-results a").first
+                hit.wait_for(state="visible")
+                assert "#w" in hit.get_attribute("href")
+                hit.click()
+                page.locator(".fc-cell.target").wait_for(state="visible")
                 inspect(page,base+"/books/","books-"+name)
                 assert page.locator(".kg-choose-grid a").count() >= 3
                 covers=page.locator(".kg-shelf img")
