@@ -480,6 +480,12 @@ def render_books(cfg):
 当サイトの学習コンテンツをまとめた<strong>英語トレーニングシリーズ</strong>と、
 名著を一文ごとの対訳で読む<strong>名作で学ぶ英語多読シリーズ</strong>です。</p>
 
+<section class="kg-choose" aria-labelledby="book-chooser"><h2 id="book-chooser">目的から教材を選ぶ</h2><div class="kg-choose-grid">
+<a href="#book-reading"><span>01 / 読解</span><strong>英文を正確に読む</strong><small>200問の詳しい解説</small></a>
+<a href="#book-uscpa"><span>02 / 会計</span><strong>USCPAの語彙を固める</strong><small>科目別・例文つき</small></a>
+<a href="#book-legal"><span>03 / 法務</span><strong>法律英語を読む</strong><small>分野別・例文つき</small></a>
+</div></section>
+
 <div class="ku-hero">
   <div class="ku-hero-body">
     <span class="ku-hero-label">Kindle Unlimited 対象</span>
