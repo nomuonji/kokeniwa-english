@@ -549,6 +549,14 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | provided that 意味 | 1300 | 0 |
 
+### E-25 | 変更可能性・通知・確定状況を区別
+- Destination: /blog/subject-to-change-meaning/
+- Existing stock metrics; dedicated search intent.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| subject to change 意味 | 170 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
