@@ -117,7 +117,7 @@ def _analytics_html(cfg):
             "<script>\n"
             "window.dataLayer=window.dataLayer||[];\n"
             "function gtag(){dataLayer.push(arguments);}\n"
-            f'if(location.hostname==="{esc(host)}"){{gtag("js",new Date());'
+            f'if(location.hostname==="{esc(host)}"){{window.KokeniwaAnalyticsEnabled=true;gtag("js",new Date());'
             f'gtag("config","{esc(ga4)}");}}\n'
             "</script>\n"
         )
@@ -306,6 +306,7 @@ def page(cfg, *, title, description, path, content, breadcrumbs=None,
   </div>
 </footer>
 <script src="{esc(asset("/static/experience.js"))}" defer></script>
+<script src="{esc(asset("/static/public-navigation.js"))}" defer></script>
 {extra_scripts}
 <script src="{esc(asset("/static/announce.js"))}" defer></script>
 <script src="{esc(asset("/static/pwa.js"))}" defer></script>
