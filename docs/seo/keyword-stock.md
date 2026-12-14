@@ -414,6 +414,17 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 英語 仮定法 問題 | 70 | 0 |
 
+### E-13 | 英文解釈の総合診断
+
+- Priority: P2 (existing reading stock regrouped; no new demand measurement)
+- Destination: /blog/english-sentence-parsing-exercises/
+- Edge: 構文名を事前に示さない総合診断と、誤答から個別教材への導線。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英文解釈 問題 | 210 | 1 |
+| 英文解釈 問題 無料 | 20 | 1 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
