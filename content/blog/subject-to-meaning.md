@@ -38,7 +38,7 @@ raw_html: true
 <p>一つ目は「別途合意しない限り通知は電子メールで行う」、二つ目は「対象品に該当する範囲で割引が適用される」、三つ目は「別紙Aに従って報告書を作成する」。なお <span lang="en">to the extent that</span> は文脈によって「〜する限り」「〜の程度に応じて」などと訳します。<span lang="en">in accordance with</span> は準拠する基準を示すため、必ずしも独立した効力発生条件を設けているとは限りません。</p>
 <h2>8問の読解診断：訳語ではなく判断に必要な情報を答える</h2>
 <p>各問を開く前に、自分の言葉で結論と根拠を言ってください。全問オリジナルの学習例です。正解が確定しない場合は「何を確認すれば決まるか」が答えになります。</p>
-<ol>
+<ol class="editorial-practice">
 <li><p lang="en">The reservation is subject to availability.</p><p>予約は必ず確定する？</p><details><summary>解答と根拠</summary><p>いいえ。空き状況による、という制約があります。空きがあるかはこの文だけでは不明。availability の意味が取れれば語彙の問題、予約確定と読み違えたなら条件の問題です。</p></details></li>
 <li><p lang="en">Subject to Section 9, the Supplier may disclose the report.</p><p>第9条を読まずに開示できると言える？</p><details><summary>解答と根拠</summary><p>言えません。may は許可を示す読み方ですが、subject to が第9条への参照を要求しています。第9条に対象者・方法・禁止範囲がないか確認します。</p></details></li>
 <li><p lang="en">Notwithstanding Section 9, the Supplier may disclose the report to the Auditor.</p><p>これで全員に報告書を開示できる？</p><details><summary>解答と根拠</summary><p>いいえ。ここで示される許可は Auditor への開示です。notwithstanding が指定する参照先は第9条であり、許可対象の拡張でも全規定の撤廃でもありません。</p></details></li>
