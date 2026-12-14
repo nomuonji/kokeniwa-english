@@ -25,6 +25,9 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 
 努力と結果、具体的な行動を区別する練習には、[reasonable effortsの意味と努力義務の読解演習](/blog/reasonable-efforts-meaning/)を参照してください。
 
+
+違反の重大性、是正期間と解除の条件は、[material breachの意味と契約解除の読解演習](/blog/material-breach-meaning/)で確認できます。
+
 ## shallは義務の標識
 
 助動詞を見つけたら、主語・動詞・対象・期限を四つの欄に書き出します。`may` は許可や裁量、`shall` は契約上の義務を示すことが多いものの、定義条項や文書全体の用法が優先されます。単語だけでなく、条項の役割と相手方の行為を確認します。
