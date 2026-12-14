@@ -83,3 +83,21 @@
 .kg-choose-grid a small{color:var(--text-muted);line-height:1.4}
 .kg-choose-grid a:hover{text-decoration:underline}
 [id^="book-"]{scroll-margin-top:120px}
+
+/* A small working lesson before the user commits to a full set. */
+.ks-preview{margin:34px 0;padding:clamp(16px,3vw,26px);background:var(--kg-paper);border:1px solid var(--kg-line);border-radius:20px}
+.ks-preview>h2{font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.4;margin:0 0 8px;color:var(--kg-ink)}
+.ks-preview>p,.ks-set>p{color:var(--text-muted);font-size:.9rem;line-height:1.65}
+.ks-set{padding:18px 0 4px;border-top:1px solid var(--kg-line)}
+.ks-set h3{margin:0 0 12px;color:var(--kg-ink);font-size:1rem}
+.ks-grid,.ks-subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:start}
+.ks-word,.ks-subjects a{min-width:0;border:1px solid var(--kg-line);border-radius:12px;background:var(--kg-mist);color:var(--kg-ink)}
+.ks-word summary{cursor:pointer;padding:16px 12px;min-height:52px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+.ks-word[open]{background:var(--kg-paper)}
+.ks-word p{padding:0 12px;margin:0 0 10px;overflow-wrap:anywhere}
+.ks-word>a{display:block;padding:0 12px 12px;font-size:.82rem;color:var(--kg-leaf)}
+.ks-subjects a{display:flex;flex-direction:column;padding:12px;gap:5px;min-height:76px;text-decoration:none}
+.ks-subjects small{font-size:.75rem;color:var(--text-muted);line-height:1.45}
+.ks-subjects a:hover{text-decoration:underline}
+.ks-preview :focus-visible{outline:3px solid var(--kg-leaf);outline-offset:3px}
+@media(max-width:480px){.ks-grid,.ks-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.ks-preview{border-radius:14px}.ks-word summary{font-size:.95rem}}
