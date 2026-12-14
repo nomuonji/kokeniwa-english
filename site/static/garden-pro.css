@@ -231,3 +231,17 @@ body{background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--
 .ke-article .article-body table caption{font-size:.83rem;color:var(--text-muted);font-weight:600;text-align:left;margin-bottom:8px}
 .ke-article .article-body table td,.ke-article .article-body table th{overflow-wrap:anywhere;vertical-align:top}
 @media(max-width:480px){.ke-article .editorial-practice>li{padding:12px}.ke-article .editorial-practice details[open]>p{padding:10px}}
+
+/* Readable concept diagrams at mobile sizes: semantic HTML, not tiny labels in scaled SVG. */
+.ke-article .kw-concept{margin:22px 0;border:1px solid var(--kg-line);border-radius:14px;background:var(--kg-mist);padding:16px}
+.ke-article .kw-concept figcaption{font-size:.82rem;color:var(--text-muted);line-height:1.6;margin-top:12px}
+.kw-concept .kw-diagram-title{font-size:1rem;font-weight:750;color:var(--kg-ink);margin:0 0 10px}
+.kw-diagram-row{display:grid;gap:7px;border-radius:10px;background:var(--kg-paper);padding:12px;margin-top:9px;color:var(--kg-ink)}
+.kw-diagram-row strong{font-size:.95rem}
+.kw-diagram-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.9rem;line-height:1.5}
+.kw-diagram-flow span{padding:5px 8px;border-radius:5px;background:var(--kg-mist)}
+.kw-diagram-flow b{font-weight:700;color:var(--kg-leaf)}
+.ke-article .note-box{padding:14px 16px;border:1px solid var(--kg-line);border-left:4px solid var(--kg-leaf);border-radius:10px;background:var(--kg-mist);margin:0 0 20px}
+.ke-article .note-box p{margin:0 0 8px}
+.ke-article .note-box p:last-child{margin-bottom:0}
+@media(max-width:480px){.ke-article .kw-concept{padding:10px}.kw-diagram-row{padding:10px}.kw-diagram-flow{font-size:.86rem}.ke-article:has(.kw-concept) .article-header .ke-dek{font-size:.88rem;line-height:1.55;margin:8px 0 0}}
