@@ -531,6 +531,16 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | notwithstanding 契約書 | 10 | 0 |
 | notwithstanding anything to the contrary 意味 | 10 | 0 |
 
+### E-23 | to the extent：条件と適用範囲
+- Destination: /blog/to-the-extent-meaning/
+- Edge: 金額・対象・法令許容範囲と単純な条件を区別。既存subject toから対象KWを移管。
+- Original stock metrics; no new search-volume measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| to the extent 意味 | 320 | 0 |
+| to the extent that 意味 | 140 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
