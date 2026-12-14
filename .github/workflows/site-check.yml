@@ -36,6 +36,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_editorial.py'
       - name: Public navigation analytics regression
         run: node tests/public-navigation.test.cjs
+      - name: Public word search regression
+        run: node tests/word-search.test.cjs
       - name: Build static site and check links
         run: python site/build_site.py
       - name: Audit generated public SEO pages
