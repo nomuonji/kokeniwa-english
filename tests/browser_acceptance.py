@@ -336,6 +336,35 @@ def main():
                 exercises.first.scroll_into_view_if_needed()
                 exercises.first.locator("summary").click()
                 page.screenshot(path=str(OUT / ("seo-ninth-exercise-"+name+".png")))
+                inspect(page,base+"/blog/uscpa-english-level-diagnosis/","seo-tenth-"+name)
+                assert "/blog/uscpa-english-level-diagnosis/" in articles
+                assert page.locator(".kw-diagram-row").count()==3
+                diagram=page.locator(".kw-concept")
+                diagram.scroll_into_view_if_needed()
+                assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
+                exercises=page.locator(".editorial-practice details")
+                assert exercises.count()==8
+                translation=page.locator(".diagnostic-translation")
+                assert translation.count()==1 and translation.get_attribute("open") is None
+                translation.locator("summary").click()
+                assert translation.locator("li").count()==8 and translation.locator("li").first.is_visible()
+                assert all(d.get_attribute("open") is None for d in exercises.all())
+                translation.locator("summary").click()
+                for detail in exercises.all():
+                    assert detail.get_attribute("open") is None
+                    detail.locator("summary").click()
+                    assert detail.locator("p").is_visible()
+                    detail.locator("summary").click()
+                    assert detail.get_attribute("open") is None
+                for link in page.locator(".ke-toc a").all():
+                    assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",link.get_attribute("href"))
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                og=page.locator('meta[property="og:image"]').get_attribute("content")
+                assert "/static/og/blog/uscpa-english-level-diagnosis.png" in og
+                assert page.request.get(base+"/static/og/blog/uscpa-english-level-diagnosis.png").ok
+                exercises.first.scroll_into_view_if_needed()
+                exercises.first.locator("summary").click()
+                page.screenshot(path=str(OUT / ("seo-tenth-exercise-"+name+".png")))
                 context.close()
             browser.close()
     finally:
