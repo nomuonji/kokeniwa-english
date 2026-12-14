@@ -42,6 +42,14 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_seo_tracking.py'
           python scripts/export_seo_targets.py --check
+      - name: Render dedicated SEO article covers
+        run: |
+          python -m pip install Pillow==11.3.0
+          if ! test -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc; then
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends fonts-noto-cjk
+          fi
+          python scripts/render_seo_covers.py
       - name: Build static site and check links
         run: python site/build_site.py
       - name: Audit generated public SEO pages
