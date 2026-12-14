@@ -213,7 +213,7 @@ def build(cfg):
     emit("/", pages_tpl.render_home(
         cfg, reading_count=len(problems), uscpa_count=counts["uscpa"],
         legal_count=counts["legal"], training_count=sum(training_counts.values()),
-        articles=articles))
+        articles=articles, reading_problems=problems))
     emit("/sns/", pages_tpl.render_sns(cfg))
     emit("/books/", pages_tpl.render_books(cfg))
     emit("/privacy/", pages_tpl.render_privacy(cfg))
