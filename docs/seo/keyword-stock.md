@@ -509,6 +509,17 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | USCPA 単語帳 | 70 | 31 |
 | USCPA 英単語 | 70 | 14 |
 
+### E-21 | 英検準1級を目指す語彙の対比・想起
+- Destination: /blog/eiken-pre1-vocabulary-list/
+- Edge: 既存の語彙診断と分け、社会的な話題に使える近義語・語法の対比から想起する無料ミニ単語帳。出題頻度の主張や公式語彙リストの転載はしない。
+- Competitors: https://www.eigo-duke.com/tango/eikenjun1.html ; https://ccn.jp/english/online/eiken-kyozai/eiken-pre1/tango-ichiran/
+- Source: https://www.eiken.or.jp/eiken/exam/grade_p1/solutions.html
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英検準1級 単語 一覧 | 390 | 3 |
+| 英検準1級 単語 覚え方 | 90 | 11 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
