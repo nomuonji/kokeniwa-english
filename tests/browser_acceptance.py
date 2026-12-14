@@ -1156,7 +1156,7 @@ def main():
                 page.screenshot(path=str(OUT / ("seo-english-sentence-parsing-exercises-exercise-"+name+".png")))
                 inspect(page,base+"/blog/english-idioms-list/","seo-english-idioms-list-"+name)
                 assert "/blog/english-idioms-list/" in articles
-                assert page.locator("table td strong[lang=en]").count()==36
+                assert page.locator("table td strong[lang=en]").count()==48
                 assert page.locator(".kw-diagram-row").count()==3
                 diagram=page.locator(".kw-concept")
                 assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
