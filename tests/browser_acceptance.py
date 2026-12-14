@@ -1137,9 +1137,14 @@ def main():
                 for detail in exercises.all():
                     assert detail.get_attribute("open") is None
                     detail.locator("summary").click()
-                    assert detail.locator("p").is_visible()
+                    paragraphs=detail.locator("p")
+                    assert paragraphs.count()==3
+                    assert all(p.is_visible() for p in paragraphs.all())
+                    assert "構造1点：" in paragraphs.nth(1).inner_text()
+                    assert "意味1点：" in paragraphs.nth(2).inner_text()
                     detail.locator("summary").click()
                     assert detail.get_attribute("open") is None
+                    assert all(not p.is_visible() for p in paragraphs.all())
                 for link in page.locator(".ke-toc a").all():
                     assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",link.get_attribute("href"))
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
