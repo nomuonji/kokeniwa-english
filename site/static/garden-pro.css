@@ -168,3 +168,20 @@ html[lang] .site-home .kg-front h1{max-width:none;font-family:var(--font-serif);
  .kg-facts a{padding:4px 8px}
  .kg-facts small{font-size:.72rem}
 }
+
+/* Reading surfaces: quiet paper, section color used as an accent, not an outline. */
+body{background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--kg-mist) 65%,transparent),transparent 48%),radial-gradient(color-mix(in srgb,var(--kg-leaf) 12%,transparent) .7px,transparent .9px);background-size:auto,18px 18px}
+.site-inner main>.card-grid .card,.site-inner .book-list .book-card,.site-inner .bl-list .bl-card,.site-inner .quiz{background:var(--kg-paper);border:1px solid var(--kg-line);box-shadow:var(--kg-shadow);border-radius:18px}
+.site-inner main>.card-grid .card{border-top:3px solid var(--sec-deep,var(--kg-leaf));padding:clamp(16px,3vw,24px)}
+.site-inner main>.card-grid .card:hover{transform:translateY(-2px);box-shadow:0 8px 18px #34482f18}
+.site-inner .quiz{padding:clamp(18px,4vw,36px)}
+.site-inner .quiz .sentence-en{font-family:var(--font-serif);font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.65;color:var(--kg-ink);border:0;border-left:3px solid var(--kg-leaf);padding:10px 0 10px 16px;margin:16px 0 24px;overflow-wrap:anywhere}
+.site-inner .quiz .choice{border-radius:12px;min-height:52px;line-height:1.6;box-shadow:none}
+.site-inner .quiz .choice.dim{opacity:.75}
+.site-inner .quiz .answer-panel{border-radius:12px;padding:clamp(14px,3vw,22px)}
+.site-inner .quiz .quiz-retry,.site-inner .quiz .reveal-btn{min-height:44px}
+.fc-cell-face{border-radius:12px;border:1px solid var(--kg-line);box-shadow:var(--kg-shadow)}
+.fc-cell:focus-visible{outline:3px solid var(--kg-leaf);outline-offset:3px;border-radius:12px}
+.fc-cell.target .fc-cell-face{border-color:var(--kg-leaf);box-shadow:0 0 0 3px var(--kg-mist)}
+@media(max-width:760px){.site-inner .quiz{border-radius:14px}.site-inner .quiz .sentence-en{padding-left:12px}.site-inner main>.card-grid .card{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.site-inner main>.card-grid .card:hover{transform:none}}
