@@ -12,7 +12,7 @@
   function classify(source, href, origin) {
     if (!publicPath(source)) return null;
     let url;
-    try {url=new URL(href,origin);} catch (_) {return null;}
+    try {url=new URL(href,new URL(source,origin));} catch (_) {return null;}
     if(url.origin===origin){
       if(!publicPath(url.pathname)||url.pathname===source) {
         if(url.pathname===source && source==="/books/" && /^#book-(reading|uscpa|legal)$/.test(url.hash))
