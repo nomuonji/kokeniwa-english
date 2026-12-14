@@ -1175,7 +1175,7 @@ def main():
                     detail.locator("summary").click()
                     assert detail.get_attribute("open") is None and not answer.is_visible()
                 translations=page.locator("details").filter(has=page.locator("summary",has_text="全訳を見る"))
-                assert translations.count()==2
+                assert translations.count()==3
                 for detail in translations.all():
                     paragraphs=detail.locator("p")
                     assert paragraphs.count()==4 and all(not p.is_visible() for p in paragraphs.all())
@@ -1183,6 +1183,15 @@ def main():
                     assert all(p.is_visible() for p in paragraphs.all())
                     detail.locator("summary").click()
                     assert all(not p.is_visible() for p in paragraphs.all())
+                transfer=page.locator(".transfer-practice details")
+                assert transfer.count()==4
+                for detail in transfer.all():
+                    answer=detail.locator("p")
+                    assert detail.get_attribute("open") is None and not answer.is_visible()
+                    detail.locator("summary").click()
+                    assert answer.is_visible()
+                    detail.locator("summary").click()
+                    assert detail.get_attribute("open") is None and not answer.is_visible()
                 for link in page.locator(".ke-toc a").all():
                     assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",link.get_attribute("href"))
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
