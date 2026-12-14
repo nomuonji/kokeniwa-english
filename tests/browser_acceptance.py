@@ -1165,6 +1165,18 @@ def main():
                 assert panel.evaluate("(el)=>el.getBoundingClientRect().width <= document.documentElement.clientWidth")
                 panel.scroll_into_view_if_needed()
                 page.screenshot(path=str(OUT / ("seo-eiken-pre1-vocabulary-list-panel-"+name+".png")))
+                cards=page.locator(".eiken-recall details")
+                assert cards.count()==36
+                assert page.locator(".eiken-recall").count()==6
+                words=page.locator("table td strong[lang=en]").all_text_contents()
+                assert page.locator(".eiken-recall details strong[lang=en]").all_text_contents()==words
+                for detail in cards.all():
+                    answer=detail.locator("p").first
+                    assert not answer.is_visible()
+                    detail.locator("summary").click()
+                    assert answer.is_visible()
+                    detail.locator("summary").click()
+                    assert not answer.is_visible()
                 for selector,count in [(".editorial-practice details",8),(".transfer-practice details",4)]:
                     exercises=page.locator(selector)
                     assert exercises.count()==count
