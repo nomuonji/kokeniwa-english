@@ -1,6 +1,7 @@
 """Searchable, server-rendered public resource library (no private deck metadata)."""
 from html.parser import HTMLParser
 from lib.render import esc
+from lib import config
 from templates import layout
 
 
@@ -69,6 +70,15 @@ def render(cfg, pages, indexable):
          ("/fans/", "Fan guides", "Navigate Japanese fan culture and merchandise."),
          ("/books/", "Books", "Go deeper with companion workbooks and examples.")])
     catalog = collect(cfg, pages, indexable, groups)
+    # These trainers are public and already linked from their subject hubs.
+    # Their noindex policy remains unchanged; only their titles enter the directory.
+    decks = [("/vocab/", "/vocab/" + v["slug"] + "/", v["title"], "科目別の無料単語カード。例文は書籍版に収録。")
+             for v in config.VOCAB_SETS.values()]
+    decks += [("/training/", "/training/" + v["slug"] + "/", v["title"], v["description"])
+              for v in config.TRAINING_SETS.values()]
+    for group, path, label, desc in decks:
+        if path in pages and all(row[0] != path for row in catalog[group]):
+            catalog[group].append((path, label, desc))
     title = "学習ライブラリ" if ja else "Study library"
     description = ("英文解釈・長文精読・英単語・専門英語の教材と学習ガイドを目的別に探せるKokeniwaの学習ライブラリ。"
                    if ja else "Explore Japanese vocabulary, grammar quizzes, reading practice, culture guides and books in one searchable study library.")
@@ -103,7 +113,7 @@ def render(cfg, pages, indexable):
 <div class="kl-catalog" data-count="{"件の教材・記事" if ja else "matching resources"}" data-empty="{"別の語句で検索してください" if ja else "Try a different search"}">
   {"".join(sections)}
 </div>
-<p class="kl-foot">{"書籍の読者特典と非公開対象ページは一覧に含めていません。" if ja else "Purchaser bonus pages and excluded resources are not listed."}</p>
+<p class="kl-foot">{"書籍の読者特典は一覧に含めていません。" if ja else "Purchaser-only bonus pages are not listed."}</p>
 """
     return layout.page(cfg, title=title, description=description, path="/library/", content=content,
                        breadcrumbs=[("/library/", title)], active_nav="/library/", wide=True,
