@@ -449,6 +449,19 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 英文契約書 読み方 | 40 | 57 |
 
+### E-16 | 句動詞を目的と語順から引く実用一覧
+
+- Priority: P2 (existing idiom stock regrouped; no new demand measurement).
+- Destination: /blog/english-phrasal-verbs-list/
+- Edge: 量で競う一覧ではなく、会議・調査・依頼・障害対応・引継ぎで混同される句動詞を選び、意味と目的語位置をセットで示す。既存の覚え方記事と区別。全カードや有料例文を公開しない。
+- Competitor evidence: https://motitown.com/vocabulary/theme/phrasal-verbs/ ; https://www.haniseoul.com/ja/blogs/english-phrasal-verbs-list . 97語・115語一覧と語順解説があるため、意思決定別の最小対・誤用修正・独自練習で差別化。
+- Grammar sources: https://dictionary.cambridge.org/uk/grammar/british-grammar/phrasal-verbs ; https://learnenglish.britishcouncil.org/free-resources/grammar/c1/word-order-phrasal-verbs
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 句動詞 一覧 | 320 | 6 |
+| 英語 句動詞 | 720 | 12 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
