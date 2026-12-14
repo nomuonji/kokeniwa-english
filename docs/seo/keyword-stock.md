@@ -474,6 +474,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 勘定科目 英語 一覧 | 110 | 2 |
 
+### E-18 | 英語イディオムの会話機能別一覧
+- Priority: P2 (existing idiom stock; no new demand measurement).
+- Destination: /blog/english-idioms-list/
+- Edge: 意味一覧だけでなく、聞き手がどのように応答すべきか、発言から何が確定しないかを対話で理解する。既存の面白いイディオム・熟語クイズ・句動詞一覧とは役割を分ける。
+- Competitors: https://okuzeka.com/ja/tools/idioms ; https://www.haradaeigo.com/kyoyo-idioms/ ; https://getfluently.app/ja/blog/english-idioms-for-conversation
+- References: Cambridge Dictionary (individual idiom entries). No frequency ranking or reproduction of paid book material.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 イディオム 一覧 | 880 | 4 |
+| 英語 イディオム | 1900 | 5 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
