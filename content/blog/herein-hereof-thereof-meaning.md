@@ -3,7 +3,7 @@ title: herein・hereof・thereofの意味と違い｜英文契約書の指示語
 date: 2026-12-14
 topic: 法律英語
 description: herein・hereof・thereof・therein・hereunderを参照先と前置詞の関係で区別する。架空契約書と8問で曖昧な指示対象も確認。
-seo_tracking: {"group":"E-05","market":"JP","language":"ja","research_date":"2026-12-14","volume_period":"2025-12/2026-11","source":"docs/seo/keyword-stock.md (Google Ads historical)","primary":"thereof 意味","keywords":[{"query":"thereof 意味","monthly_searches":320,"ads_competition":0},{"query":"herein 意味","monthly_searches":260,"ads_competition":0},{"query":"hereof 意味","monthly_searches":40,"ads_competition":0},{"query":"therein 意味","monthly_searches":110,"ads_competition":0},{"query":"hereunder 意味","monthly_searches":50,"ads_competition":0}]}
+seo_tracking: {"group":"E-05","market":"JP","language":"ja","research_date":"2026-12-14","volume_period":"2025-12/2026-11","source":"docs/seo/keyword-stock.md (Google Ads historical)","primary":"thereof 意味","keywords":[{"query":"thereof 意味","monthly_searches":320,"ads_competition":0},{"query":"herein 意味","monthly_searches":260,"ads_competition":0},{"query":"hereof 意味","monthly_searches":40,"ads_competition":0},{"query":"hereunder 意味","monthly_searches":50,"ads_competition":0}]}
 seo_cover: {"headline":"here / there","subheadline":"契約書の指示語","line1":"何を指す？ どう関係する？","line2":"参照先を追う8問の演習。","panels":[["herein","in this document"],["hereof","of this document"],["thereof","of that thing"]],"footer":"参照先の読解演習"}
 raw_html: true
 ---
@@ -45,3 +45,5 @@ raw_html: true
 <h2>よくある質問</h2><h3>herein は常に本契約全体を指す？</h3><p>いいえ。文書全体や特定の箇所を指すことがあるため、定義・条文構成・文脈を確認します。</p><h3>thereof は直前の名詞を指す？</h3><p>直前の名詞は有力な候補ですが、意味と文脈で確定します。複数候補が残るなら保留します。</p><h3>これらの語を使わない契約書もある？</h3><p>あります。対象を明示した通常の前置詞句でも表せる場合があり、平易な英語の観点から選ばれることがあります。</p>
 <h2>次に読む教材</h2><p><a href="/blog/in-accordance-with-pursuant-to/">in accordance with と pursuant to の比較</a>では参照先の役割を、<a href="/blog/subject-to-meaning/">subject to の比較演習</a>では参照先による制約を確認できます。語彙は<a href="/vocab/legal/">無料の法律英単語カード</a>と<a href="/books/#book-legal">法律英単語1000の書籍版</a>へ。</p>
 <h2>参照資料</h2><ul><li><a href="https://www.mkikuchi-law.com/article/14615896.html">菊地正登弁護士：Hereunder / herein / hereinafter</a>（契約全体と特定条項の参照範囲）</li><li><a href="https://www.mkikuchi-law.com/article/14615897.html">菊地正登弁護士：Thereof / thereby</a>（指示語の前置詞句による説明）</li><li><a href="https://www.ishioroshi.com/biz/kaisetu/keiyaku/eibun_keiyaku/index_e/keywords/">弁護士法人クラフトマン：英文契約頻出用語集</a>（hereof・hereunder等の用法）</li></ul><p>例文、架空契約、図解、演習は独自作成です。特定の契約の解釈や翻訳の保証、専門家監修を提供するものではありません。</p>
+
+<p>therein の指示先が複数ある場合や倒置表現については、<a href="/blog/therein-meaning/">therein の意味・使い方</a>で詳しく扱います。</p>

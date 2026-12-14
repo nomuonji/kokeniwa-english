@@ -557,6 +557,14 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | subject to change 意味 | 170 | 0 |
 
+### E-26 | 文書・場所・論点の参照先を特定
+- Destination: /blog/therein-meaning/
+- Existing stock metrics; no new volume measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| therein 意味 | 110 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
