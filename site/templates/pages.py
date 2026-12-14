@@ -57,7 +57,7 @@ def render_home(cfg, *, reading_count, uscpa_count, legal_count, training_count,
   <a href="/training/"><span>02 / 覚える</span><strong>使える語彙を増やす</strong><small>英検・ニュース・ドラマ →</small></a>
   <a href="/vocab/"><span>03 / 専門を学ぶ</span><strong>仕事と資格の英語</strong><small>USCPA・法律英単語 →</small></a>
 </div>
-<div class="note-box"><p><strong>何から始めるか迷ったら</strong><br>教材・学習ガイドを横断検索し、あとで読みたいページを保存できます。</p><p><a class="follow-btn" href="/library/">学習ライブラリを開く →</a></p></div>
+<section class="kg-home-entry"><div><h2>わたしの苔庭</h2><p>学習した教材を記録して、復習を続ける。登録は不要です。</p></div><a class="kg-primary" href="/my-study/">学習記録を開く →</a></section>
 <div class="section-head"><h2>学習メニュー</h2></div>
 
 <div class="card-grid">
