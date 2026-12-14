@@ -437,6 +437,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 英語 長文 問題 無料 | 140 | 5 |
 
+### E-15 | 英文契約書を複数条項横断で読む
+
+- Priority: P2 (existing legal stock regrouped; no new demand measurement).
+- Destination: /blog/english-contract-reading-practice/
+- Edge: 単語集や条項の一般的な説明ではなく、定義・義務・検収・支払・通知・別紙の関係を一つの架空契約で追う。事実関係の変更に応じて結論を再計算する語学演習。個別契約への法的助言や雛形の提供ではない。
+- Competitor/reference check (2026-12-14): https://biz.moneyforward.com/contract/basic/28628/ ; https://clairlaw.jp/qa/contract/english/definitions-1.html ; https://www.gov.uk/government/collections/model-services-contract . Existing explanations cover structure and definitions. Distinct task: independently solve cross-clause reading questions.
+- Source: legal baseline above. Paid-ad competition is not organic difficulty.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英文契約書 読み方 | 40 | 57 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
