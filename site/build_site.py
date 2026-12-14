@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lib import config, data_loader, md
+from lib import config, data_loader, md, seo_tracking
 from lib.render import esc, write_page
 from templates import blog as blog_tpl
 from templates import pages as pages_tpl
@@ -45,6 +45,7 @@ def build_version():
 
 
 def load_articles():
+    seo_tracking.collect(config.ROOT)  # Fail closed for new public articles without keyword metadata.
     articles = []
     blog_dir = config.CONTENT_DIR / "blog"
     if not blog_dir.is_dir():
