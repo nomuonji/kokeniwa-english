@@ -46,6 +46,7 @@ def main():
                 assert lesson.locator("p").is_visible()
                 assert page.locator(".kg-facts a").count() == 3
                 lesson.locator("summary").click()
+                question=page.locator(".kg-lesson>a").get_attribute("href")
                 if width==390:
                     toggle=page.locator(".menu-toggle")
                     toggle.click()
@@ -69,6 +70,34 @@ def main():
                 assert word.locator("p").is_visible()
                 word.locator("summary").click()
                 assert word.get_attribute("open") is None
+                inspect(page,base+question,"question-"+name)
+                quiz=page.locator(".quiz")
+                answer=quiz.locator(".answer-panel")
+                assert not answer.is_visible()
+                if quiz.get_attribute("data-quiz") is not None:
+                    choices=quiz.locator(".choice")
+                    correct=int(quiz.get_attribute("data-answer"))
+                    choices.nth(correct).click()
+                    assert "correct" in choices.nth(correct).get_attribute("class")
+                    assert answer.is_visible()
+                    quiz.locator(".quiz-retry").click()
+                    assert not answer.is_visible()
+                    assert choices.nth(correct).is_enabled()
+                else:
+                    reveal=quiz.locator("[data-reveal]")
+                    reveal.click()
+                    assert answer.is_visible()
+                    reveal.click()
+                    assert not answer.is_visible()
+                inspect(page,base+"/vocab/uscpa/","deck-"+name)
+                cell=page.locator(".fc-cell").first
+                cell.wait_for(state="visible")
+                cell.click()
+                assert "flipped" in cell.get_attribute("class")
+                cell.click()
+                assert "flipped" not in cell.get_attribute("class")
+                page.screenshot(path=str(OUT / ("deck-loaded-"+name+".png")))
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
                 inspect(page,base+"/books/","books-"+name)
                 assert page.locator(".kg-choose-grid a").count() >= 3
                 if articles:
