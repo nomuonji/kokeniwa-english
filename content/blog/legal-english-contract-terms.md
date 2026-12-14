@@ -27,6 +27,8 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 
 条件が複数ある場合は、andとorの関係も確認します。どちらか一方でよいのか、すべて満たす必要があるのかで義務の範囲が変わります。接続詞を丸で囲み、条件を箇条書きにしてから全文の意味をまとめます。
 
+条件と優先順位の違いは、[subject to・provided that・notwithstandingの比較演習](/blog/subject-to-meaning/)で、同じ架空契約を使って確認できます。
+
 ## 終了と違反
 
 `terminate` は契約を終了させる、`breach` は違反する、`cure` は違反を是正するという意味です。`notice`（通知）、`material breach`（重大な違反）、`liability`（責任）も頻出します。法律英語は単語単体ではなく、`terminate for convenience` のような組み合わせで覚えます。Kokeniwaの[法律英単語](/vocab/legal/)と[法律英語の基礎記事](/blog/legal-english-first-steps/)を往復してください。
