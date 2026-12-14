@@ -129,6 +129,12 @@ def main():
                         assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
                 inspect(page,base+"/blog/subject-to-meaning/","seo-guide-"+name)
                 assert "/blog/subject-to-meaning/" in articles
+                diagram=page.locator(".kw-concept")
+                assert diagram.count()==1
+                assert diagram.locator(".kw-diagram-row").count()==3
+                diagram.scroll_into_view_if_needed()
+                assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
+                page.screenshot(path=str(OUT / ("seo-guide-diagram-"+name+".png")))
                 exercises=page.locator(".editorial-practice details")
                 assert exercises.count()==8
                 assert page.locator(".article-body table").count()>=3
