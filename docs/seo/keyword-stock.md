@@ -497,6 +497,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 英語 空耳 面白い | 50 | 0 |
 
+### E-20 | USCPA英単語帳：設問の指示と会計判断をつなぐ
+- Priority: P2 (existing stock; no new demand measurement).
+- Destination: /blog/uscpa-vocabulary-list/
+- Edge: 科目別の用語と設問の指示を対にし、似た会計概念を区別する独自例文と練習。既存の英語力診断・勘定科目一覧とは役割を分離する。公式問題・有料教材の転載なし。
+- Competitor: https://kairo-ai.jp/uscpa/blog/uscpa-vocabulary
+- Sources: https://www.aicpa-cima.com/resources/article/learn-what-is-tested-on-the-cpa-exam ; https://pcaobus.org/oversight/standards/auditing-standards/details/as1105 ; https://www.irs.gov/credits-and-deductions-for-individuals
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| USCPA 単語帳 | 70 | 31 |
+| USCPA 英単語 | 70 | 14 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
