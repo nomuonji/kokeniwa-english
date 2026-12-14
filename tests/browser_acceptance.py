@@ -1157,7 +1157,7 @@ def main():
                 inspect(page,base+"/blog/english-phrasal-verbs-list/","seo-english-phrasal-verbs-list-"+name)
                 assert "/blog/english-phrasal-verbs-list/" in articles
                 assert page.locator(".kw-diagram-row").count()==3
-                assert page.locator("table td strong[lang=en]").count()==24
+                assert page.locator("table td strong[lang=en]").count()==36
                 diagram=page.locator(".kw-concept")
                 assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
                 panel=page.locator('svg[aria-label^="Original phrasal verb decision map"]')
