@@ -358,6 +358,19 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | uscpa 英語レベル | 30 | 26 |
 | uscpa 英語 苦手 | 10 | 29 |
 
+### E-08 | 会計英語の仕訳・発生時点を実際に読む
+
+- Priority: A (existing qualification-anxiety stock, accounting mechanics split from E-07)
+- Destination: /blog/accounting-journal-entries-english/ → targeted practice guide.
+- Edge: distinguish debit/credit from cash movement and bank statement perspective using original T-account and error-correction examples. Accrual has a separate search intent.
+- Reference: https://openstax.org/books/principles-financial-accounting/pages/3-1-describe-principles-assumptions-and-concepts-of-accounting-and-their-relationship-to-financial-statements
+- Existing demand only; no fresh demand measurement. Avoid duplicating the general journal-entry overview.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| debit credit 覚え方 | 20 | 2 |
+| accrual 意味 会計 | 20 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
