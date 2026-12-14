@@ -404,6 +404,16 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 |---|---:|---:|
 | 関係代名詞 問題 | 880 | 0 |
 
+### E-12 | 仮定法の時間関係・現実性の診断
+
+- Priority: P2 (existing stock regrouped; no new demand measurement)
+- Destination: /blog/english-conditional-exercises/
+- Edge: 文脈と構造を区別する誤答診断・独自演習・既存読解教材への接続。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 仮定法 問題 | 70 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
