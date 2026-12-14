@@ -20,6 +20,7 @@ from lib.render import esc, write_page
 from templates import blog as blog_tpl
 from templates import pages as pages_tpl
 from templates import library as library_tpl
+from templates import study_garden as garden_tpl
 from templates import reading as reading_tpl
 from templates import reading_articles as reading_articles_tpl
 from templates import training as training_tpl
@@ -228,6 +229,7 @@ def build(cfg):
     # --- 静的アセット（static/data は上で作成済みのため dirs_exist_ok） ---
     # Public library uses the exact sitemap eligibility set; no private decks or bonuses.
     emit("/library/", library_tpl.render(cfg, pages, indexable))
+    emit("/my-study/", garden_tpl.render(cfg), noindex=True)
 
     static_src = config.SITE_DIR / "static"
     shutil.copytree(static_src, config.DIST_DIR / "static", dirs_exist_ok=True)
