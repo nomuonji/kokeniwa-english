@@ -85,6 +85,7 @@ def render_vocab_home(cfg, counts, vocab_data):
 <h1>専門英単語フラッシュカード</h1>
 <p class="lead">試験・実務に直結する専門英単語を、科目別のフラッシュカードで。
 カードをめくって意味を思い出せるかテストできます。すべて無料。</p>
+<p><a class="kw-entry" href="/word-search/">すべての公開単語帳を横断検索 →</a></p>
 <div class="card-grid">{"".join(cards)}</div>
 <section class="ks-preview"><h2>科目・実務分野から直接選ぶ</h2><p>収録語数と分野を確認して、必要な単語帳を開けます。</p>{"".join(subject_sections)}</section>
 <div class="note-box">📕 <strong>例文つきの完全版はKindleで。</strong>
