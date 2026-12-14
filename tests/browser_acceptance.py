@@ -1160,7 +1160,8 @@ def main():
                 panel=page.locator('svg[aria-label^="Original word boundary diagram"]')
                 assert panel.count()==1 and panel.is_visible()
                 assert panel.evaluate("(el)=>el.getBoundingClientRect().width <= document.documentElement.clientWidth")
-                assert page.locator("#soramimi-lab button[data-say]").count()==16
+                assert page.locator("#soramimi-lab button[data-say]").count()==24
+                assert page.locator("#soramimi-lab input[type=text]").count()==8
                 assert page.request.get(base+"/static/soramimi-listening.js").ok
                 page.evaluate("""() => {
                     window.__speechCalls = [];
@@ -1174,17 +1175,23 @@ def main():
                     }});
                 }""")
                 first=page.locator("#soramimi-lab .editorial-practice li").first
-                first.locator('button[data-rate="1"]').click()
+                first.locator(':scope > .soramimi-controls button[data-rate="1"]').click()
                 first.locator('button[data-rate="0.75"]').click()
                 assert page.evaluate("window.__speechCalls")==["cancel",["Show you.","en-US",1],"cancel",["Show you.","en-US",0.75]]
                 assert page.locator("[data-speech-status]").inner_text()=="再生終了。"
+                first.locator("input").fill("しょうゆ？")
+                first.locator("details summary").click()
+                first.locator("details button[data-say]").click()
+                assert page.evaluate("window.__speechCalls.slice(-2)")==["cancel",["I'll show you the photo.","en-US",1]]
+                assert first.locator("input").input_value()=="しょうゆ？"
+                first.locator("details summary").click()
                 page.locator("[data-stop-speech]").click()
                 assert page.locator("[data-speech-status]").inner_text()=="停止しました。"
                 page.evaluate("window.speechSynthesis.speak = u => u.onerror()")
-                first.locator('button[data-rate="1"]').click()
+                first.locator(':scope > .soramimi-controls button[data-rate="1"]').click()
                 assert "再生できませんでした" in page.locator("[data-speech-status]").inner_text()
                 page.evaluate("Object.defineProperty(window,'speechSynthesis',{configurable:true,value:undefined})")
-                first.locator('button[data-rate="1"]').click()
+                first.locator(':scope > .soramimi-controls button[data-rate="1"]').click()
                 assert "この環境では" in page.locator("[data-speech-status]").inner_text()
                 for selector,count in [(".editorial-practice details",8),(".transfer-practice details",4)]:
                     exercises=page.locator(selector)
