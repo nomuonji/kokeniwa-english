@@ -3,6 +3,7 @@ title: subject to の意味と使い方｜英文契約書の条件・例外・�
 date: 2026-12-14
 topic: 法律英語
 description: subject to は「〜を条件として」「〜に従って」「〜を受ける可能性がある」。provided that、notwithstandingとの違いを同じ架空契約で比較し、8問の演習で読み分けます。
+seo_tracking: {"group":"E-04","market":"JP","language":"ja","research_date":"2026-12-14","volume_period":"2025-12/2026-11","source":"docs/seo/keyword-stock.md (Google Ads historical)","primary":"subject to 意味","keywords":[{"query":"subject to 意味","monthly_searches":1900,"ads_competition":0},{"query":"provided that 意味","monthly_searches":1300,"ads_competition":0},{"query":"notwithstanding 意味","monthly_searches":880,"ads_competition":0},{"query":"subject to change 意味","monthly_searches":170,"ads_competition":0},{"query":"subject to approval 意味","monthly_searches":10,"ads_competition":0},{"query":"notwithstanding anything to the contrary 意味","monthly_searches":10,"ads_competition":0},{"query":"to the extent 意味","monthly_searches":320,"ads_competition":0},{"query":"to the extent that 意味","monthly_searches":140,"ads_competition":0},{"query":"unless otherwise 意味","monthly_searches":210,"ads_competition":1}]}
 raw_html: true
 ---
 <p>英文契約書の「支払うものとする」を訳せたのに、実際にはいつ支払う義務があるのか説明できない。そんなときに見落としていることが多いのが <strong lang="en">subject to</strong> です。後ろの数語によって、前の約束の適用範囲が変わります。</p>
