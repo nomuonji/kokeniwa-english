@@ -2,6 +2,18 @@
 
 Updated: 2026-12-14. Canonical research stock for this repository. Not a publication or deployment instruction.
 
+## Article ownership and duplication gate (2026-12-14)
+
+Every keyword row has a coverage status and a single existing page when applicable. URLs are verified against the repository's generated `dist` routes; this is not a claim of production deployment or Google indexation.
+
+- **covered**: an existing page addresses the core search intent. Do not create a competing page; improve the linked page if needed.
+- **review**: an existing page is related, but coverage of the precise intent is not established. Read its source and compare search intent before deciding whether to extend it or create a distinct page. Do not treat this as an approved new article.
+- **unassigned**: no suitable existing page is assigned yet. Search the complete article inventory and source, including synonyms and other clusters, before reserving a new URL. Absence of a link does not establish a content gap.
+- Before writing, check this stock across **all** groups (including baseline and edge variants), normalize synonyms, and inspect `content/blog/`, other indexable pages, and the generated sitemap. Choose one canonical URL per search intent; a new page requires a distinct intent and a short justification. Never create one article per keyword variant.
+- When creating or substantially retargeting a page, update the affected rows **in the same commit/PR** to covered and the canonical URL after verifying the actual content. Do not mark merely planned or drafted pages covered. If a group spans multiple intents, update individual rows, not the entire group indiscriminately. Keep research metrics intact. Existing unrelated articles may remain outside the stock, but must still be checked for overlap.
+- Preserve intentional noindex and Kindle-exclusive content. For renamed/deleted pages, update every linked row and redirects in the same change. Review actual page content rather than relying only on the URL or title.
+
+
 ## Evidence and selection rules
 
 - Market: Japan / Japanese searches
@@ -23,13 +35,13 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 - Organic competition: 未確定。Google autocompleteで『英文解釈 いらない』『英語 長文 頭に入ってこない』を確認。競合本文未照合。
 - Next gate: compare exact query top pages and existing content; only test if the task and differentiator are distinct.
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英文解釈 いらない | 480 | 0 |
-| 英語 長文 頭に入ってこない | 210 | 1 |
-| 英語 単語 わかるのに 読めない | 20 | 0 |
-| 英語 長文 返り読み | 10 | 1 |
-| 英語 主語 動詞 見つけ方 | 10 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文解釈 いらない | 480 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英語 長文 頭に入ってこない | 210 | 1 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英語 単語 わかるのに 読めない | 20 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英語 長文 返り読み | 10 | 1 | covered | [/blog/english-long-reading-method/](https://en.kokeniwa.net/blog/english-long-reading-method/) |
+| 英語 主語 動詞 見つけ方 | 10 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 
 ### 契約書の論理スイッチ
 
@@ -40,17 +52,17 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 - Next gate: compare exact query top pages and existing content; only test if the task and differentiator are distinct.
 - Competitor references: https://www.gojo-partners.com/column-ps/6766/ ; https://www.mkikuchi-law.com/article/14615909.html?sp=false ; https://www.mkikuchi-law.com/article/14615907.html ; https://legal.ipec.or.jp/learning-guide2/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| subject to 意味 | 1900 | 0 |
-| provided that 意味 | 1300 | 0 |
-| notwithstanding 意味 | 880 | 0 |
-| to the extent 意味 | 320 | 0 |
-| unless otherwise 意味 | 210 | 1 |
-| without prejudice 意味 | 140 | 0 |
-| for the avoidance of doubt 意味 | 30 | 0 |
-| 英文契約書 大文字 なぜ | 10 | 2 |
-| shall will 違い 契約書 | 10 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| subject to 意味 | 1900 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| provided that 意味 | 1300 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| notwithstanding 意味 | 880 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| to the extent 意味 | 320 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| unless otherwise 意味 | 210 | 1 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| without prejudice 意味 | 140 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| for the avoidance of doubt 意味 | 30 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| 英文契約書 大文字 なぜ | 10 | 2 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| shall will 違い 契約書 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
 ### 資格不安の自己診断
 
@@ -60,14 +72,14 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 - Organic competition: 未確定。Autocompleteで英語苦手・できない・英語力ゼロ・レベルを観測。前回のUSCPA語彙競合は専業サービス。個別SERP要確認。
 - Next gate: compare exact query top pages and existing content; only test if the task and differentiator are distinct.
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| uscpa 英語できない | 90 | 34 |
-| uscpa 英語力 ゼロ | 30 | 32 |
-| uscpa 英語レベル | 30 | 26 |
-| uscpa 英語 苦手 | 10 | 29 |
-| debit credit 覚え方 | 20 | 2 |
-| accrual 意味 会計 | 20 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| uscpa 英語できない | 90 | 34 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語力 ゼロ | 30 | 32 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語レベル | 30 | 26 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語 苦手 | 10 | 29 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| debit credit 覚え方 | 20 | 2 | covered | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
+| accrual 意味 会計 | 20 | 0 | covered | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
 
 ### 辞書が教えない含意
 
@@ -78,12 +90,12 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 - Next gate: compare exact query top pages and existing content; only test if the task and differentiator are distinct.
 - Competitor references: https://www.haradaeigo.com/movie/phrases/level/4/2/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英語 イディオム 面白い | 110 | 0 |
-| 英語 皮肉 表現 | 30 | 0 |
-| 英語 イディオム 由来 | 10 | 0 |
-| 英語 空耳 面白い | 50 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英語 イディオム 面白い | 110 | 0 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 皮肉 表現 | 30 | 0 | review | [/reading/category/tone-irony/](https://en.kokeniwa.net/reading/category/tone-irony/) |
+| 英語 イディオム 由来 | 10 | 0 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 空耳 面白い | 50 | 0 | unassigned | — |
 
 ## Baseline keyword stock (prior research, 2026-12-14)
 
@@ -99,15 +111,15 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: 上位の無料演習実物と問題数・構造解説・ナビを比較し、長文の実在量を確認。
 - Competitor references (prior research, recheck before production): https://www.ncc-g.com/site/reading-plaza/elementary/e0030_1.html ; https://www.youtube.com/watch?v=sgqxwTL8ISc ; https://sukyojuku.com/eibun-seidoku/ ; https://www.haradaeigo.com/eigopdf-download/worksheets/ ; https://e-hunter.jp/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英文解釈 問題 | 210 | 1 |
-| 英文解釈 サイト | 170 | 1 |
-| 英語 長文 問題 無料 | 140 | 5 |
-| 英文読解 問題 | 50 | 1 |
-| 英文解釈 問題 無料 | 20 | 1 |
-| 英文解釈 練習問題 | 20 | 6 |
-| 英語 構文 問題 | 20 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文解釈 問題 | 210 | 1 | covered | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英文解釈 サイト | 170 | 1 | covered | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英語 長文 問題 無料 | 140 | 5 | review | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英文読解 問題 | 50 | 1 | covered | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英文解釈 問題 無料 | 20 | 1 | covered | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英文解釈 練習問題 | 20 | 6 | covered | [/reading/](https://en.kokeniwa.net/reading/) |
+| 英語 構文 問題 | 20 | 0 | review | [/reading/](https://en.kokeniwa.net/reading/) |
 
 ### syntax
 
@@ -119,11 +131,11 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: 各クエリ上位の難度・出題形式と既存問題の適合を照合。
 - Competitor references (prior research, recheck before production): https://goroute-plus.jp/u/EN3-U04.html ; https://scordia.net/practice/grammar/relative-pronoun ; https://promgee.com/ja/blog/participle-construction-japanese-guide
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 関係代名詞 問題 | 880 | 0 |
-| 分詞構文 問題 | 210 | 0 |
-| 英語 仮定法 問題 | 70 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 関係代名詞 問題 | 880 | 0 | review | [/reading/category/relatives/](https://en.kokeniwa.net/reading/category/relatives/) |
+| 分詞構文 問題 | 210 | 0 | review | [/reading/category/participial-constructions/](https://en.kokeniwa.net/reading/category/participial-constructions/) |
+| 英語 仮定法 問題 | 70 | 0 | review | [/reading/category/subjunctive/](https://en.kokeniwa.net/reading/category/subjunctive/) |
 
 ### legal
 
@@ -135,16 +147,16 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: 個別語SERPで翻訳辞書意図と学習意図を区別。法的判断は扱わない。
 - Competitor references (prior research, recheck before production): https://www.mkikuchi-law.com/category/1850518.html ; https://keiyaku-office.biz/key_expression.html ; https://www.ishioroshi.com/biz/kaisetu/keiyaku/eibun_keiyaku/index_e/keywords/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英文契約書 用語集 | 720 | 0 |
-| hereinafter 意味 | 140 | 0 |
-| 英文契約書 読み方 | 40 | 57 |
-| shall 契約書 | 30 | 0 |
-| subject to 契約書 | 20 | 0 |
-| notwithstanding 契約書 | 10 | 0 |
-| 契約書 英語 用語 | 10 | 0 |
-| 法律英語 単語 | 10 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文契約書 用語集 | 720 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| hereinafter 意味 | 140 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| 英文契約書 読み方 | 40 | 57 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| shall 契約書 | 30 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| subject to 契約書 | 20 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| notwithstanding 契約書 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| 契約書 英語 用語 | 10 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| 法律英語 単語 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
 ### uscpa
 
@@ -156,14 +168,14 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: FAR/AUD/REG別の実需要・現在の書籍掲載内容、競合の設問診断を確認。
 - Competitor references (prior research, recheck before production): https://kairo-ai.jp/uscpa/vocab ; https://camp-uscpa.jp/tools/uscpa-vocabulary ; https://uscpa.prism-ai.jp/uscpa-vocabulary/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 勘定科目 英語 一覧 | 110 | 2 |
-| USCPA 英語 | 70 | 12 |
-| USCPA 単語帳 | 70 | 31 |
-| USCPA 英単語 | 70 | 14 |
-| 会計 英語 単語 | 10 | 29 |
-| USCPA 英語 勉強法 | 10 | 38 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 勘定科目 英語 一覧 | 110 | 2 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| USCPA 英語 | 70 | 12 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| USCPA 単語帳 | 70 | 31 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| USCPA 英単語 | 70 | 14 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 会計 英語 単語 | 10 | 29 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| USCPA 英語 勉強法 | 10 | 38 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
 
 ### idiom
 
@@ -175,15 +187,15 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: テーマ別の細分検索を調べ、既存記事と競合の例文・誤答説明を比較。
 - Competitor references (prior research, recheck before production): https://okuzeka.com/ja/tools/idioms ; https://www.haradaeigo.com/eigotaizen/hack/idioms/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英語 イディオム | 1900 | 5 |
-| 英語 イディオム 一覧 | 880 | 4 |
-| 英語 句動詞 | 720 | 12 |
-| 英語 句動詞 一覧 | 320 | 6 |
-| 英語 熟語 クイズ | 30 | 0 |
-| 英語 句動詞 覚え方 | 10 | 10 |
-| 英語 イディオム クイズ | 10 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英語 イディオム | 1900 | 5 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 イディオム 一覧 | 880 | 4 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 句動詞 | 720 | 12 | covered | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 句動詞 一覧 | 320 | 6 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 熟語 クイズ | 30 | 0 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 句動詞 覚え方 | 10 | 10 | covered | [/blog/english-phrasal-verbs-study/](https://en.kokeniwa.net/blog/english-phrasal-verbs-study/) |
+| 英語 イディオム クイズ | 10 | 0 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
 
 ### eiken
 
@@ -195,13 +207,13 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: 既存カードとの重複と商品制約を確認し、誤答分類が競合より有用か試す。
 - Competitor references (prior research, recheck before production): https://quiz-park.jp/tango/eikenpre1/ ; https://drillbox.jp/grade-p1/ ; https://ccn.jp/english/online/eiken-kyozai/eiken-pre1/
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英検準1級 単語 テスト | 880 | 4 |
-| 英検準1級 単語 一覧 | 390 | 3 |
-| 英検準1級 単語 クイズ | 210 | 1 |
-| 英検準1級 単語 覚え方 | 90 | 11 |
-| 英検準1級 単語 無料 | 40 | 4 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英検準1級 単語 テスト | 880 | 4 | review | [/blog/eiken-pre1-vocabulary/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary/) |
+| 英検準1級 単語 一覧 | 390 | 3 | review | [/blog/eiken-pre1-vocabulary/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary/) |
+| 英検準1級 単語 クイズ | 210 | 1 | review | [/blog/eiken-pre1-vocabulary/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary/) |
+| 英検準1級 単語 覚え方 | 90 | 11 | covered | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
+| 英検準1級 単語 無料 | 40 | 4 | review | [/blog/eiken-pre1-vocabulary/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary/) |
 
 ### reading-method
 
@@ -213,10 +225,10 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Next check: 書籍比較・教材の購入意図を個別確認。
 - Competitor references (prior research, recheck before production): https://www.youtube.com/watch?v=oq3U3kaLRx4
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英文解釈 勉強法 | 210 | 2 |
-| 英文解釈 問題集 | 170 | 20 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文解釈 勉強法 | 210 | 2 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英文解釈 問題集 | 170 | 20 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 
 ## Grouped edge expansion — 2026-12-14
 
@@ -233,14 +245,14 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Competitor/own-site evidence (2026-12-14): https://www.e-yobi.com/e-yobi/e-yobi-blog/7145/
 - Next gate: 自作の3問で語彙・構文・推論の誤答を分ける。既存問題へ。
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英文解釈 いらない 人 | 70 | 0 |
-| 英文解釈 いらない 共通テスト | 20 | 0 |
-| toeic 英文解釈 いらない | 30 | 0 |
-| 英文解釈 いらない 知恵袋 | 20 | 0 |
-| 早稲田 英文解釈 いらない | 20 | 0 |
-| 東大 英文解釈 いらない | 10 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英文解釈 いらない 人 | 70 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英文解釈 いらない 共通テスト | 20 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| toeic 英文解釈 いらない | 30 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英文解釈 いらない 知恵袋 | 20 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 早稲田 英文解釈 いらない | 20 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 東大 英文解釈 いらない | 10 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 
 ### E-02 | 読めるのに解けない・頭に残らない
 
@@ -251,16 +263,16 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Competitor/own-site evidence (2026-12-14): https://www.e-yobi.com/e-yobi/e-yobi-blog/7145/ ; https://katsu-juku.jp/20260913_3391 ; https://fast-up.jp/blog/1234
 - Next gate: 既存演習の短文と段落問題の量を確認。診断後に別問題へ進めることを試す。
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英語 長文 読めるのに 解けない | 20 | 1 |
-| 英語 長文 単語はわかる | 10 | 0 |
-| 英文 読んでも 頭に入らない | 10 | 0 |
-| 英語 長文 スラッシュ リーディング | 30 | 11 |
-| 英語 主語 見つけ方 | 20 | 0 |
-| 英語 動詞 見つけ方 | 10 | 0 |
-| 英語 二重否定 例文 | 20 | 0 |
-| 部分否定 全否定 違い | 10 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英語 長文 読めるのに 解けない | 20 | 1 | covered | [/blog/english-long-reading-method/](https://en.kokeniwa.net/blog/english-long-reading-method/) |
+| 英語 長文 単語はわかる | 10 | 0 | review | [/blog/english-long-reading-method/](https://en.kokeniwa.net/blog/english-long-reading-method/) |
+| 英文 読んでも 頭に入らない | 10 | 0 | review | [/blog/english-long-reading-method/](https://en.kokeniwa.net/blog/english-long-reading-method/) |
+| 英語 長文 スラッシュ リーディング | 30 | 11 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英語 主語 見つけ方 | 20 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英語 動詞 見つけ方 | 10 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英語 二重否定 例文 | 20 | 0 | review | [/reading/category/negation/](https://en.kokeniwa.net/reading/category/negation/) |
+| 部分否定 全否定 違い | 10 | 0 | review | [/reading/category/negation/](https://en.kokeniwa.net/reading/category/negation/) |
 
 ### E-03 | 皮肉の解読：褒められたのか嫌味か
 
@@ -271,12 +283,12 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Competitor/own-site evidence (2026-12-14): https://www.haradaeigo.com/movie/phrases/theme/sarcasm/ ; https://www.hitachi-systems.com/report/specialist/business-english/13/index.html
 - Next gate: 一問の解説だけでなく未知の文脈への転移を確認する。
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| 英語 皮肉 一覧 | 90 | 0 |
-| 英語 皮肉 ジョーク | 260 | 0 |
-| 英語 皮肉 名言 | 20 | 0 |
-| 英語 皮肉 フレーズ | 170 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| 英語 皮肉 一覧 | 90 | 0 | review | [/reading/category/tone-irony/](https://en.kokeniwa.net/reading/category/tone-irony/) |
+| 英語 皮肉 ジョーク | 260 | 0 | review | [/reading/category/tone-irony/](https://en.kokeniwa.net/reading/category/tone-irony/) |
+| 英語 皮肉 名言 | 20 | 0 | review | [/reading/category/tone-irony/](https://en.kokeniwa.net/reading/category/tone-irony/) |
+| 英語 皮肉 フレーズ | 170 | 0 | review | [/reading/category/tone-irony/](https://en.kokeniwa.net/reading/category/tone-irony/) |
 
 ### E-04 | 原則・例外・適用範囲を反転させる語
 
@@ -287,18 +299,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Competitor/own-site evidence (2026-12-14): https://www.mkikuchi-law.com/category/1850518.html
 - Next gate: 契約学習の意図と一般翻訳意図を切り分け、個別法的結論を出さない。
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| notwithstanding anything to the contrary 意味 | 10 | 0 |
-| unless otherwise specified 意味 | 30 | 0 |
-| provided however that 意味 | 10 | 0 |
-| subject to change 意味 | 170 | 0 |
-| subject to approval 意味 | 10 | 0 |
-| in the event that 意味 | 40 | 0 |
-| insofar as 意味 | 260 | 0 |
-| to the extent that 意味 | 140 | 0 |
-| as applicable 意味 | 70 | 0 |
-| as the case may be 意味 | 40 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| notwithstanding anything to the contrary 意味 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| unless otherwise specified 意味 | 30 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| provided however that 意味 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| subject to change 意味 | 170 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| subject to approval 意味 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| in the event that 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| insofar as 意味 | 260 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| to the extent that 意味 | 140 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| as applicable 意味 | 70 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| as the case may be 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
 ### E-05 | 契約書内の参照先・根拠を追う
 
@@ -309,16 +321,16 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Competitor/own-site evidence (2026-12-14): https://www.english-contract.jp/faq/detail/post_4517/ ; https://www.mkikuchi-law.com/category/1850518.html
 - Next gate: 参照先を正答できる問題を用意。対象・根拠の曖昧さを無理に一意化しない。
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| in accordance with 意味 | 880 | 0 |
-| pursuant to 意味 | 390 | 0 |
-| herein 意味 | 260 | 0 |
-| hereof 意味 | 40 | 0 |
-| thereof 意味 | 320 | 0 |
-| therein 意味 | 110 | 0 |
-| hereunder 意味 | 50 | 0 |
-| for and on behalf of 意味 | 50 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| in accordance with 意味 | 880 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| pursuant to 意味 | 390 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| herein 意味 | 260 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| hereof 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| thereof 意味 | 320 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| therein 意味 | 110 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| hereunder 意味 | 50 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| for and on behalf of 意味 | 50 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
 ### E-06 | 契約の前提・みなし・義務・補償
 
@@ -329,18 +341,18 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Competitor/own-site evidence (2026-12-14): https://www.english-contract.jp/faq/detail/post_4509/ ; https://www.mkikuchi-law.com/category/1850518.html
 - Next gate: 各語は別の意図が成立する場合のみページ化。法的効力・翻訳の保証なし。
 
-| Keyword | Monthly searches | Ads competition |
-|---|---:|---:|
-| whereas 意味 | 4400 | 0 |
-| deemed 意味 | 880 | 0 |
-| deem 意味 契約書 | 10 | 0 |
-| shall 意味 契約書 | 10 | 0 |
-| shall not 意味 | 170 | 0 |
-| including but not limited to 意味 | 40 | 0 |
-| reasonable efforts 意味 | 10 | 0 |
-| material breach 意味 | 20 | 0 |
-| hold harmless 意味 | 40 | 0 |
-| indemnify 意味 | 1000 | 0 |
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| whereas 意味 | 4400 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| deemed 意味 | 880 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| deem 意味 契約書 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| shall 意味 契約書 | 10 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| shall not 意味 | 170 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| including but not limited to 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| reasonable efforts 意味 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| material breach 意味 | 20 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| hold harmless 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| indemnify 意味 | 1000 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
 ### Planning cautions
 
