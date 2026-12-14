@@ -61,3 +61,6 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 
 
 事実と契約上の扱いを区別するには、[deemedの意味・使い方](/blog/deemed-meaning/)の通知・承認の読解演習を参照してください。
+
+
+補償条項の主体・損失・例外を整理する練習は、[indemnifyとhold harmlessの意味・違い](/blog/indemnify-hold-harmless-meaning/)へ。
