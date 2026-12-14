@@ -384,6 +384,16 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | 英検準1級 単語 テスト | 880 | 4 |
 | 英検準1級 単語 クイズ | 210 | 1 |
 
+### E-10 | 分詞構文の誤読診断
+
+- Priority: P2 (existing stock regrouped)
+- Destination: /blog/english-participle-clause-exercises/
+- Edge: 主語・能動受動・時間関係・文脈の切り分け。独自演習で誤りを検出し、英文解釈教材へ接続。既存syntax行の再分類であり、新規需要測定なし。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 分詞構文 問題 | 210 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
