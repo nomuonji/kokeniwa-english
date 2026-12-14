@@ -101,3 +101,30 @@
 .ks-subjects a:hover{text-decoration:underline}
 .ks-preview :focus-visible{outline:3px solid var(--kg-leaf);outline-offset:3px}
 @media(max-width:480px){.ks-grid,.ks-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.ks-preview{border-radius:14px}.ks-word summary{font-size:.95rem}}
+
+/* Mobile editorial acceptance: prioritize content over decorative chrome. */
+@media(max-width:760px){
+ .site-home .home-hero{padding:22px 18px 126px;min-height:0;margin-top:10px}
+ .site-home .home-hero h1,html[lang="ja"] .site-home .home-hero h1{font-size:clamp(1.65rem,6.6vw,2.5rem);line-height:1.27;letter-spacing:-.025em;overflow-wrap:normal;text-wrap:balance}
+ .site-home .home-hero h1 br{display:none}
+ html[lang="en"] .site-home .home-hero h1 br::after{content:" "}
+ .site-home .home-hero>p:not(.eyebrow):not(.hero-bubble){font-size:.95rem;line-height:1.65}
+ .site-home .home-hero .hero-actions{margin-top:14px}
+ .site-home .home-hero::after{width:210px;height:140px;bottom:-10px}
+ .site-home .hero-mascot{width:78px;height:auto;right:15px;bottom:13px}
+ .site-home .hero-bubble{right:86px;bottom:66px;font-size:.72rem}
+ .site-home .learning-paths{margin-top:14px}
+ main:has(.ke-article)>.breadcrumbs{font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ main:has(.ke-article)>.breadcrumbs span[aria-current]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ main:has(.ke-article)>.breadcrumbs .sep:has(+ span[aria-current]){display:none}
+ .ke-article .article-header{margin:8px 0 14px;padding:17px}
+ .ke-article-grid{gap:12px}
+ .ke-article .article-header h1{font-size:clamp(1.55rem,6.1vw,2.15rem);line-height:1.35}
+ .ke-dek{font-size:.94rem;line-height:1.7}
+ .ke-toc{padding:0 14px}
+}
+.ke-toc details{margin:0}
+.ke-toc summary{cursor:pointer;font-weight:750;font-size:.9rem;color:var(--kg-ink);min-height:44px;padding:12px 0;line-height:1.4}
+.ke-toc details[open] ol{padding-bottom:6px}
+.ke-toc summary:focus-visible{outline:2px solid var(--kg-leaf);outline-offset:2px}
+@media(min-width:940px){.ke-toc summary{padding-top:0;min-height:32px}}
