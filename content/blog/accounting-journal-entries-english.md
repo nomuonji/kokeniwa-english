@@ -49,3 +49,6 @@ description: 英語の仕訳と財務諸表を読むために、debit、credit�
 
 
 借方・貸方の増減判断を取引ごとに練習するなら、[debit・creditの覚え方とT勘定の8問](/blog/debit-credit-how-to-remember/)を参照してください。
+
+
+発生主義と繰延を期末整理・翌期決済まで練習するには、[accrualの意味と英文仕訳8問](/blog/accrual-accounting-meaning/)を参照してください。
