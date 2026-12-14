@@ -66,6 +66,12 @@ def main():
                 assert page.locator(".kg-choose-grid a").count() >= 3
                 if articles:
                     inspect(page,base+articles[0],"article-"+name)
+                    toc=page.locator(".ke-toc details")
+                    if toc.count():
+                        assert (toc.get_attribute("open") is not None) == (width >= 940)
+                        if width < 940:
+                            toc.locator("summary").click()
+                            assert toc.get_attribute("open") is not None
                     for link in page.locator(".ke-toc a").all():
                         href=link.get_attribute("href")
                         assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
