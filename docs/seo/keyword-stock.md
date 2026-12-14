@@ -520,6 +520,17 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | 英検準1級 単語 一覧 | 390 | 3 |
 | 英検準1級 単語 覚え方 | 90 | 11 |
 
+### E-22 | notwithstandingの譲歩と契約上の優先関係
+- Destination: /blog/notwithstanding-meaning/
+- Edge: 一般英語の前置・後置・副詞用法と契約上の例外範囲を別々に扱う。subject-to-meaningから専用KWを移管し、相互リンクする。
+- Original stock metrics; no new search-volume measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| notwithstanding 意味 | 880 | 0 |
+| notwithstanding 契約書 | 10 | 0 |
+| notwithstanding anything to the contrary 意味 | 10 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
