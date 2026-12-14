@@ -371,6 +371,19 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | debit credit 覚え方 | 20 | 2 |
 | accrual 意味 会計 | 20 | 0 |
 
+### E-09 | 英検準1級の語彙診断
+
+- Priority: P2 (existing eiken stock regrouped; no new demand measurement)
+- Destination: /blog/eiken-pre1-vocabulary-test/ → /training/eiken-pre1/
+- Edge: original context-based questions, distinct distractor explanations and transfer practice; do not reproduce paid materials or claim a calibrated score.
+- Organic competition: high; the original eiken section records free quizzes and practice services. Do not interpret paid-ad competition as organic difficulty.
+- Source: existing eiken rows above; official format https://www.eiken.or.jp/eiken/exam/grade_p1/solutions.html
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英検準1級 単語 テスト | 880 | 4 |
+| 英検準1級 単語 クイズ | 210 | 1 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.
