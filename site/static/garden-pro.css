@@ -201,3 +201,19 @@ body{background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--
 .kg-books-scope thead th{background:var(--kg-mist);color:var(--kg-ink)}
 .kg-books-scope th[scope="row"]{color:var(--kg-ink);width:23%}
 @media(max-width:600px){.kg-shelf .kg-choose-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kg-shelf .kg-choose-grid img{height:140px}.kg-shelf .kg-choose-grid a{padding:7px}.kg-shelf .kg-choose-grid strong{font-size:.9rem}.kg-books-scope th,.kg-books-scope td{padding:8px;font-size:.78rem}}
+
+/* Search results stay small and readable; the full study interaction lives in the deck. */
+.kw-form{border:1px solid var(--kg-line);border-radius:16px;padding:20px;background:var(--kg-paper);margin:24px 0 16px}
+.kw-form label{display:block;font-weight:700;margin-bottom:8px;color:var(--kg-ink)}
+.kw-form>div{display:flex;gap:10px}
+.kw-form input{min-width:0;flex:1;border:1px solid var(--kg-line);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;padding:12px}
+.kw-form input:focus-visible{outline:2px solid var(--kg-leaf);outline-offset:2px}
+.kw-results{padding:0;list-style:none;display:grid;gap:8px}
+.kw-results a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:5px 18px;align-items:start;background:var(--kg-paper);border:1px solid var(--kg-line);padding:15px;border-radius:10px;color:var(--kg-ink);text-decoration:none;overflow-wrap:anywhere}
+.kw-results a:hover{border-color:var(--kg-leaf)}
+.kw-results strong{font-family:var(--font-serif);font-size:1.1rem;grid-column:1}
+.kw-results .kw-reading{grid-column:1;font-size:.8rem;color:var(--text-muted)}
+.kw-results a>span:not(.kw-reading){grid-column:2;grid-row:1 / span 2}
+.kw-results small{grid-column:1 / -1;color:var(--kg-leaf);font-size:.8rem}
+.kw-entry{display:inline-flex;min-height:44px;align-items:center;font-weight:700;color:var(--kg-leaf)}
+@media(max-width:540px){.kw-form{padding:14px}.kw-results a{grid-template-columns:1fr;gap:4px}.kw-results a>span:not(.kw-reading){grid-column:1;grid-row:auto}.kw-results .kw-reading:empty{display:none}}
