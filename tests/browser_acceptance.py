@@ -1154,6 +1154,41 @@ def main():
                 exercises.first.scroll_into_view_if_needed()
                 exercises.first.locator("summary").click()
                 page.screenshot(path=str(OUT / ("seo-english-sentence-parsing-exercises-exercise-"+name+".png")))
+                inspect(page,base+"/blog/accounting-account-titles-english/","seo-accounting-account-titles-english-"+name)
+                assert "/blog/accounting-account-titles-english/" in articles
+                assert page.locator("table td strong[lang=en]").count()==30
+                assert page.locator(".kw-diagram-row").count()==3
+                diagram=page.locator(".kw-concept")
+                assert diagram.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 2")
+                panel=page.locator('svg[aria-label^="Original accounting diagram contrasting seller receivable"]')
+                assert panel.count()==1 and panel.is_visible()
+                assert panel.evaluate("(el)=>el.getBoundingClientRect().width <= document.documentElement.clientWidth")
+                panel.scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT / ("seo-accounting-account-titles-english-panel-"+name+".png")))
+                for selector,count in [(".editorial-practice details",8),(".transfer-practice details",4)]:
+                    exercises=page.locator(selector)
+                    assert exercises.count()==count
+                    for detail in exercises.all():
+                        answer=detail.locator("p")
+                        assert detail.get_attribute("open") is None and not answer.is_visible()
+                        detail.locator("summary").click()
+                        assert answer.is_visible()
+                        detail.locator("summary").click()
+                        assert detail.get_attribute("open") is None and not answer.is_visible()
+                balance=page.locator("table").filter(has=page.get_by_role("columnheader",name="Balance sheet",exact=True))
+                assert balance.count()==1
+                amounts=[int(x.inner_text()) for x in balance.locator("tbody tr td:nth-child(2)").all()]
+                assert sum(amounts[:5])==amounts[5]==sum(amounts[6:12])==amounts[12]
+                income=page.locator("table").filter(has=page.get_by_role("columnheader",name="Income statement",exact=True))
+                assert income.count()==1
+                values=[int(x.inner_text()) for x in income.locator("tbody tr td:nth-child(2)").all()]
+                assert values[0]-values[1]==values[2] and values[2]-values[3]==values[4] and values[4]-values[5]-values[6]==values[7]
+                for link in page.locator(".ke-toc a").all():
+                    assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",link.get_attribute("href"))
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                og=page.locator('meta[property="og:image"]').get_attribute("content")
+                assert "/static/og/blog/accounting-account-titles-english.png" in og
+                assert page.request.get(base+"/static/og/blog/accounting-account-titles-english.png").ok
                 inspect(page,base+"/blog/english-phrasal-verbs-list/","seo-english-phrasal-verbs-list-"+name)
                 assert "/blog/english-phrasal-verbs-list/" in articles
                 assert page.locator(".kw-diagram-row").count()==3
