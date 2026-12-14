@@ -55,6 +55,15 @@ def main():
                 assert page.locator(".kl-item:not([hidden])").count()==0
                 page.locator("#kl-clear").click()
                 assert page.locator(".kl-item:not([hidden])").count()>0
+                inspect(page,base+"/training/","practice-"+name)
+                word=page.locator(".ks-word").first
+                word.locator("summary").click()
+                assert word.get_attribute("open") is not None
+                assert word.locator("p").is_visible()
+                word.locator("summary").click()
+                assert word.get_attribute("open") is None
+                inspect(page,base+"/books/","books-"+name)
+                assert page.locator(".kg-choose-grid a").count() >= 3
                 if articles:
                     inspect(page,base+articles[0],"article-"+name)
                     for link in page.locator(".ke-toc a").all():
