@@ -127,6 +127,25 @@ def main():
                     for link in page.locator(".ke-toc a").all():
                         href=link.get_attribute("href")
                         assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
+                inspect(page,base+"/blog/subject-to-meaning/","seo-guide-"+name)
+                assert "/blog/subject-to-meaning/" in articles
+                exercises=page.locator(".editorial-practice details")
+                assert exercises.count()==8
+                assert page.locator(".article-body table").count()>=3
+                for detail in exercises.all():
+                    assert detail.get_attribute("open") is None
+                    detail.locator("summary").click()
+                    assert detail.get_attribute("open") is not None
+                    assert detail.locator("p").is_visible()
+                    detail.locator("summary").click()
+                    assert detail.get_attribute("open") is None
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                for link in page.locator(".ke-toc a").all():
+                    href=link.get_attribute("href")
+                    assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
+                exercises.first.scroll_into_view_if_needed()
+                exercises.first.locator("summary").click()
+                page.screenshot(path=str(OUT / ("seo-guide-exercise-"+name+".png")))
                 context.close()
             browser.close()
     finally:
