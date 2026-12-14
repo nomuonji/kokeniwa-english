@@ -185,3 +185,19 @@ body{background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--
 .fc-cell.target .fc-cell-face{border-color:var(--kg-leaf);box-shadow:0 0 0 3px var(--kg-mist)}
 @media(max-width:760px){.site-inner .quiz{border-radius:14px}.site-inner .quiz .sentence-en{padding-left:12px}.site-inner main>.card-grid .card{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.site-inner main>.card-grid .card:hover{transform:none}}
+
+/* A browsable, cover-led catalogue: actual books rather than anonymous buttons. */
+.kg-choose.kg-shelf{background:var(--kg-paper);padding:clamp(14px,3vw,24px);margin-top:16px}
+.kg-shelf .kg-choose-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:12px;align-items:stretch}
+.kg-shelf .kg-choose-grid a{background:transparent;border:0;padding:10px;gap:8px;min-width:0}
+.kg-shelf .kg-choose-grid a:hover{background:var(--kg-mist)}
+.kg-shelf .kg-choose-grid img{display:block;object-fit:contain;width:100%;height:clamp(125px,16vw,210px);max-width:180px;align-self:center;filter:drop-shadow(3px 5px 4px #0002)}
+.kg-shelf .kg-choose-grid strong{line-height:1.45;font-size:.98rem;overflow-wrap:anywhere}
+.kg-shelf .kg-choose-grid small{font-size:.8rem;line-height:1.5}
+.kg-shelf .kg-choose-grid span{font-size:.72rem;letter-spacing:.04em}
+.kg-shelf .kg-choose-grid a:focus-visible{outline:3px solid var(--kg-leaf);outline-offset:2px}
+.kg-books-scope{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--kg-paper)}
+.kg-books-scope th,.kg-books-scope td{border:1px solid var(--kg-line);padding:12px;text-align:left;vertical-align:top}
+.kg-books-scope thead th{background:var(--kg-mist);color:var(--kg-ink)}
+.kg-books-scope th[scope="row"]{color:var(--kg-ink);width:23%}
+@media(max-width:600px){.kg-shelf .kg-choose-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kg-shelf .kg-choose-grid img{height:140px}.kg-shelf .kg-choose-grid a{padding:7px}.kg-shelf .kg-choose-grid strong{font-size:.9rem}.kg-books-scope th,.kg-books-scope td{padding:8px;font-size:.78rem}}
