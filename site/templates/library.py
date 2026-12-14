@@ -102,7 +102,7 @@ def render(cfg, pages, indexable):
     content = f"""
 <section class="kl-hero">
   <p class="kl-kicker">KOKENIWA / {"学びの入口" if ja else "YOUR STUDY COMPANION"}</p>
-  <h1>{title}</h1><p>{esc(description)}</p>
+  <h1>{title}</h1><p>{esc(description)}</p><a class="kw-entry" href="/word-search/">英単語そのものを探す →</a>
   <p class="kl-count">{total} {"件の公開リソース" if ja else "public resources"}</p>
 </section>
 <div class="kl-controls" hidden>
