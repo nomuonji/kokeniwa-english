@@ -13,6 +13,9 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 
 指示語の参照対象を特定する練習は、[herein・hereof・thereofの意味と違い](/blog/herein-hereof-thereof-meaning/)で確認できます。
 
+
+禁止・義務・適用除外の読み分けは、[shall notの意味と契約文の読解演習](/blog/shall-not-meaning/)で確認できます。
+
 ## shallは義務の標識
 
 助動詞を見つけたら、主語・動詞・対象・期限を四つの欄に書き出します。`may` は許可や裁量、`shall` は契約上の義務を示すことが多いものの、定義条項や文書全体の用法が優先されます。単語だけでなく、条項の役割と相手方の行為を確認します。
