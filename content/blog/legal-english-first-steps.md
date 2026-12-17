@@ -38,6 +38,8 @@ description: 英文契約書が読めないのは語彙のせいだけではあ�
 
 `here-` は「本契約」を指します。`hereof`＝本契約の、`hereto`＝本契約に対する、`herein`＝本契約中に。`the parties hereto` は「本契約の当事者」です。慣れるまでは `here-` を「this Agreement」に置き換えて読むと迷いません。
 
+訳語が重なる参照表現は、[in accordance with と pursuant to の比較演習](/blog/in-accordance-with-pursuant-to/)で、参照先の役割を確認してください。
+
 ## 条項を読む順番
 
 1ページ目からではなく、**自社のリスクに近いところから**読みます。

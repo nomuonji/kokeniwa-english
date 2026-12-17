@@ -354,6 +354,229 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | hold harmless 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | indemnify 意味 | 1000 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
+### E-07 | USCPAの英語力不安を分解する
+
+- Priority: A (existing qualification-anxiety research reorganized; no new demand measurement)
+- Destination: /blog/accounting-english-basics/ → independent diagnostic article.
+- Edge: distinguish reading the instruction, understanding accounting terminology, and applying the accounting concept. Compare original English and Japanese versions of the same task; no predicted pass rate or TOEIC cutoff.
+- Competitor check: https://www.abitus.co.jp/column_voice/uscpa/interview03.html ; https://kairo-ai.jp/uscpa/blog/uscpa-english-skills
+- Official reference: https://www.aicpa-cima.com/resources/article/find-answers-to-frequently-asked-questions-about-cpa-exam ; https://www.aicpa-cima.com/resources/article/learn-what-is-tested-on-the-cpa-exam
+- Demand values carried forward from 資格不安の自己診断 above (2025-12/2026-11). Paid-ad competition is not organic difficulty. Do not duplicate broad accounting vocabulary articles.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| uscpa 英語できない | 90 | 34 |
+| uscpa 英語力 ゼロ | 30 | 32 |
+| uscpa 英語レベル | 30 | 26 |
+| uscpa 英語 苦手 | 10 | 29 |
+
+### E-08 | 会計英語の仕訳・発生時点を実際に読む
+
+- Priority: A (existing qualification-anxiety stock, accounting mechanics split from E-07)
+- Destination: /blog/accounting-journal-entries-english/ → targeted practice guide.
+- Edge: distinguish debit/credit from cash movement and bank statement perspective using original T-account and error-correction examples. Accrual has a separate search intent.
+- Reference: https://openstax.org/books/principles-financial-accounting/pages/3-1-describe-principles-assumptions-and-concepts-of-accounting-and-their-relationship-to-financial-statements
+- Existing demand only; no fresh demand measurement. Avoid duplicating the general journal-entry overview.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| debit credit 覚え方 | 20 | 2 |
+| accrual 意味 会計 | 20 | 0 |
+
+### E-09 | 英検準1級の語彙診断
+
+- Priority: P2 (existing eiken stock regrouped; no new demand measurement)
+- Destination: /blog/eiken-pre1-vocabulary-test/ → /training/eiken-pre1/
+- Edge: original context-based questions, distinct distractor explanations and transfer practice; do not reproduce paid materials or claim a calibrated score.
+- Organic competition: high; the original eiken section records free quizzes and practice services. Do not interpret paid-ad competition as organic difficulty.
+- Source: existing eiken rows above; official format https://www.eiken.or.jp/eiken/exam/grade_p1/solutions.html
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英検準1級 単語 テスト | 880 | 4 |
+| 英検準1級 単語 クイズ | 210 | 1 |
+
+### E-10 | 分詞構文の誤読診断
+
+- Priority: P2 (existing stock regrouped)
+- Destination: /blog/english-participle-clause-exercises/
+- Edge: 主語・能動受動・時間関係・文脈の切り分け。独自演習で誤りを検出し、英文解釈教材へ接続。既存syntax行の再分類であり、新規需要測定なし。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 分詞構文 問題 | 210 | 0 |
+
+### E-11 | 関係代名詞の格・節境界の診断
+
+- Priority: P2 (existing stock regrouped; no new demand measurement)
+- Destination: /blog/english-relative-pronoun-exercises/
+- Edge: 文法の誤読診断・独自演習・関連読解教材への接続。一般的な問題一覧ではなく、構造と意味を比較する。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 関係代名詞 問題 | 880 | 0 |
+
+### E-12 | 仮定法の時間関係・現実性の診断
+
+- Priority: P2 (existing stock regrouped; no new demand measurement)
+- Destination: /blog/english-conditional-exercises/
+- Edge: 文脈と構造を区別する誤答診断・独自演習・既存読解教材への接続。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 仮定法 問題 | 70 | 0 |
+
+### E-13 | 英文解釈の総合診断
+
+- Priority: P2 (existing reading stock regrouped; no new demand measurement)
+- Destination: /blog/english-sentence-parsing-exercises/
+- Edge: 構文名を事前に示さない総合診断と、誤答から個別教材への導線。
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英文解釈 問題 | 210 | 1 |
+| 英文解釈 問題 無料 | 20 | 1 |
+
+### E-14 | 長文読解の実戦・根拠照合
+
+- Priority: P2 (existing reading stock regrouped; no new demand measurement)
+- Destination: /blog/english-long-reading-practice/ → /reading/
+- Edge: 文章全体の理解を求める無料長文演習。事実の照合・複数段落の統合・主張の限界・推論と事実の区別を、二つの自作長文と根拠箇所付きの設問で練習する。総合構文診断（E-13）とは目的を分ける。
+- Competitor check (2026-12-14): https://juken-supportnav.com/english_chobun_part1/ ; https://school-plus.org/library/kou-en/chobun/ . Multiple free passages with translations and explanations already exist. Do not claim a market gap; emphasize explicit evidence and tempting but unsupported inferences.
+- Source: original reading baseline, no new volume observation. Paid-ad competition is not organic difficulty.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 長文 問題 無料 | 140 | 5 |
+
+### E-15 | 英文契約書を複数条項横断で読む
+
+- Priority: P2 (existing legal stock regrouped; no new demand measurement).
+- Destination: /blog/english-contract-reading-practice/
+- Edge: 単語集や条項の一般的な説明ではなく、定義・義務・検収・支払・通知・別紙の関係を一つの架空契約で追う。事実関係の変更に応じて結論を再計算する語学演習。個別契約への法的助言や雛形の提供ではない。
+- Competitor/reference check (2026-12-14): https://biz.moneyforward.com/contract/basic/28628/ ; https://clairlaw.jp/qa/contract/english/definitions-1.html ; https://www.gov.uk/government/collections/model-services-contract . Existing explanations cover structure and definitions. Distinct task: independently solve cross-clause reading questions.
+- Source: legal baseline above. Paid-ad competition is not organic difficulty.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英文契約書 読み方 | 40 | 57 |
+
+### E-16 | 句動詞を目的と語順から引く実用一覧
+
+- Priority: P2 (existing idiom stock regrouped; no new demand measurement).
+- Destination: /blog/english-phrasal-verbs-list/
+- Edge: 量で競う一覧ではなく、会議・調査・依頼・障害対応・引継ぎで混同される句動詞を選び、意味と目的語位置をセットで示す。既存の覚え方記事と区別。全カードや有料例文を公開しない。
+- Competitor evidence: https://motitown.com/vocabulary/theme/phrasal-verbs/ ; https://www.haniseoul.com/ja/blogs/english-phrasal-verbs-list . 97語・115語一覧と語順解説があるため、意思決定別の最小対・誤用修正・独自練習で差別化。
+- Grammar sources: https://dictionary.cambridge.org/uk/grammar/british-grammar/phrasal-verbs ; https://learnenglish.britishcouncil.org/free-resources/grammar/c1/word-order-phrasal-verbs
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 句動詞 一覧 | 320 | 6 |
+| 英語 句動詞 | 720 | 12 |
+
+### E-17 | 勘定科目の日英対応と取引前後の残高
+
+- Priority: P2 (existing accounting stock regrouped; no new demand measurement).
+- Destination: /blog/accounting-account-titles-english/
+- Edge: BS/PLの対訳表を提供し、同じ取引を売手・買手から読み分ける。科目名・現金移動・収益費用の認識時点を分離した独自ミニ決算書と演習。基準差・会社別の表示差に注意。既存の会計用語総論と仕訳記事に接続。
+- Competitors: https://www.freee.co.jp/kb/kb-journal/journal-english/ ; https://yunokiryu.net/guide/english/account-title-english-list/
+- Reference: https://www.sec.gov/Archives/edgar/data/1023313/000119312526105114/R2.htm ; https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 勘定科目 英語 一覧 | 110 | 2 |
+
+### E-18 | 英語イディオムの会話機能別一覧
+- Priority: P2 (existing idiom stock; no new demand measurement).
+- Destination: /blog/english-idioms-list/
+- Edge: 意味一覧だけでなく、聞き手がどのように応答すべきか、発言から何が確定しないかを対話で理解する。既存の面白いイディオム・熟語クイズ・句動詞一覧とは役割を分ける。
+- Competitors: https://okuzeka.com/ja/tools/idioms ; https://www.haradaeigo.com/kyoyo-idioms/ ; https://getfluently.app/ja/blog/english-idioms-for-conversation
+- References: Cambridge Dictionary (individual idiom entries). No frequency ranking or reproduction of paid book material.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 イディオム 一覧 | 880 | 4 |
+| 英語 イディオム | 1900 | 5 |
+
+### E-19 | 空耳から単語境界を聞き直す
+- Priority: B (existing stock; no new volume measurement).
+- Destination: /blog/funny-english-mishearings/
+- Edge: 日本語に似る音を使った独自の言葉遊びと英語内の単語境界の対照、端末依存の音声合成で先に聞いてから答えを確認。実測の聞き間違いとは区別し、歌詞・番組素材は転載しない。
+- Organic competition: https://pintotimes.jp/trivia/0578/ ; https://gizmiration.com/g-soramimi/ ; https://www.naiway.jp/topics/t120/
+- Sources: https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2022.780279/full ; https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/connected-speech-part-1
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英語 空耳 面白い | 50 | 0 |
+
+### E-20 | USCPA英単語帳：設問の指示と会計判断をつなぐ
+- Priority: P2 (existing stock; no new demand measurement).
+- Destination: /blog/uscpa-vocabulary-list/
+- Edge: 科目別の用語と設問の指示を対にし、似た会計概念を区別する独自例文と練習。既存の英語力診断・勘定科目一覧とは役割を分離する。公式問題・有料教材の転載なし。
+- Competitor: https://kairo-ai.jp/uscpa/blog/uscpa-vocabulary
+- Sources: https://www.aicpa-cima.com/resources/article/learn-what-is-tested-on-the-cpa-exam ; https://pcaobus.org/oversight/standards/auditing-standards/details/as1105 ; https://www.irs.gov/credits-and-deductions-for-individuals
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| USCPA 単語帳 | 70 | 31 |
+| USCPA 英単語 | 70 | 14 |
+
+### E-21 | 英検準1級を目指す語彙の対比・想起
+- Destination: /blog/eiken-pre1-vocabulary-list/
+- Edge: 既存の語彙診断と分け、社会的な話題に使える近義語・語法の対比から想起する無料ミニ単語帳。出題頻度の主張や公式語彙リストの転載はしない。
+- Competitors: https://www.eigo-duke.com/tango/eikenjun1.html ; https://ccn.jp/english/online/eiken-kyozai/eiken-pre1/tango-ichiran/
+- Source: https://www.eiken.or.jp/eiken/exam/grade_p1/solutions.html
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| 英検準1級 単語 一覧 | 390 | 3 |
+| 英検準1級 単語 覚え方 | 90 | 11 |
+
+### E-22 | notwithstandingの譲歩と契約上の優先関係
+- Destination: /blog/notwithstanding-meaning/
+- Edge: 一般英語の前置・後置・副詞用法と契約上の例外範囲を別々に扱う。subject-to-meaningから専用KWを移管し、相互リンクする。
+- Original stock metrics; no new search-volume measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| notwithstanding 意味 | 880 | 0 |
+| notwithstanding 契約書 | 10 | 0 |
+| notwithstanding anything to the contrary 意味 | 10 | 0 |
+
+### E-23 | to the extent：条件と適用範囲
+- Destination: /blog/to-the-extent-meaning/
+- Edge: 金額・対象・法令許容範囲と単純な条件を区別。既存subject toから対象KWを移管。
+- Original stock metrics; no new search-volume measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| to the extent 意味 | 320 | 0 |
+| to the extent that 意味 | 140 | 0 |
+
+### E-24 | 条件と義務の読み分け
+- Destination: /blog/provided-that-meaning/
+- Dedicated search intent; move keyword ownership from subject-to-meaning. Existing stock metrics, not a new measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| provided that 意味 | 1300 | 0 |
+
+### E-25 | 変更可能性・通知・確定状況を区別
+- Destination: /blog/subject-to-change-meaning/
+- Existing stock metrics; dedicated search intent.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| subject to change 意味 | 170 | 0 |
+
+### E-26 | 文書・場所・論点の参照先を特定
+- Destination: /blog/therein-meaning/
+- Existing stock metrics; no new volume measurement.
+
+| Keyword | Monthly searches | Ads competition |
+|---|---:|---:|
+| therein 意味 | 110 | 0 |
+
 ### Planning cautions
 
 - Fan terms fujoshi/doujin and sugoi/demon/daijoubu/whereas have large demand but broad intent, strong incumbents, and unproven conversion; do not automatically prioritize them over specific tasks.

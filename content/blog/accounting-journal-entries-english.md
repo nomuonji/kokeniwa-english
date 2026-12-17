@@ -46,3 +46,9 @@ description: 英語の仕訳と財務諸表を読むために、debit、credit�
 ## 学習の確認問題
 
 記事を読んだ後、`What was recognized?`, `Which period does it belong to?`, `What account is adjusted?` の三問に英語で答えます。数字を計算しなくても、計上対象と期間を説明できれば、会計英語の長文を読む土台になります。
+
+
+借方・貸方の増減判断を取引ごとに練習するなら、[debit・creditの覚え方とT勘定の8問](/blog/debit-credit-how-to-remember/)を参照してください。
+
+
+発生主義と繰延を期末整理・翌期決済まで練習するには、[accrualの意味と英文仕訳8問](/blog/accrual-accounting-meaning/)を参照してください。

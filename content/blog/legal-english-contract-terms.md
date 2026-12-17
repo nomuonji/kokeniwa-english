@@ -7,6 +7,27 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 
 英文契約書は、難しい単語を無限に覚える文章ではありません。義務、権利、条件、例外、終了という定型の部品が繰り返されます。単語を日本語に置き換える前に、条項が何を決めているかを見抜くと読みやすくなります。
 
+
+契約書の前文と一般英文の対比表現の違いは、[whereasの意味・使い方と契約書の前文](/blog/whereas-meaning/)で詳しく比較しています。
+
+
+指示語の参照対象を特定する練習は、[herein・hereof・thereofの意味と違い](/blog/herein-hereof-thereof-meaning/)で確認できます。
+
+
+禁止・義務・適用除外の読み分けは、[shall notの意味と契約文の読解演習](/blog/shall-not-meaning/)で確認できます。
+
+
+前条の選択肢を後続条項へ引き継ぐ表現は、[as applicableとas the case may beの意味・違い](/blog/as-applicable-meaning/)で練習できます。
+
+
+例示列挙と限定列挙の違いは、[including but not limited toの意味と契約書読解演習](/blog/including-but-not-limited-to-meaning/)で確認できます。
+
+
+努力と結果、具体的な行動を区別する練習には、[reasonable effortsの意味と努力義務の読解演習](/blog/reasonable-efforts-meaning/)を参照してください。
+
+
+違反の重大性、是正期間と解除の条件は、[material breachの意味と契約解除の読解演習](/blog/material-breach-meaning/)で確認できます。
+
 ## shallは義務の標識
 
 助動詞を見つけたら、主語・動詞・対象・期限を四つの欄に書き出します。`may` は許可や裁量、`shall` は契約上の義務を示すことが多いものの、定義条項や文書全体の用法が優先されます。単語だけでなく、条項の役割と相手方の行為を確認します。
@@ -26,6 +47,8 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 `subject to`, `provided that`, `except as otherwise provided` が出たら、条件・ただし書きを括ります。本文の主語と義務を先に見つけ、例外がどの範囲を修正しているかを確認します。長い一文でも、義務・条件・期限の三つに分ければ、翻訳者に丸投げせず概要を説明できます。
 
 条件が複数ある場合は、andとorの関係も確認します。どちらか一方でよいのか、すべて満たす必要があるのかで義務の範囲が変わります。接続詞を丸で囲み、条件を箇条書きにしてから全文の意味をまとめます。
+
+条件と優先順位の違いは、[subject to・provided that・notwithstandingの比較演習](/blog/subject-to-meaning/)で、同じ架空契約を使って確認できます。
 
 ## 終了と違反
 
@@ -50,3 +73,9 @@ description: 英文契約書で頻出するshall、hereby、subject to、termina
 法律英語の説明は読解学習を目的にし、実際の契約判断や法的助言とは分けて扱います。国や契約類型によって解釈が変わるため、実務では専門家と文書全体を確認してください。
 
 学習用の例文でも、条項の主語・義務・例外・期限を必ず確認します。訳が一つに決まらない場合は、候補を並べて文書全体の定義と整合する方を選びます。
+
+
+事実と契約上の扱いを区別するには、[deemedの意味・使い方](/blog/deemed-meaning/)の通知・承認の読解演習を参照してください。
+
+
+補償条項の主体・損失・例外を整理する練習は、[indemnifyとhold harmlessの意味・違い](/blog/indemnify-hold-harmless-meaning/)へ。
