@@ -111,7 +111,8 @@ def render_home(cfg, *, reading_count, uscpa_count, legal_count, training_count,
 
 <div class="section-head"><h2>Kindle教材</h2><a class="more" href="/books/">くわしく見る →</a></div>
 <p class="lead">当サイトの学習コンテンツをもとに作った「英語トレーニングシリーズ」全3巻。
-単語の例文や英文解釈の詳しい解説は、Kindle版に収録しています。
+単語の意味は分かるのに、文になると読めないときは例文対訳つきの単語帳へ。<br>
+答えを見ても構文が分からないときは『英文解釈トレーニング200問』へ。表紙を選ぶと、内容と価格を確認できます。
 <strong>3冊とも Kindle Unlimited の読み放題対象</strong>です。</p>
 <div class="book-strip">{_book_strip()}</div>
 {_AFFILIATE_NOTICE}
@@ -432,9 +433,9 @@ def amazon_url(asin):
 
 
 def _book_strip():
-    """トップページ用の表紙サムネイル列。クリックで /books/ へ。"""
+    """トップページ用の表紙サムネイル列。選んだ本の紹介と購入ボタンへ。"""
     items = "".join(
-        f'<a class="book-thumb" href="/books/">'
+        f'<a class="book-thumb" href="/books/#book-{esc(b["slug"])}">'
         f'<img src="{esc(b["cover"])}" alt="{esc(b["title"])} の表紙" '
         f'width="500" height="800" loading="lazy">'
         f'<span>{esc(b["title"])}</span></a>'
