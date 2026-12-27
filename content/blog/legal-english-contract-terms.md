@@ -75,6 +75,24 @@ description: subject to、provided that、notwithstanding の意味を英文契�
 2. 翌営業日です。条文に別の定義や例外があれば、その確認も必要です。
 3. 供給者が顧客に対し、欠陥品から生じた損失を補償する義務です。対象となる損失はこの文で限定されています。
 
+## 翻訳文の主語と条件を原文に照らす
+
+翻訳文が自然でも、義務の強さや同意する当事者が変わることがあります。機密文書を外部サービスへ入力せず、次の自作例で確かめてみましょう。
+
+原文は「供給者は、顧客が事前に書面で同意した場合に限り、自社の委託先に資料を開示できる」です。
+
+1. A `The Supplier may disclose the materials to its contractors only with the Customer's prior written consent.`
+2. B `The Supplier must disclose the materials to its contractors with the Customer's written consent.`
+3. C `The Customer may disclose the materials to the Supplier's contractors only with the Supplier's prior written consent.`
+
+原文に合うものを選び、残りの文で変わった箇所に印を付けてください。
+
+**答え**
+
+A が原文の条件に対応します。B は `may` が `must` になり、開示できるという表現が開示しなければならないという表現に変わっています。事前の同意に限るという指定も明示されていません。C は開示する当事者と同意する当事者が入れ替わっています。実際の文書では定義語と前後の条項も確認してください。
+
+表現ごとの例文と和訳をまとめて復習する場合は、[法律英単語1000の収録内容](/books/#book-legal)も確認できます。
+
 ## 参考資料と練習先
 
 [Cambridge Dictionary の whereas 解説](https://dictionary.cambridge.org/grammar/british-grammar/whereas)は一般英語の対比を確認できます。[米国SECに提出された契約例](https://www.sec.gov/Archives/edgar/data/1111468/000111146813000001/c.htm)では、前文と本文の関係、`deemed` の用例を確認できます。[Cornell Law School の indemnify 解説](https://www.law.cornell.edu/wex/indemnify)も参考になります。例文は上記資料の転載ではなく学習用の自作です。
