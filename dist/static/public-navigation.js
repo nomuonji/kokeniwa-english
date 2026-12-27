@@ -14,6 +14,8 @@
     let url;
     try {url=new URL(href,new URL(source,origin));} catch (_) {return null;}
     if(url.origin===origin){
+      if(source==="/blog/accounting-english-basics/" && url.pathname==="/blog/uscpa-eligibility-cost/")
+        return {name:"uscpa_guide_open",params:{source_section:"blog",source_path:source}};
       if(!publicPath(url.pathname)||url.pathname===source) {
         if(url.pathname===source && source==="/books/" && /^#book-(reading|uscpa|legal)$/.test(url.hash))
           return {name:"book_detail_open",params:{source_section:"books",destination:"/books/"+url.hash.slice(1)}};
@@ -29,6 +31,14 @@
     if(url.protocol==="https:"&&/^(?:www\.)?amazon\.(?:co\.jp|com)$/.test(url.hostname)){
       const match=url.pathname.match(/^\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/i);
       if(match)return {name:"book_store_click",params:{source_section:category(source),source_path:source,book_id:match[1].toUpperCase(),marketplace:url.hostname}};
+    }
+    if(source==="/blog/uscpa-eligibility-cost/" && url.protocol==="https:"){
+      const sources = {
+        "https://www.abitus.co.jp/uscpa/entry/tuition/":"abitus_uscpa",
+        "https://cpa-net.jp/course/uscpa/info/uscpa_courseoutline/":"cpa_uscpa"
+      };
+      const offer=sources[url.origin+url.pathname];
+      if(offer)return {name:"course_source_click",params:{source_section:"blog",source_path:source,offer_id:offer}};
     }
     const courseSources = {
       "accounting-article":"/blog/accounting-english-basics/",
