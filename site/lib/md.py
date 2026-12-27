@@ -44,6 +44,77 @@ def _inline(text):
     return text
 
 
+def _table_cells(line):
+    """Split a Markdown table row, preserving escaped pipes and inline code."""
+    line = line.strip()
+    cells, cell = [], []
+    in_code = False
+    i = 0
+    while i < len(line):
+        char = line[i]
+        if char == "\\" and i + 1 < len(line) and line[i + 1] in ("|", "\\"):
+            cell.append(line[i + 1])
+            i += 2
+            continue
+        if char == "`":
+            in_code = not in_code
+        if char == "|" and not in_code:
+            cells.append("".join(cell).strip())
+            cell = []
+        else:
+            cell.append(char)
+        i += 1
+    if not cells:
+        return None
+    cells.append("".join(cell).strip())
+    if cells[0] == "":
+        cells.pop(0)
+    if cells and cells[-1] == "":
+        cells.pop()
+    return cells or None
+
+
+def _table_at(lines, index):
+    if index + 2 >= len(lines):
+        return None
+    header = _table_cells(lines[index])
+    separator = _table_cells(lines[index + 1])
+    if not header or not separator or len(header) != len(separator):
+        return None
+    if not all(re.fullmatch(r":?-{3,}:?", cell) for cell in separator):
+        return None
+    rows = []
+    end = index + 2
+    while end < len(lines):
+        cells = _table_cells(lines[end])
+        if not cells or len(cells) != len(header):
+            break
+        rows.append(cells)
+        end += 1
+    if not rows:
+        return None
+    alignment = [
+        "center" if cell.startswith(":") and cell.endswith(":")
+        else "right" if cell.endswith(":")
+        else "left" if cell.startswith(":")
+        else ""
+        for cell in separator
+    ]
+    label = html.escape(header[0] + "を含む表", quote=True)
+    def row(cells, tag):
+        result = []
+        for cell, align in zip(cells, alignment):
+            attrs = ' scope="col"' if tag == "th" else ""
+            if align:
+                attrs += f' class="align-{align}"'
+            result.append(f"<{tag}{attrs}>{_inline(cell)}</{tag}>")
+        return "<tr>" + "".join(result) + "</tr>"
+    table = (f'<div class="markdown-table" role="region" aria-label="{label}" tabindex="0" data-columns="{len(header)}">'
+             f"<table><thead>{row(header, 'th')}</thead><tbody>"
+             + "".join(row(cells, "td") for cells in rows)
+             + "</tbody></table></div>")
+    return table, end
+
 def to_html(body):
     """Markdown本文をHTMLに変換する。"""
     lines = body.splitlines()
@@ -70,7 +141,10 @@ def to_html(body):
             out.append(f"<blockquote>{inner}</blockquote>")
             quote.clear()
 
-    for line in lines:
+    table_end = 0
+    for index, line in enumerate(lines):
+        if index < table_end:
+            continue
         stripped = line.strip()
 
         if in_code:
@@ -79,6 +153,13 @@ def to_html(body):
                 in_code = False
             else:
                 out.append(html.escape(line))
+            continue
+
+        table = _table_at(lines, index)
+        if table:
+            flush_paragraph(); close_list(); flush_quote()
+            rendered, table_end = table
+            out.append(rendered)
             continue
 
         if stripped.startswith("```"):

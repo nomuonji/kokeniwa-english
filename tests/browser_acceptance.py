@@ -152,6 +152,15 @@ def main():
                     for link in page.locator(".ke-toc a").all():
                         href=link.get_attribute("href")
                         assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
+                inspect(page,base+"/blog/accounting-english-basics/","accounting-tables-"+name)
+                tables=page.locator(".markdown-table")
+                assert tables.count() == 2
+                assert tables.first.locator("thead th").count() == 4
+                assert tables.first.locator("tbody tr").count() >= 5
+                dimensions=tables.first.evaluate("(el) => ({scroll:el.scrollWidth, client:el.clientWidth, overflow:getComputedStyle(el).overflowX})")
+                assert dimensions["overflow"] == "auto", dimensions
+                if width == 390:
+                    assert dimensions["scroll"] > dimensions["client"], dimensions
                 inspect(page,base+"/blog/uscpa-eligibility-cost/","uscpa-budget-"+name)
                 form=page.locator("#uscpa-budget-fields")
                 form.wait_for(state="visible")
