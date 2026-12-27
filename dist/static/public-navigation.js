@@ -16,6 +16,8 @@
     if(url.origin===origin){
       if(source==="/blog/accounting-english-basics/" && url.pathname==="/blog/uscpa-eligibility-cost/")
         return {name:"uscpa_guide_open",params:{source_section:"blog",source_path:source}};
+      if(url.pathname==="/books/" && url.hash==="#book-uscpa" && source!=="/books/")
+        return {name:"book_detail_open",params:{source_section:category(source),source_path:source,destination:"/books/book-uscpa"}};
       if(!publicPath(url.pathname)||url.pathname===source) {
         if(url.pathname===source && source==="/books/" && /^#book-(reading|uscpa|legal)$/.test(url.hash))
           return {name:"book_detail_open",params:{source_section:"books",destination:"/books/"+url.hash.slice(1)}};
