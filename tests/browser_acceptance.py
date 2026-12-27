@@ -23,6 +23,30 @@ def inspect(page, path, label):
     width = page.evaluate("({scroll:document.documentElement.scrollWidth, viewport:document.documentElement.clientWidth})")
     assert width["scroll"] <= width["viewport"] + 2, (label, width)
 
+def check_font_styles(browser, base):
+    """Check the font stylesheet activates with and without page JavaScript."""
+    for javascript in (True, False):
+        context = browser.new_context(java_script_enabled=javascript)
+        def serve_font_css(route):
+            url = route.request.url
+            if url.startswith("https://fonts.googleapis.com/"):
+                # A deterministic CSS marker avoids depending on the external font service.
+                route.fulfill(status=200, content_type="text/css",
+                              body=":root { --font-css-test: loaded; }")
+            elif url.startswith(base + "/"):
+                route.continue_()
+            else:
+                route.abort()
+        context.route("**/*", serve_font_css)
+        page = context.new_page()
+        response = page.goto(base + "/", wait_until="load")
+        assert response and response.ok
+        marker = page.locator("html").evaluate(
+            "(el) => getComputedStyle(el).getPropertyValue('--font-css-test').trim()")
+        assert marker == "loaded", (javascript, marker)
+        context.close()
+
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT / "dist")))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -32,6 +56,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
+            check_font_styles(browser, base)
             for width, height, theme in [(390,844,"light"),(1440,1000,"light"),(390,844,"dark")]:
                 name=f"{width}-{theme}"
                 context=browser.new_context(viewport={"width":width,"height":height}, color_scheme=theme, reduced_motion="reduce")

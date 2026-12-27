@@ -17,8 +17,15 @@ class Page(HTMLParser):
         self.title = False
         self.title_text = []
         self.descriptions = []
+        self.font_styles = []
+        self.in_noscript = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "noscript":
+            self.in_noscript = True
+        if (tag == "link" and "stylesheet" in (a.get("rel") or "").split()
+                and (a.get("href") or "").startswith("https://fonts.googleapis.com/")):
+            self.font_styles.append((self.in_noscript, a.get("href"), a.get("media"), a.get("onload")))
         if a.get("id"):
             self.ids[a["id"]] = self.ids.get(a["id"], 0) + 1
         if tag == "title":
@@ -35,6 +42,8 @@ class Page(HTMLParser):
         if self.in_toc and tag == "a" and (a.get("href") or "").startswith("#"):
             self.toc.append(unquote(a["href"][1:]))
     def handle_endtag(self, tag):
+        if tag == "noscript":
+            self.in_noscript = False
         if tag == "nav":
             self.in_toc = False
         if tag == "title":
@@ -64,6 +73,13 @@ def audit(root, base):
             continue
         doc = Page()
         doc.feed(file.read_text(encoding="utf-8"))
+        # Google Fonts must not block rendering, and must work without JavaScript.
+        active = [f for f in doc.font_styles if not f[0]]
+        fallback = [f for f in doc.font_styles if f[0]]
+        if (len(active) != 1 or active[0][2:] != ("print", "this.media='all'")
+                or len(fallback) != 1 or fallback[0][1] != active[0][1]
+                or fallback[0][2] is not None):
+            errors.append(f"{path}: invalid nonblocking font stylesheet or noscript fallback")
         if doc.canonical != [url]:
             errors.append(f"{path}: canonical mismatch {doc.canonical}")
         if any("noindex" in r.lower() for r in doc.robots):
