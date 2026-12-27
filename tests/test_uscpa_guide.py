@@ -31,6 +31,14 @@ class UscpaGuideTest(unittest.TestCase):
         self.assertIn('href="/blog/accounting-english-basics/"', html)
         self.assertNotIn('data-course-placement=', html)
 
+    def test_guide_compares_courses_with_official_sources(self):
+        with patch("templates.blog.uscpa_course_ad", return_value=""):
+            html = self.render("uscpa-eligibility-cost")
+        self.assertIn("USCPA講座を比較する", html)
+        self.assertIn('href="https://www.abitus.co.jp/uscpa/entry/tuition/"', html)
+        self.assertIn('href="https://cpa-net.jp/course/uscpa/info/uscpa_courseoutline/"', html)
+        self.assertNotIn('data-course-placement=', html)
+
     def test_accounting_article_links_to_guide_without_worksheet(self):
         html = self.render("accounting-english-basics")
         self.assertIn('href="/blog/uscpa-eligibility-cost/"', html)
