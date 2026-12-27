@@ -11,7 +11,8 @@ GUIDES = {
     ],
     "/reading/category/structure/": [
         "english-sentence-structure",
-        "sentence-parsing-how-to"
+        "sentence-parsing-how-to",
+        "eibun-kaishaku-how-to"
     ],
     "/reading/category/nominal-constructions/": [
         "inanimate-subject"
