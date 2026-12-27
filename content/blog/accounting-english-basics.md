@@ -1,7 +1,7 @@
 ---
 title: 会計・経理の英語と英文決算書の読み方 — IFRS・US GAAPの用語を整理
 date: 2026-07-27
-updated: 2026-12-27
+updated: 2026-12-28
 topic: 会計英語
 description: Appleの2025年Form 10-Kを使い、英文決算書の年度・単位・損益・貸借・営業キャッシュフローを演習で確認。IFRS・US GAAPの会計英語も整理します。
 ---
@@ -118,17 +118,43 @@ USCPA対策では、TOEICの点数だけでなく次の処理ができるかを�
 
 会計語彙は範囲を区切って学べますが、すべてを一対一で暗記できるわけではありません。用語カードでは「英語→日本語」だけでなく、短い注記や財務諸表の一文で意味を確認すると、基準差を吸収しやすくなります。
 
-### 追加教材を選ぶ前に、失点の場所を確かめる
+### USCPAは英語ができないと無理？ 3問で読みづらさを調べる
 
-次の自作問題は、会計知識と英文の読み取りを切り分ける練習です。まず計算し、次に太字の条件を日本語で言い直してください。
+NASBAの受験案内では、試験は英語で実施されます。英語に不安があるときは、TOEICの点数だけで判断せず、会計知識・用語・条件文のどこで止まるかを確認しましょう。以下は読み方を確かめる自作問題です。合否や受験資格を判定するものではありません。
 
-> A company pays $1,200 on January 1 for insurance covering January through December. Assuming equal monthly expense, what prepaid insurance remains **as of March 31**?
+まず英語のまま「何を聞いているか」を日本語で言い直し、答えを考えます。止まったら、分からなかった語と条件を一つずつ書き出してください。
 
-答えは **$900** です。毎月 $100 を費用にし、3 か月分の $300 を差し引きます。質問を **insurance expense for the three months ended March 31** に変えると、答えは期間中の費用 **$300** です。前者は時点の資産残高、後者は期間の費用を尋ねています。
+#### 問1　FAR・時点と期間
 
-- 日本語でも $300 と $900 を取り違えた場合は、前払費用をいつ費用化するか、仕訳と残高を先に復習します。
-- 日本語では解けたのに英語で間違えた場合は、`as of` と `for the three months ended` に印を付け、何の金額をいつ尋ねているか書き出します。
-- 条件を読めていて時間だけ足りない場合は、今ある問題で読み取り時間を測ります。追加の単語帳が必要かは、詰まった語が繰り返し出るかを見てから判断できます。
+次の文で、3月31日に残る前払保険料はいくらですか。
+
+> A company pays $1,200 on January 1 for insurance covering January through December. Assuming equal monthly expense, what prepaid insurance remains as of March 31?
+
+#### 問2　AUD・証拠と結論
+
+次の文から、棚卸資産の残高が誤っていると判明したと言えますか。
+
+> The auditor could not obtain sufficient appropriate evidence about the inventory balance.
+
+#### 問3　REG・必要条件
+
+次は条件文を読むための架空のルールです。前年に支払った費用について、この条件で控除を請求できますか。
+
+> For this question, a taxpayer may claim a deduction only if the expense was paid in the current tax year.
+
+### 解答と読み直す場所
+
+1. **$900** です。月ごとの費用は $100、3か月分は $300 です。残高を尋ねる `as of March 31` と、3か月間の費用を尋ねる `for the three months ended March 31` を区別します。
+2. **この文だけでは言えません。** 必要な監査証拠を得られなかったという内容です。残高に重要な虚偽表示があると確定した、とは書かれていません。
+3. **請求できません。** `only if` は後ろの条件が必要だと示します。当年に支払った場合でも、この一文だけで他の要件まで満たすとは言えません。この設問は実際の米国税法の説明ではありません。
+
+### 間違えた理由に合わせて復習する
+
+- 日本語に言い直せても計算や判断で止まったら、該当する会計・監査の論点を先に復習します。FARなら保険料の支払日と費用化する月を線に置き、残高を計算し直します。
+- `prepaid` や `evidence` の意味で止まったら、用語を例文で確認します。覚え直した後、同じ文を見ずに何を尋ねていたか説明してみましょう。
+- `as of` や `only if` を読み落としたら、日付・条件・否定に印を付け、主節と分けて読みます。次の問題でも条件を言い直せるか試してください。
+
+試験画面の形式は[AICPAの公式サンプル](https://www.aicpa-cima.com/resources/article/get-familiar-with-the-cpa-exam-by-practicing-with-our-sample-tests)で確認できます。公式サンプルは採点されず、受験準備が整ったかを判定するものでもありません。出題範囲は[CPA Exam Blueprints](https://www.aicpa-cima.com/resources/article/learn-what-is-tested-on-the-cpa-exam)で確認してください。英語での実施については[NASBAの受験案内](https://nasba.org/wp-content/uploads/2026/09/CPA-Exam-Candidate-Guide-09212026.pdf)を参照しています。
 
 用語自体で止まる場合は [USCPA英単語](/vocab/uscpa/) で確認し、英文の条件で止まる場合は [英文解釈トレーニング](/reading/) に進めます。
 

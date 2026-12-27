@@ -45,6 +45,17 @@ class UscpaGuideTest(unittest.TestCase):
         self.assertIn('href="/blog/uscpa-eligibility-cost/"', html)
         self.assertNotIn('id="uscpa-budget-fields"', html)
 
+    def test_accounting_diagnostic_renders_answers_and_primary_sources(self):
+        html = self.render("accounting-english-basics")
+        self.assertIn("USCPAは英語ができないと無理", html)
+        self.assertIn("FAR・時点と期間", html)
+        self.assertIn("AUD・証拠と結論", html)
+        self.assertIn("REG・必要条件", html)
+        self.assertLess(html.index("解答と読み直す場所"), html.index("間違えた理由に合わせて復習する"))
+        self.assertIn('href="https://www.aicpa-cima.com/resources/article/get-familiar-with-the-cpa-exam-by-practicing-with-our-sample-tests"', html)
+        self.assertIn('href="/vocab/uscpa/"', html)
+        self.assertIn('href="/blog/uscpa-eligibility-cost/"', html)
+
     def test_guide_uses_its_own_course_placement(self):
         with patch("templates.blog.uscpa_course_ad", return_value="<aside>approved</aside>") as ad:
             html = self.render("uscpa-eligibility-cost")
