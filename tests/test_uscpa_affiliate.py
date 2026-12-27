@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "site"))
 from lib.affiliate import USCPA_ASIN, amazon_url, uscpa_book_cta
+from lib.uscpa_course import approved_creative, uscpa_course_ad
 
 
 class Links(HTMLParser):
@@ -36,6 +37,42 @@ class UscpaAffiliateTest(unittest.TestCase):
     def test_reject_unrelated_placement(self):
         with self.assertRaises(ValueError):
             uscpa_book_cta("legal-vocab")
+
+class UscpaCourseAdTest(unittest.TestCase):
+    SITE = "https://en.kokeniwa.net"
+    CODE = ('<a href="https://h.accesstrade.net/sp/cc?rk=Test123456" '
+            'rel="nofollow">アビタス USCPA</a>'
+            '<img src="https://h.accesstrade.net/sp/rr?rk=Test123456" width="1" height="1">')
+
+    def offer(self, **changes):
+        return dict({"provider": "accesstrade", "program_id": "548908", "site_url": self.SITE, "status": "approved",
+                     "verified_on": "2026-12-27", "link_code": self.CODE}, **changes)
+
+    def test_preserves_approved_creative(self):
+        self.assertEqual(approved_creative(self.offer(), self.SITE), self.CODE)
+
+    def test_pending_or_other_site_never_renders(self):
+        for change in ({"status": "pending"}, {"site_url": "https://ja.kokeniwa.net"},
+                       {"program_id": "other"}, {"provider": "other"}, {"site_url": None}, {"verified_on": None},
+                       {"verified_on": "2026-02-31"}):
+            with self.subTest(change=change):
+                self.assertEqual(approved_creative(self.offer(**change), self.SITE), "")
+
+    def test_rejects_modified_or_unsafe_creative(self):
+        for code in (self.CODE.replace("h.accesstrade.net", "h.accesstrade.net.example"),
+                     self.CODE.replace('rel="nofollow"', 'onclick="alert(1)"'),
+                     self.CODE.replace("rk=Test123456", "rk=Other123456", 1),
+                     self.CODE + "<script>alert(1)</script>", self.CODE + self.CODE,
+                     '<a href="javascript:alert(1)">x</a>'):
+            with self.subTest(code=code):
+                self.assertEqual(approved_creative(self.offer(link_code=code), self.SITE), "")
+
+    def test_current_pending_configuration_has_no_ad(self):
+        import json
+        from lib.uscpa_course import OFFER_FILE
+        offer = json.loads(OFFER_FILE.read_text(encoding="utf-8"))
+        if offer["status"] == "pending":
+            self.assertEqual(uscpa_course_ad(self.SITE), "")
 
 
 if __name__ == "__main__":
