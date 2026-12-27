@@ -109,7 +109,7 @@ def _table_at(lines, index):
                 attrs += f' class="align-{align}"'
             result.append(f"<{tag}{attrs}>{_inline(cell)}</{tag}>")
         return "<tr>" + "".join(result) + "</tr>"
-    table = (f'<div class="markdown-table" role="region" aria-label="{label}" tabindex="0">'
+    table = (f'<div class="markdown-table" role="region" aria-label="{label}" tabindex="0" data-columns="{len(header)}">'
              f"<table><thead>{row(header, 'th')}</thead><tbody>"
              + "".join(row(cells, "td") for cells in rows)
              + "</tbody></table></div>")
