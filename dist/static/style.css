@@ -973,3 +973,30 @@ a.card:active { transform: translateY(-1px) scale(.99); }
 @media (max-width: 640px) {
   .vocab-table-wrap th, .vocab-table-wrap td { padding: .5rem; font-size: .88rem; }
 }
+
+/* USCPA budget worksheet */
+.uscpa-budget fieldset {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: .8rem 1rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .8rem 1rem;
+}
+.uscpa-budget legend { padding: 0 .35rem; font-weight: 700; }
+.uscpa-budget label { display: grid; gap: .25rem; font-size: .9rem; }
+.uscpa-budget input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: .55rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+}
+.uscpa-budget output { font-weight: 700; }
+.uscpa-budget [hidden] { display: none; }
