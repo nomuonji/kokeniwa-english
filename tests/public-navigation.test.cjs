@@ -39,4 +39,16 @@ for(const [url,id] of [
  assert.equal(classify("/blog/other/",url,origin),null);
 }
 assert.equal(classify("/blog/uscpa-eligibility-cost/","https://www.abitus.co.jp.evil.test/uscpa/entry/tuition/",origin),null);
+// Preserve the USCPA book identity when linking from a learning page.
+for(const source of ["/blog/accounting-english-basics/","/vocab/uscpa/"]) {
+  const hit=classify(source,"/books/#book-uscpa",origin);
+  assert.deepEqual(hit,{name:"book_detail_open",params:{
+    source_section:source.split("/")[1],source_path:source,destination:"/books/book-uscpa"
+  }});
+  const withQuery=classify(source,"/books/?private=secret#book-uscpa",origin);
+  assert.deepEqual(withQuery,hit);
+  assert.ok(!JSON.stringify(withQuery).includes("secret"));
+}
+assert.equal(classify("/books/","#book-uscpa",origin).params.destination,"/books/book-uscpa");
+assert.equal(classify("/blog/accounting-english-basics/","/books/#book-unknown",origin).params.destination,"/books/");
 console.log("Public navigation events: route safety, product identity and query exclusion OK");
