@@ -403,13 +403,14 @@ Audience hypotheses: english-restart-consumer v0.1 r1; workplace-reading-consume
 
 - Organic competition: High: specialist guides already cover BS/PL/CF (https://uscpa.prism-ai.jp/financial-statements-english/). Official source starting point: https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements
 - Required original deliverable / release gate: SEC等の原文の会社・年度・項目を特定し、数字と注記の対応を読解する独自設問を作る。翻訳用語表だけでは不可。投資助言・会計判断は対象外。
+- 2026-12-27: 既存の会計英語記事に Apple 2025 Form 10-K の年度・単位・損益・貸借・営業キャッシュフローを読む設問と解答を追加。原文 https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm を参照。用語一覧と実際の開示を読む目的を同じ記事で扱う。
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| 英文 財務諸表 読み方 | 10 | 0 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
-| 英文 決算書 読み方 | 10 | 12 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
-| 英文 決算書 | 10 | 0 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
-| 英語 決算書 | 480 | 1 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英文 財務諸表 読み方 | 10 | 0 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英文 決算書 読み方 | 10 | 12 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英文 決算書 | 10 | 0 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| 英語 決算書 | 480 | 1 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
 
 ### Q-E04 | 資格試験の設問を自力で読む
 
