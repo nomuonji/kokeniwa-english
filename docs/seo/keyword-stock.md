@@ -343,8 +343,8 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| whereas 意味 | 4400 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
-| deemed 意味 | 880 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| whereas 意味 | 4400 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| deemed 意味 | 880 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | deem 意味 契約書 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | shall 意味 契約書 | 10 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | shall not 意味 | 170 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
@@ -352,7 +352,7 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 | reasonable efforts 意味 | 10 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | material breach 意味 | 20 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | hold harmless 意味 | 40 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
-| indemnify 意味 | 1000 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| indemnify 意味 | 1000 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 
 ### Planning cautions
 
@@ -392,10 +392,10 @@ Audience hypotheses: english-restart-consumer v0.1 r1; workplace-reading-consume
 | 英語 構文解析 サイト | 30 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
 | 英文 構造 分析 | 50 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
 | 英語 構文解析 ツール | 10 | 4 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
-| 英語 文型 問題 | 320 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
-| 英語 文型 クイズ | 20 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 文型 問題 | 320 | 0 | covered | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| 英語 文型 クイズ | 20 | 0 | covered | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
 | 英語 文型 問題 pdf | 90 | 4 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
-| svoc 問題 | 70 | 0 | review | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
+| svoc 問題 | 70 | 0 | covered | [/blog/english-sentence-structure/](https://en.kokeniwa.net/blog/english-sentence-structure/) |
 | 英語 比較 問題 | 70 | 0 | review | [/reading/category/comparison/](https://en.kokeniwa.net/reading/category/comparison/) |
 | 英語 長文 スラッシュ | 170 | 4 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 
@@ -445,7 +445,6 @@ The following legacy articles already existed on 2026-12-14. Their target querie
 - `content/blog/english-extensive-reading.md` — legacy article; no confirmed covered stock keyword yet.
 - `content/blog/english-listening-practice.md` — legacy article; no confirmed covered stock keyword yet.
 - `content/blog/english-news-reading-method.md` — legacy article; no confirmed covered stock keyword yet.
-- `content/blog/english-sentence-structure.md` — legacy article; no confirmed covered stock keyword yet.
 - `content/blog/how-to-memorize-english-words.md` — legacy article; no confirmed covered stock keyword yet.
 - `content/blog/how-to-use-this-site.md` — legacy article; no confirmed covered stock keyword yet.
 - `content/blog/inanimate-subject.md` — legacy article; no confirmed covered stock keyword yet.
