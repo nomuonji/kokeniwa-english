@@ -80,6 +80,26 @@ def render_index(cfg, problems):
         breadcrumbs=[("/reading/", "英文解釈")], active_nav="/reading/")
 
 
+def _category_practice(category):
+    """Independent public examples for the structure hub."""
+    if category != "構文把握":
+        return ""
+    return """
+<section class="scope-note" aria-labelledby="structure-mini-practice">
+<h2 id="structure-mini-practice">構文把握のミニ練習</h2>
+<p>次の文で、主節の主語と動詞を探してください。答えを開くと確認できます。</p>
+<details>
+<summary>That the library closed early surprised the evening class.</summary>
+<p>主語は <em>That the library closed early</em> 全体、主節の動詞は <em>surprised</em> です。<em>closed</em> は that 節の中の動詞です。図書館が早く閉まったことが、夜間クラスの人たちを驚かせました。</p>
+</details>
+<details>
+<summary>The seats reserved for visitors were still empty.</summary>
+<p>主語は <em>The seats</em>、主節の動詞は <em>were</em> です。<em>reserved for visitors</em> は seats を後ろから説明します。来客用に確保された席は、まだ空いていました。</p>
+</details>
+</section>
+"""
+
+
 def render_category(cfg, problems, category):
     slug = config.CATEGORY_SLUGS[category]
     subset = [p for p in problems if p["category"] == category]
@@ -88,6 +108,7 @@ def render_category(cfg, problems, category):
 <h1>英文解釈「{esc(category)}」</h1>
 <p class="lead">「{esc(category)}」を扱う問題 全{len(subset)}問。</p>
 {_category_chips(problems, active=category)}
+{_category_practice(category)}
 {_list_items(subset)}
 """
     return layout.page(
