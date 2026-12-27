@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from lib.render import esc
+from lib.affiliate import uscpa_book_cta
 from templates import layout
 from templates.editorial import article_navigation
 
@@ -226,6 +227,7 @@ def _practice_next(name):
 def render_article(cfg, article, related=()):
     article_body, toc = article_navigation(article['html'], True)
     path = article_url(article)
+    book_cta = uscpa_book_cta("accounting-article") if path == "/blog/accounting-english-basics/" else ""
     name, cls, _ = _topic(article)
     related_html = ""
     if related:
@@ -252,6 +254,7 @@ def render_article(cfg, article, related=()):
 {toc}
 <div class="article-body">
 {article_body}
+{book_cta}
 </div>
 </div>
 </article>
