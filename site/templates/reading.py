@@ -117,6 +117,24 @@ def _answer_panel_body(p):
 """
 
 
+def _category_continuation(problems, index):
+    """Offer the next exercise in the same category, with the category index."""
+    current = problems[index]
+    subset = [p for p in problems if p["category"] == current["category"]]
+    position = next(i for i, p in enumerate(subset) if p["id"] == current["id"])
+    category = category_url(current["category"])
+    if position + 1 < len(subset):
+        following = subset[position + 1]
+        next_link = (f'<p><a class="follow-btn" data-category-next href="{problem_url(following)}">'
+                     f'同じカテゴリの次の問題へ → No.{following["id"]} {esc(following["point"])}</a></p>')
+    else:
+        next_link = "<p>このカテゴリの最後の問題です。</p>"
+    return (f'<section class="note-box" aria-label="同じカテゴリの練習">'
+            f'<h2>{esc(current["category"])}を続けて練習</h2>'
+            f'<p>カテゴリ内 {position + 1} / {len(subset)} 問</p>{next_link}'
+            f'<p><a href="{category}">このカテゴリの問題一覧</a></p></section>')
+
+
 def render_problem(cfg, problems, index):
     p = problems[index]
     path = problem_url(p)
@@ -154,12 +172,13 @@ def render_problem(cfg, problems, index):
                      f'<span class="dir">次の問題 →</span>No.{q["id"]} {esc(q["point"])}</a>')
 
     content = f"""
-<h1>英文解釈 No.{p["id"]}</h1>
+<h1>英文解釈「{esc(p["point"])}」 No.{p["id"]}</h1>
 <article class="quiz"{quiz_attrs}>
-  <div class="quiz-meta">{_badges(p)}<span class="badge">{esc(p["point"])}</span></div>
+  <div class="quiz-meta">{_badges(p)}</div>
   <p class="sentence-en" lang="en">{esc(p["sentence_en"])}</p>
   {interaction}
 </article>
+{_category_continuation(problems, index)}
 <nav class="pager">{prev_link}{next_link}</nav><p><a href="/reading/">問題一覧へ戻る →</a></p>
 """
     jsonld = {
@@ -170,9 +189,9 @@ def render_problem(cfg, problems, index):
         "inLanguage": "ja",
     }
     return layout.page(
-        cfg, title=f"英文解釈 No.{p['id']}｜{p['category']}「{p['point']}」",
-        description=f"{p['question_ja']}｜{_clip(p['sentence_en'], 70)}"
-                    f"　英文解釈No.{p['id']}（{p['category']}）全文訳つき・無料。",
+        cfg, title=f"英文解釈「{p['point']}」の練習問題 No.{p['id']}",
+        description=f"{p['category']}「{p['point']}」の英文解釈を練習。"
+                    f"{_clip(p['sentence_en'], 70)}　{p['question_ja']} 全文訳つき・無料。",
         path=path, content=content, jsonld=jsonld, og_image="reading",
         breadcrumbs=[("/reading/", "英文解釈"),
                      (category_url(p["category"]), p["category"]),
