@@ -25,4 +25,18 @@ assert.ok(!JSON.stringify(click).includes("PrivateTrackingKey"));
 assert.equal(classify("/blog/uscpa-eligibility-cost/",ad,origin,"accounting-article"),null);
 assert.equal(classify("/blog/uscpa-eligibility-cost/",ad.replace(".net/",".net.evil.test/"),origin,"eligibility-guide"),null);
 assert.equal(classify("/blog/uscpa-eligibility-cost/",ad,origin),null);
+const guide=classify("/blog/accounting-english-basics/","/blog/uscpa-eligibility-cost/?private=secret",origin);
+assert.equal(guide.name,"uscpa_guide_open");
+assert.ok(!JSON.stringify(guide).includes("secret"));
+for(const [url,id] of [
+ ["https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret","abitus_uscpa"],
+ ["https://cpa-net.jp/course/uscpa/info/uscpa_courseoutline/","cpa_uscpa"]
+]){
+ const hit=classify("/blog/uscpa-eligibility-cost/",url,origin);
+ assert.equal(hit.name,"course_source_click");
+ assert.equal(hit.params.offer_id,id);
+ assert.ok(!JSON.stringify(hit).includes("secret"));
+ assert.equal(classify("/blog/other/",url,origin),null);
+}
+assert.equal(classify("/blog/uscpa-eligibility-cost/","https://www.abitus.co.jp.evil.test/uscpa/entry/tuition/",origin),null);
 console.log("Public navigation events: route safety, product identity and query exclusion OK");

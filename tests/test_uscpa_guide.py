@@ -30,6 +30,7 @@ class UscpaGuideTest(unittest.TestCase):
         self.assertIn('https://nasba.org/internationalexam/', html)
         self.assertIn('href="/blog/accounting-english-basics/"', html)
         self.assertNotIn('data-course-placement=', html)
+        self.assertNotIn("{{uscpa-course-offers}}", html)
 
     def test_guide_compares_courses_with_official_sources(self):
         with patch("templates.blog.uscpa_course_ad", return_value=""):
@@ -49,6 +50,8 @@ class UscpaGuideTest(unittest.TestCase):
             html = self.render("uscpa-eligibility-cost")
         ad.assert_called_once_with("https://en.kokeniwa.net", "eligibility-guide")
         self.assertIn("<aside>approved</aside>", html)
+        self.assertLess(html.index("USCPA講座を比較する"), html.index("<aside>approved</aside>"))
+        self.assertLess(html.index("<aside>approved</aside>"), html.index("講座が必要か迷う場合"))
 
 
 if __name__ == "__main__":
