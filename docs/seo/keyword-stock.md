@@ -51,12 +51,13 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 - Organic competition: 高。弁護士・法務英語の専門ページが条件・優先関係・定義語まで扱う。解説だけでは勝てない。各語の正確なGoogle順位は未確認。
 - Next gate: compare exact query top pages and existing content; only test if the task and differentiator are distinct.
 - Competitor references: https://www.gojo-partners.com/column-ps/6766/ ; https://www.mkikuchi-law.com/article/14615909.html?sp=false ; https://www.mkikuchi-law.com/article/14615907.html ; https://legal.ipec.or.jp/learning-guide2/
+- 2026-12-27: 既存の法律英語記事に、通知・書面同意・例外を読み比べる自作条項と解答を追加。一般的な語義に加え、参照先と条件を照合する練習を提供。参照例 https://www.sec.gov/Archives/edgar/data/1111468/000111146813000001/c.htm
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| subject to 意味 | 1900 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
-| provided that 意味 | 1300 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
-| notwithstanding 意味 | 880 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| subject to 意味 | 1900 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| provided that 意味 | 1300 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
+| notwithstanding 意味 | 880 | 0 | covered | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | to the extent 意味 | 320 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | unless otherwise 意味 | 210 | 1 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
 | without prejudice 意味 | 140 | 0 | review | [/blog/legal-english-contract-terms/](https://en.kokeniwa.net/blog/legal-english-contract-terms/) |
