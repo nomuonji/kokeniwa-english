@@ -9,7 +9,7 @@
   function category(path) {
     return path==="/"?"home":path.split("/")[1];
   }
-  function classify(source, href, origin) {
+  function classify(source, href, origin, placement) {
     if (!publicPath(source)) return null;
     let url;
     try {url=new URL(href,new URL(source,origin));} catch (_) {return null;}
@@ -30,6 +30,16 @@
       const match=url.pathname.match(/^\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/i);
       if(match)return {name:"book_store_click",params:{source_section:category(source),source_path:source,book_id:match[1].toUpperCase(),marketplace:url.hostname}};
     }
+    const courseSources = {
+      "accounting-article":"/blog/accounting-english-basics/",
+      "eligibility-guide":"/blog/uscpa-eligibility-cost/"
+    };
+    if (Object.prototype.hasOwnProperty.call(courseSources, placement) &&
+        courseSources[placement] === source && url.origin === "https://h.accesstrade.net" &&
+        url.pathname === "/sp/cc" && url.searchParams.get("rk")) {
+      return {name:"course_ad_click",params:{source_section:"blog",source_path:source,
+        offer_id:"abitus_uscpa",placement}};
+    }
     return null;
   }
   const api={classify,publicPath};
@@ -43,7 +53,8 @@
   function track(event){
     const a=event.target&&event.target.closest&&event.target.closest("a[href]");
     if(!a||!main.contains(a)||event.defaultPrevented)return;
-    const hit=classify(source,a.href,root.location.origin);
+    const section=a.closest("[data-course-placement]");
+    const hit=classify(source,a.href,root.location.origin,section&&section.dataset.coursePlacement);
     if(hit)root.gtag("event",hit.name,{...hit.params,page_location:root.location.origin+source,transport_type:"beacon"});
   }
   main.addEventListener("click",track);

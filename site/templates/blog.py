@@ -11,6 +11,7 @@ from pathlib import Path
 
 from lib.render import esc
 from lib.affiliate import uscpa_book_cta
+from lib.uscpa_budget import budget_worksheet
 from lib.uscpa_course import uscpa_course_ad
 from templates import layout
 from templates.editorial import article_navigation
@@ -229,7 +230,12 @@ def render_article(cfg, article, related=()):
     article_body, toc = article_navigation(article['html'], True)
     path = article_url(article)
     book_cta = uscpa_book_cta("accounting-article") if path == "/blog/accounting-english-basics/" else ""
-    course_ad = uscpa_course_ad(cfg["base_url"]) if path == "/blog/accounting-english-basics/" else ""
+    guide = path == "/blog/uscpa-eligibility-cost/"
+    course_ad = (uscpa_course_ad(cfg["base_url"], "eligibility-guide") if guide else
+                 uscpa_course_ad(cfg["base_url"]) if path == "/blog/accounting-english-basics/" else "")
+    worksheet = budget_worksheet() if guide else ""
+    scripts = (f'<script src="{esc(layout.asset("/static/uscpa-budget.js"))}" defer></script>'
+               if guide else "")
     name, cls, _ = _topic(article)
     related_html = ""
     if related:
@@ -256,6 +262,7 @@ def render_article(cfg, article, related=()):
 {toc}
 <div class="article-body">
 {article_body}
+{worksheet}
 {book_cta}
 {course_ad}
 </div>
@@ -289,4 +296,4 @@ def render_article(cfg, article, related=()):
         cfg, title=article["title"],
         description=article.get("description", article["title"]),
         path=path, content=content, jsonld=jsonld, og_type="article",
-        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/", wide=True)
+        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/", wide=True, extra_scripts=scripts)

@@ -17,4 +17,12 @@ for(const path of ["/kindle/bonus/","/vocab/adult/","/downloads/","/my-study/"])
 assert.equal(classify("/","https://amazon.com.evil.test/dp/B0H8WJ25GS",origin),null);
 assert.equal(classify("/library/","/library/?q=private",origin),null);
 assert.equal(classify("/blog/test/","#section-1",origin),null);
+const ad="https://h.accesstrade.net/sp/cc?rk=PrivateTrackingKey";
+const click=classify("/blog/uscpa-eligibility-cost/",ad,origin,"eligibility-guide");
+assert.equal(click.name,"course_ad_click");
+assert.equal(click.params.placement,"eligibility-guide");
+assert.ok(!JSON.stringify(click).includes("PrivateTrackingKey"));
+assert.equal(classify("/blog/uscpa-eligibility-cost/",ad,origin,"accounting-article"),null);
+assert.equal(classify("/blog/uscpa-eligibility-cost/",ad.replace(".net/",".net.evil.test/"),origin,"eligibility-guide"),null);
+assert.equal(classify("/blog/uscpa-eligibility-cost/",ad,origin),null);
 console.log("Public navigation events: route safety, product identity and query exclusion OK");

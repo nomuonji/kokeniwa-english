@@ -178,6 +178,21 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 | 会計 英語 単語 | 10 | 29 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
 | USCPA 英語 勉強法 | 10 | 38 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
 
+### uscpa-eligibility-cost
+
+- 2026-12-28: 受験資格・必要単位・日本受験の予算を確認したい意図を、会計英語の読解記事と区別。既存のブログ原稿・公開サイトマップを確認し、書類照合と費用計算を一つのページに集約。実際の順位や流入は未検証。
+- Demand: Google Ads proxy, Japan / Japanese, 2025-12〜2026-11. Close variants may overlap. Ads competition is not organic difficulty.
+- Sources: https://nasba.org/internationalexam/ ; https://nasba.org/exams/cpaexam/examfaq/ ; https://nasba.org/products/nasbainternationalevaluationservices/requirements/
+- Organic competition: 高（資格学校など）。合格や受験資格を判定するページではなく、確認手順と入力式予算メモを提供。
+- Existing accounting article covers English reading, while this guide covers eligibility and budget. The same approved course code may appear only after the site-specific approval is verified.
+
+| Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
+|---|---:|---:|---|---|
+| USCPA 受験資格 | 880 | 43 | covered | [/blog/uscpa-eligibility-cost/](https://en.kokeniwa.net/blog/uscpa-eligibility-cost/) |
+| USCPA 費用 | 260 | 46 | covered | [/blog/uscpa-eligibility-cost/](https://en.kokeniwa.net/blog/uscpa-eligibility-cost/) |
+| USCPA 出願州 | 50 | 20 | covered | [/blog/uscpa-eligibility-cost/](https://en.kokeniwa.net/blog/uscpa-eligibility-cost/) |
+| USCPA 必要単位 | 20 | 34 | covered | [/blog/uscpa-eligibility-cost/](https://en.kokeniwa.net/blog/uscpa-eligibility-cost/) |
+
 ### idiom
 
 - Priority: P2
