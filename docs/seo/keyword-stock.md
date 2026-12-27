@@ -416,13 +416,14 @@ Audience hypotheses: english-restart-consumer v0.1 r1; workplace-reading-consume
 
 - Organic competition: High: official AICPA sample test exists https://www.aicpa-cima.com/resources/article/get-familiar-with-the-cpa-exam-by-practicing-with-our-sample-tests ; exact rankings unverified.
 - Required original deliverable / release gate: 公式サンプルへのリンクと、独自の練習設問で会計知識不足と英文の条件読み違いを分ける。実際の試験問題・Kindle限定素材の転載不可。
+- 2026-12-27: 英検準1級の公式形式を確認し、既存の語彙学習記事に自作4択4問と全選択肢の解説を追加。英検協会の試験内容 https://www.eiken.or.jp/eiken/exam/grade_p1/solutions.html へ案内し、単語カード中心の記事からもリンクする。
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
 | uscpa サンプル問題 | 10 | 7 | review | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
 | 英文会計 問題 | 10 | 0 | review | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
-| 英検準1級 語彙問題 | 260 | 12 | review | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
-| 英検準1級 大問1 | 110 | 1 | review | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
+| 英検準1級 語彙問題 | 260 | 12 | covered | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
+| 英検準1級 大問1 | 110 | 1 | covered | [/blog/eiken-pre1-vocabulary-study/](https://en.kokeniwa.net/blog/eiken-pre1-vocabulary-study/) |
 
 ### Q-E05 | 契約文の構造と条項の読み方
 

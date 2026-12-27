@@ -1,8 +1,9 @@
 ---
-title: 英検準1級単語の覚え方 — 語彙カードから公式過去問まで
+title: 英検準1級の語彙問題と単語の覚え方 — 大問1の自作4問で確認
 date: 2026-08-20
+updated: 2026-12-27
 topic: 英単語
-description: 英検準1級の語彙を、語彙カードで想起し、例文で語法を確認し、英検公式過去問の文脈で再テストする流れで解説します。
+description: 英検準1級の大問1を想定した自作4択4問と全選択肢の解説で、文脈と語法を確認。語彙カードから公式過去問を使った復習まで整理します。
 ---
 
 英検準1級の語彙対策では、「単語帳を何周したか」だけでは学習状況を判断しにくいものです。語の意味を思い出せても、文中で品詞や語法を取り違えることがあります。
@@ -18,6 +19,45 @@ description: 英検準1級の語彙を、語彙カードで想起し、例文で
 
 - 英検 準1級 試験内容: https://www.eiken.or.jp/eiken/exam/grade_p1/
 - 英検 過去問・試験内容関連: https://www.eiken.or.jp/eiken/en/downloads/
+
+## 英検準1級の語彙問題を4問で確認する
+
+[英検協会の試験内容](https://www.eiken.or.jp/eiken/exam/grade_p1/solutions.html)では、一次試験の短文の語句空所補充は18問の4肢選択です。以下は語法と文脈を確かめるための自作4問です。過去問の転載や出題予想ではありません。空所の前後を読んで一つ選び、正解だけでなく残りの選択肢を外した理由も説明してみてください。
+
+### 問題
+
+#### 問題 1
+
+The new insulation should _____ heat loss, so the building will need less heating in winter.
+
+A. intensify　B. mitigate　C. predict　D. overlook
+
+#### 問題 2
+
+The committee agreed to _____ the vote until the missing documents arrived.
+
+A. carry out　B. bring up　C. rule out　D. put off
+
+#### 問題 3
+
+The two reports list different totals for the same period, and the analyst is investigating the _____.
+
+A. discrepancy　B. consensus　C. framework　D. incentive
+
+#### 問題 4
+
+The reviewers were _____ of the claim and requested independent evidence before accepting it.
+
+A. supportive　B. appreciative　C. skeptical　D. unaware
+
+### 解答と選択肢の理由
+
+1. **B. mitigate** は「和らげる」です。断熱によって熱損失が減り、暖房の必要量が小さくなります。A は強める、C は予測する、D は見落とすという意味で、後半の結果につながりません。
+2. **D. put off** は「延期する」です。`until` 以下は必要な書類が届くまで待つことを示します。A は実行する、B は話題に出す、C は除外するという意味で、投票を後に延ばす動きに合いません。
+3. **A. discrepancy** は数値などの「食い違い」です。B は合意、C は枠組み、D は動機や誘因を指します。同じ期間の合計が異なる点を表すのは A です。
+4. **C. skeptical** は「疑っている」です。独立した証拠を求めているため、主張をそのまま受け入れていません。A は支持している、B はありがたく思っている、D は知らないという意味で、主張を検討して証拠を求める文脈に合いません。
+
+間違えた問題は、空所に入る語の品詞と、判断に使った前後の表現をメモします。翌日は選択肢を隠し、意味を説明できるか確認してください。
 
 ## 1. まず語彙カードで意味を想起する
 
