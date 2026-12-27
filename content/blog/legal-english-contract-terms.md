@@ -1,12 +1,41 @@
 ---
-title: 英文契約書の法律英語 — whereas・deemed・indemnifyの意味と読み方
+title: 英文契約書の subject to・provided that・notwithstanding の意味と読み方
 date: 2026-08-20
 updated: 2026-12-27
 topic: 法律英語
-description: whereasの前文での使い方、deemedの「みなす」、indemnifyの補償対象を自作の英文で解説。shallやsubject toと合わせて条項を読む練習もできます。
+description: subject to、provided that、notwithstanding の意味を英文契約書の自作例で比較。条件と条項の優先関係を確認する演習に加え、whereas・deemed・indemnify も解説します。
 ---
 
 英文契約書では、背景を述べる前文と、当事者の権利・義務を定める条項を区別すると読みやすくなります。まず誰が何をするかを探し、その義務に条件や例外がかかっていないかを確認します。
+
+## subject to の意味と読み方
+
+`subject to` は、後ろの条件や条項に従うことを示します。何が制限されるかは、前後の文と参照先を合わせて読みます。
+
+次は学習用の自作例です。
+
+- 第4条 `Subject to Section 8, the Buyer may terminate this Agreement by giving 30 days' written notice.`
+- 第8条 `The Buyer may terminate this Agreement only with the Seller's prior written consent.`
+
+第4条の「30日前の書面通知で解除できる」には第8条の制限がかかります。この例では、通知だけでなく売主の事前の書面同意も確認します。実際の契約では、通知方法や別の解除条項も読んでください。
+
+## provided that と notwithstanding の違い
+
+`provided that` は条件や但し書きを導くことがあります。`The Supplier may increase the price once per year, provided that it gives 30 days' written notice.` なら、年1回の値上げに30日前の書面通知という条件が付いています。
+
+`notwithstanding Section 8` は「第8条にかかわらず」と読み、矛盾する範囲でどちらの条項を優先するかを示します。たとえば `Notwithstanding Section 8, the Buyer may terminate without the Seller's consent if the Seller ceases trading.` なら、売主が営業を停止した場合の同意要件に例外を設けています。ほかの通知要件まで消えるとは、この一文だけでは判断できません。
+
+### 条件を読み分ける練習
+
+1. 第4条と第8条の例で、買主は30日前に通知したものの、売主の書面同意を得ていません。第4条だけを見て解除できると読めますか。
+2. 価格変更の例で、供給者が10日前に書面通知した場合、例文の条件を満たしていますか。
+3. `Notwithstanding Section 8` の例で、売主は営業を続けています。同意不要の例外を使えますか。
+
+**解答**
+
+1. 第8条の同意要件が残っているため、この例の条件は満たしません。
+2. 30日前の通知が条件なので、10日前では満たしません。
+3. 例外には営業停止という条件があります。営業を続けているなら、その例外を根拠にはできません。
 
 ## whereas の意味と契約書の前文
 
@@ -26,7 +55,7 @@ description: whereasの前文での使い方、deemedの「みなす」、indemn
 
 `indemnify and hold harmless` と続く場合も、対象となる請求や損失、例外、手続を条文で確認します。二つの語の法的な働きは準拠法や文言によって異なるため、単純に「すべての責任を免れる」とは読めません。
 
-## shall と subject to を読む順番
+## shall と条件表現を読む順番
 
 `shall` は契約上の義務を示すことが多く、`may` は許可や裁量を示すことが多い表現です。ただし定義や文書全体の用法を優先します。`subject to Section 8` があれば、第8条による制限を確かめます。`provided that` は文脈によって条件やただし書きを導きます。
 
