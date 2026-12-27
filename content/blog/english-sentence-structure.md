@@ -1,6 +1,7 @@
 ---
 title: 英語の文構造を見抜く5ステップ — SVOCだけで終わらせない
 date: 2026-08-20
+updated: 2026-12-27
 topic: 英文解釈
 description: 英語の文構造を、主節・従属節・修飾語・同格・省略の順に整理。SVOCを長文読解で実際に使うためのチェック方法です。
 ---
@@ -28,6 +29,22 @@ description: 英語の文構造を、主節・従属節・修飾語・同格・�
 比較、接続詞、分詞構文では、同じ語が省略されます。省略された部分を日本語の都合で勝手に補うのではなく、前後の文から同じ主語・動詞を探します。補った語を括弧で書けば、構造の推測と本文に書いてある情報を分けて管理できます。
 
 この五段階を一文ごとに使う必要はありません。迷った文だけに適用し、普段は主節と論理の向きだけを素早く取る。Kokeniwaの[読解問題](/reading/)で、構造を説明できなかった文を集めると、自分の弱点が「関係詞」なのか「分詞」なのか見えるようになります。
+
+## 英語の文型問題を解いてみる
+
+次の自作問題では、主語 S・動詞 V・目的語 O・補語 C を探します。まず文の中心だけを書き、修飾部分は後から戻してください。
+
+1. `The manager sent the team a short message.` 目的語はいくつありますか。
+2. `The team found the report useful.` `useful` は何を説明していますか。
+3. `The report that the manager sent was incomplete.` 主節の動詞は `sent` と `was` のどちらですか。
+
+**解答と理由**
+
+1. S は `The manager`、V は `sent`、O は `the team` と `a short message` の二つです。「チームに」「短いメッセージを」の順に対応する SVOO です。
+2. S は `The team`、V は `found`、O は `the report`、C は `useful` です。「報告書が役立つ」と評価しているので、O と C が対応する SVOC です。
+3. 主節の動詞は `was` です。`that the manager sent` は `the report` を修飾する関係詞節で、`sent` はその節の動詞です。主節だけなら `The report was incomplete.` になります。
+
+文型名を覚えたら、次は `The editor called the draft confusing.` を分析してください。S は `The editor`、V は `called`、O は `the draft`、C は `confusing` です。原稿を「分かりにくい」と評した文で、`call` を「電話する」と訳すと構造と合いません。
 
 ## 構造を書き込むテンプレート
 

@@ -1,52 +1,53 @@
 ---
-title: 契約書で頻出する法律英語 — shall・hereby・subject toを読む
+title: 英文契約書の法律英語 — whereas・deemed・indemnifyの意味と読み方
 date: 2026-08-20
+updated: 2026-12-27
 topic: 法律英語
-description: 英文契約書で頻出するshall、hereby、subject to、terminateなどの法律英語を、条項の役割ごとに整理します。
+description: whereasの前文での使い方、deemedの「みなす」、indemnifyの補償対象を自作の英文で解説。shallやsubject toと合わせて条項を読む練習もできます。
 ---
 
-英文契約書は、難しい単語を無限に覚える文章ではありません。義務、権利、条件、例外、終了という定型の部品が繰り返されます。単語を日本語に置き換える前に、条項が何を決めているかを見抜くと読みやすくなります。
+英文契約書では、背景を述べる前文と、当事者の権利・義務を定める条項を区別すると読みやすくなります。まず誰が何をするかを探し、その義務に条件や例外がかかっていないかを確認します。
 
-## shallは義務の標識
+## whereas の意味と契約書の前文
 
-助動詞を見つけたら、主語・動詞・対象・期限を四つの欄に書き出します。`may` は許可や裁量、`shall` は契約上の義務を示すことが多いものの、定義条項や文書全体の用法が優先されます。単語だけでなく、条項の役割と相手方の行為を確認します。
+一般英語の `whereas` は「一方で」と対比を示します。英文契約書の冒頭で `WHEREAS` が繰り返されるときは、契約の背景や当事者の認識を列挙する前文であることが多く、「〜であるところ」などと読み進めます。
 
-契約書の `The Supplier shall deliver the goods...` は、Supplierの義務を示します。日常英語の未来を表すshallとは役割が違います。`may` は許可や裁量、`must` は強い義務ですが、契約では文書全体の定義を確認します。助動詞を見つけたら、誰が何をしなければならないかを主語と動詞で言い直します。
+自作例の `WHEREAS, the Buyer wishes to purchase the equipment.` は「買主は機器の購入を希望している」という背景です。これだけで納入期限は分かりません。後の `The Seller shall deliver the equipment by 30 June.` には、売主が6月30日までに引き渡すとあります。前文が法的にどのような意味を持つかは文書次第です。前文を本文が取り込む場合もあるので、参照条項を確認してください。
 
-## herebyとthereof
+## deemed の意味と通知の読み方
 
-`hereby` は契約書上の行為をその場で行う語、`thereof` は直前に示されたものの一部・関係を指す語です。参照語を見つけたら、段落の前に戻って先行詞を角括弧で囲みます。英語のまま参照関係を確認してから日本語にすると、曖昧な「それ」「これ」の連続を避けられます。
+`deemed` は「〜とみなされる」「〜として扱われる」などを表します。たとえば自作例の `A notice is deemed received on the next business day after delivery.` では、通知は配達の翌営業日に受領されたものとして扱われます。実際に担当者が読んだ時刻を述べているとは限りません。
 
-`hereby` は「本契約により」「ここに」と、文書上の行為を示します。`thereof`, `thereto`, `thereunder` は、それぞれ直前の名詞との関係を短く書く語です。すぐに日本語訳を決めず、`thereunder` が「その契約の下で」なのか「その条項の下で」なのか、参照先を探します。
+条項を読むときは、何を何と扱うのか、いつ、どの条件でそう扱うのかに印を付けます。`business day` の定義や通知方法が別の条項にあれば、そこも確認します。
 
-## 条件と例外を先に囲む
+## indemnify の意味と補償の範囲
 
-`subject to` は「〜を条件として」、`provided that` は「ただし〜の場合」と、主文に制限を加えます。条件節を括弧に入れてから、主文だけを一度訳し、最後に条件を戻すと、例外の範囲を取り違えにくくなります。
+`indemnify A for B` は、文脈に応じて「BについてAを補償する」などと読みます。たとえば自作例の `The Seller shall indemnify the Buyer for losses caused by the Seller's breach of this Agreement.` では、補償する側は売主、対象は買主、対象となる損失は売主の契約違反によって生じたものです。
 
-`subject to`, `provided that`, `except as otherwise provided` が出たら、条件・ただし書きを括ります。本文の主語と義務を先に見つけ、例外がどの範囲を修正しているかを確認します。長い一文でも、義務・条件・期限の三つに分ければ、翻訳者に丸投げせず概要を説明できます。
+`indemnify and hold harmless` と続く場合も、対象となる請求や損失、例外、手続を条文で確認します。二つの語の法的な働きは準拠法や文言によって異なるため、単純に「すべての責任を免れる」とは読めません。
 
-条件が複数ある場合は、andとorの関係も確認します。どちらか一方でよいのか、すべて満たす必要があるのかで義務の範囲が変わります。接続詞を丸で囲み、条件を箇条書きにしてから全文の意味をまとめます。
+## shall と subject to を読む順番
 
-## 終了と違反
+`shall` は契約上の義務を示すことが多く、`may` は許可や裁量を示すことが多い表現です。ただし定義や文書全体の用法を優先します。`subject to Section 8` があれば、第8条による制限を確かめます。`provided that` は文脈によって条件やただし書きを導きます。
 
-`terminate` は契約を終了させる、`breach` は違反する、`cure` は違反を是正するという意味です。`notice`（通知）、`material breach`（重大な違反）、`liability`（責任）も頻出します。法律英語は単語単体ではなく、`terminate for convenience` のような組み合わせで覚えます。Kokeniwaの[法律英単語](/vocab/legal/)と[法律英語の基礎記事](/blog/legal-english-first-steps/)を往復してください。
+`hereby` は「ここに」「本契約により」など、`thereof` は「その〜」などと読みます。`thereunder` では、どの契約や条項を指すかを前後から探してください。定義された大文字の語も、定義条項に戻って意味を確かめます。
 
-終了条項では、誰が通知できるか、何日前に知らせるか、終了後も残る義務は何かを分けます。`survive termination` は契約終了後も効力が残る条項を示すため、終了という一語だけで全てが消えると考えないことが重要です。
+## 読解練習
 
-## 条項を読む順番
+以下は学習用の自作例です。答えを読む前に、主語と条件を囲んでください。
 
-最初に当事者と対象を確認し、次に義務を表す助動詞、期限、条件、例外の順に印を付けます。`within 30 days` は期限、`unless` や `provided that` は例外、`in accordance with` は準拠する基準です。訳語を先に決めると、例外が義務全体にかかるのか一部にかかるのかを見落とします。
+1. `WHEREAS, the parties intend to cooperate.` は背景と具体的な履行期限のどちらを述べていますか。
+2. `Notice sent after 5 p.m. is deemed received the following business day.` では、午後6時に送った通知はいつ受領されたものと扱いますか。
+3. `The Supplier shall indemnify the Customer for losses arising from defective goods.` では、誰が誰に対して、何について補償する義務を負うと読めますか。
 
-## 頻出の組み合わせ
+**答え**
 
-`enter into an agreement` は契約を締結する、`comply with applicable laws` は適用法令を遵守する、`indemnify and hold harmless` は補償し責任を負わせない、というように、法律英語は語の組み合わせで意味が固まります。単語カードには日本語一語ではなく、主語と動詞を含む短い条文を保存します。
+1. 協力する意図という背景です。履行期限はこの文にはありません。
+2. 翌営業日です。条文に別の定義や例外があれば、その確認も必要です。
+3. 供給者が顧客に対し、欠陥品から生じた損失を補償する義務です。対象となる損失はこの文で限定されています。
 
-## 定義語と大文字
+## 参考資料と練習先
 
-契約書で大文字になっている `Services`, `Confidential Information`, `Effective Date` などは、冒頭の定義条項で特別な意味を持つことがあります。一般辞書の意味を当てはめる前に、同じ語が定義されている箇所へ戻ります。
+[Cambridge Dictionary の whereas 解説](https://dictionary.cambridge.org/ja/grammar/british-grammar/whereas)は一般英語の対比を確認できます。[米国SECに提出された契約例](https://www.sec.gov/Archives/edgar/data/1111468/000111146813000001/c.htm)では、前文と本文の関係、`deemed` の用例を確認できます。[Cornell Law School の indemnify 解説](https://www.law.cornell.edu/wex/indemnify)も参考になります。例文は上記資料の転載ではなく学習用の自作です。
 
-## 学習時の注意
-
-法律英語の説明は読解学習を目的にし、実際の契約判断や法的助言とは分けて扱います。国や契約類型によって解釈が変わるため、実務では専門家と文書全体を確認してください。
-
-学習用の例文でも、条項の主語・義務・例外・期限を必ず確認します。訳が一つに決まらない場合は、候補を並べて文書全体の定義と整合する方を選びます。
+[法律英単語](/vocab/legal/)と[法律英語の基礎記事](/blog/legal-english-first-steps/)でも復習できます。本記事は英文読解の学習用です。個別の契約の法的判断は、文書全体と適用法を確認できる専門家に相談してください。
