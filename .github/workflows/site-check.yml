@@ -48,6 +48,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_study_guides.py'
       - name: Public navigation analytics regression
         run: node tests/public-navigation.test.cjs
+      - name: Service worker cache regression
+        run: node tests/service-worker-cache.test.cjs
       - name: Public word search regression
         run: node tests/word-search.test.cjs
       - name: Build static site and check links

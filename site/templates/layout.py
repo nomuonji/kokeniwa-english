@@ -125,7 +125,7 @@ def _analytics_html(cfg):
 
 
 def page(cfg, *, title, description, path, content, breadcrumbs=None,
-         jsonld=None, og_type="website", active_nav=None, extra_scripts="",
+         jsonld=None, og_type="website", active_nav=None, extra_scripts="", extra_styles="",
          noindex=False, og_image="default", wide=False):
     """ページ全体のHTMLを返す。
 
@@ -236,6 +236,7 @@ def page(cfg, *, title, description, path, content, breadcrumbs=None,
 <link rel="stylesheet" href="{esc(asset("/static/pop.css"))}">
 <link rel="stylesheet" href="{esc(asset("/static/garden-pro.css"))}">
 {'<link rel="stylesheet" href="' + esc(asset('/static/library.css')) + '">' if path == '/library/' else ''}
+{extra_styles}
 {_analytics_html(cfg)}{jsonld_html}
 </head>
 <body class="{'site-home' if path == '/' else 'site-inner'}" data-section="{section_of(path)}">
