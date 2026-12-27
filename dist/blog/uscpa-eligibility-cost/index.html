@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://en.kokeniwa.net/static/og/blog.png?v=f6f988f5">
 <meta name="theme-color" content="#4d6a38">
 <meta name="application-name" content="Kokeniwa English">
-<meta name="app-version" content="822c035d2083d6ff">
+<meta name="app-version" content="4b4e5d467a2f62d6">
 <link rel="icon" href="/static/favicon.svg?v=934cb3c0" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=d06e301b">
 <link rel="manifest" href="/static/manifest.webmanifest">
@@ -148,7 +148,7 @@ if(location.hostname==="en.kokeniwa.net"){window.KokeniwaAnalyticsEnabled=true;g
   <h2 id="budget-heading">USCPA予算メモ</h2>
   <p>見積書や公式料金を入力すると、概算を計算できます。未確認の項目は空欄にし、
   かからないと確認できた項目は 0 と入力してください。入力内容は送信・保存されません。</p>
-  <form id="uscpa-budget-form" hidden>
+  <div id="uscpa-budget-fields">
     <fieldset>
       <legend>円で支払う費用</legend>
       <label>講座・教材費（円）<input name="course" type="number" min="0" max="1000000000" step="1" required></label>
@@ -164,10 +164,9 @@ if(location.hostname==="en.kokeniwa.net"){window.KokeniwaAnalyticsEnabled=true;g
       <label>想定為替レート（1ドルあたりの円）<input name="rate" type="number" min="0.01" max="1000000" step="0.01" required></label>
     </fieldset>
     <p>講座に含まれる単位費用は重複して入力しないでください。再受験分の試験料は、出願・試験料の合計に加えてください。</p>
-    <p><output id="uscpa-budget-result" aria-live="polite">すべての項目を入力すると概算を表示します。</output></p>
-    <button type="reset">入力をリセット</button>
-  </form>
-  <noscript><p>計算する場合は、円の費用と、ドルの費用の合計に為替レートを掛けた額を足してください。</p></noscript>
+    <p><output id="uscpa-budget-result" aria-live="polite">円の費用に、ドルの費用の合計と為替レートを掛けた額を足します。</output></p>
+    <button type="button" data-budget-reset disabled>入力をリセット</button>
+  </div>
 </section>
 
 
@@ -214,7 +213,7 @@ if(location.hostname==="en.kokeniwa.net"){window.KokeniwaAnalyticsEnabled=true;g
 </footer>
 <script src="/static/experience.js?v=5c9eb5bd" defer></script>
 <script src="/static/public-navigation.js?v=1db58641" defer></script>
-<script src="/static/uscpa-budget.js?v=def3663a" defer></script>
+<script src="/static/uscpa-budget-worksheet.js?v=d9769df9" defer></script>
 <script src="/static/announce.js?v=4e6f519c" defer></script>
 <script src="/static/pwa.js?v=5d9f4db9" defer></script>
 </body>
