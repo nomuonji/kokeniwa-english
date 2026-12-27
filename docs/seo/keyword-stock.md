@@ -33,7 +33,7 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 
 - Target: /blog/eibun-kaishaku-how-to/ + /reading/
 - Organic competition: 未確定。Google autocompleteで『英文解釈 いらない』『英語 長文 頭に入ってこない』を確認。競合本文未照合。
-- Next gate: compare exact query top pages and existing content; only test if the task and differentiator are distinct.
+- 2026-12-28: 既存の会計英語記事にFAR・AUD・REGの自作読解問題、解答、誤り別の復習先と公式サンプルを追加。英語ができない場合にどこから学ぶかという意図を既存記事で扱う。検索順位・流入改善は未検証。
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
@@ -75,10 +75,10 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| uscpa 英語できない | 90 | 34 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
-| uscpa 英語力 ゼロ | 30 | 32 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
-| uscpa 英語レベル | 30 | 26 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
-| uscpa 英語 苦手 | 10 | 29 | review | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語できない | 90 | 34 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語力 ゼロ | 30 | 32 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語レベル | 30 | 26 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
+| uscpa 英語 苦手 | 10 | 29 | covered | [/blog/accounting-english-basics/](https://en.kokeniwa.net/blog/accounting-english-basics/) |
 | debit credit 覚え方 | 20 | 2 | covered | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
 | accrual 意味 会計 | 20 | 0 | covered | [/blog/accounting-journal-entries-english/](https://en.kokeniwa.net/blog/accounting-journal-entries-english/) |
 
