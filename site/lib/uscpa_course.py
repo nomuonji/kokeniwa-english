@@ -123,7 +123,7 @@ def approved_creative(offer, base_url):
 def course_ad_html(offer, base_url, placement="accounting-article"):
     copy = {
         "accounting-article": "単語の復習を続けても学習計画や受験手続きに不安がある場合は、講座の説明会で受講範囲、費用の内訳、出願支援の対象を確認してください。",
-        "eligibility-guide": "講座を検討する場合は、追加単位の費用、出願支援の範囲、受講期限を説明会で確認してください。",
+        "eligibility-guide": "アビタスを検討する方は、必要な単位数に応じた費用、出願支援の範囲、受講期限を確認してください。",
     }
     if placement not in copy:
         raise ValueError("Unknown USCPA course placement")
@@ -133,7 +133,7 @@ def course_ad_html(offer, base_url, placement="accounting-article"):
     return f"""
 <aside class="note-box" aria-label="USCPA講座の広告" data-course-placement="{placement}">
   <p class="affiliate-note">広告</p>
-  <h2>USCPA講座を検討している方へ</h2>
+  <h2>アビタスのUSCPA講座</h2>
   <p>{copy[placement]}</p>
   <p>{code}</p>
 </aside>
