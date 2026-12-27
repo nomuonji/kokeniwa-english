@@ -48,6 +48,6 @@ description: whereasの前文での使い方、deemedの「みなす」、indemn
 
 ## 参考資料と練習先
 
-[Cambridge Dictionary の whereas 解説](https://dictionary.cambridge.org/ja/grammar/british-grammar/whereas)は一般英語の対比を確認できます。[米国SECに提出された契約例](https://www.sec.gov/Archives/edgar/data/1111468/000111146813000001/c.htm)では、前文と本文の関係、`deemed` の用例を確認できます。[Cornell Law School の indemnify 解説](https://www.law.cornell.edu/wex/indemnify)も参考になります。例文は上記資料の転載ではなく学習用の自作です。
+[Cambridge Dictionary の whereas 解説](https://dictionary.cambridge.org/grammar/british-grammar/whereas)は一般英語の対比を確認できます。[米国SECに提出された契約例](https://www.sec.gov/Archives/edgar/data/1111468/000111146813000001/c.htm)では、前文と本文の関係、`deemed` の用例を確認できます。[Cornell Law School の indemnify 解説](https://www.law.cornell.edu/wex/indemnify)も参考になります。例文は上記資料の転載ではなく学習用の自作です。
 
 [法律英単語](/vocab/legal/)と[法律英語の基礎記事](/blog/legal-english-first-steps/)でも復習できます。本記事は英文読解の学習用です。個別の契約の法的判断は、文書全体と適用法を確認できる専門家に相談してください。
