@@ -153,7 +153,7 @@ def main():
                         href=link.get_attribute("href")
                         assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
                 inspect(page,base+"/blog/uscpa-eligibility-cost/","uscpa-budget-"+name)
-                form=page.locator("#uscpa-budget-form")
+                form=page.locator("#uscpa-budget-fields")
                 form.wait_for(state="visible")
                 for field, value in {"course":"300000","units":"100000","other":"10000",
                                      "evaluation":"250","domestic":"1000","international":"390",
