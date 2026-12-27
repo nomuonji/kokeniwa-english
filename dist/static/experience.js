@@ -228,3 +228,13 @@
     }
   }
 })();
+
+document.addEventListener("click", function (event) {
+  var link = event.target.closest && event.target.closest("[data-affiliate-placement]");
+  if (!link || !window.KokeniwaAnalyticsEnabled || typeof window.gtag !== "function") return;
+  window.gtag("event", "affiliate_click", {
+    book: link.dataset.affiliateBook,
+    placement: link.dataset.affiliatePlacement,
+    destination: "amazon"
+  });
+});
