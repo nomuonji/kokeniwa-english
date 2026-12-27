@@ -185,13 +185,13 @@ The baseline is transferred from the previous Treasury batch; legacy competition
 - Organic competition: 中〜高
 - Angle: 既存の句動詞・イディオムを意味が似る表現の選択、字面通りの誤訳、場面別の使い分けで編集。意味一覧と誤用診断をつなぎ、SNSで反応した表現を候補にする。全文カードや有料例文はnoindex維持。
 - Evidence (prior research): 10問クイズ・間違い復習、40表現の動画と訳・例文がある。クイズの有無だけでは優位にならない。
-- Next check: テーマ別の細分検索を調べ、既存記事と競合の例文・誤答説明を比較。
+- 2026-12-27: 実検索結果では EF・DMM・原田英語などが意味一覧・例文・クイズを提供。既存記事に文脈付き代表6表現、字義との対比、句動詞の語順と4問の解答を追加。Collins 辞典と British Council の解説を参照。順位や流入増は未検証。
 - Competitor references (prior research, recheck before production): https://okuzeka.com/ja/tools/idioms ; https://www.haradaeigo.com/eigotaizen/hack/idioms/
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| 英語 イディオム | 1900 | 5 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
-| 英語 イディオム 一覧 | 880 | 4 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 イディオム | 1900 | 5 | covered | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
+| 英語 イディオム 一覧 | 880 | 4 | covered | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
 | 英語 句動詞 | 720 | 12 | covered | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
 | 英語 句動詞 一覧 | 320 | 6 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
 | 英語 熟語 クイズ | 30 | 0 | review | [/blog/phrasal-verbs-and-idioms/](https://en.kokeniwa.net/blog/phrasal-verbs-and-idioms/) |
