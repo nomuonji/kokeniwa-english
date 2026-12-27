@@ -65,6 +65,14 @@ class ReadingSearchMetadataTest(unittest.TestCase):
         self.assertIn("The seats reserved for visitors were still empty.", structure)
         self.assertNotIn('id="structure-mini-practice"', other)
 
+    def test_counterfactual_quiz_does_not_assert_a_present_outcome(self):
+        problem = next(p for p in self.problems if p["id"] == 88)
+        page = reading.render_problem(self.config, self.problems, self.problems.index(problem))
+        self.assertEqual(problem["choices"][problem["answer_index"]],
+                         "もし1世紀前なら、そのエッセイが騒ぎを起こしただろう")
+        self.assertIn("もし1世紀前なら", page)
+        self.assertNotIn("現代ではスキャンダルになっていない", page)
+
     def test_category_navigation_skips_unrelated_questions(self):
         first = dict(self.problems[0])
         unrelated = dict(self.problems[1], category="比較")
