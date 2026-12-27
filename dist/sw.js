@@ -1,4 +1,4 @@
-const VERSION = 'c895b8e197136c59';
+const VERSION = '449153ed23b3f0a9';
 const CACHE_NAME = 'kokeniwa-' + VERSION;
 const CORE = [
   '/',
@@ -56,14 +56,13 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (url.pathname.startsWith('/static/')) {
-    event.respondWith(caches.match(request, {ignoreSearch: true}).then(cached =>
-      cached || fetch(request).then(response => {
-        if (!response.ok) return response;
-        return caches.open(CACHE_NAME)
-          .then(cache => cache.put(request, response.clone()))
-          .then(() => response);
-      })
-    ));
+    event.respondWith(caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response.clone()).catch(() => undefined);
+      return response;
+    }));
     return;
   }
   event.respondWith(networkFirst(request));

@@ -1000,35 +1000,3 @@ a.card:active { transform: translateY(-1px) scale(.99); }
 }
 .uscpa-budget output { font-weight: 700; }
 .uscpa-budget [hidden] { display: none; }
-
-
-.markdown-table {
-  max-width: 100%;
-  overflow-x: auto;
-  margin-block: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.markdown-table:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-.markdown-table table { width: 100%; border-collapse: collapse; text-align: left; }
-.markdown-table th, .markdown-table td {
-  min-width: 7rem;
-  padding: .75rem;
-  border-top: 1px solid var(--border);
-  vertical-align: top;
-  overflow-wrap: anywhere;
-}
-.markdown-table[data-columns="2"] table { min-width: 16rem; }
-.markdown-table[data-columns="3"] table { min-width: 24rem; }
-.markdown-table[data-columns="4"] table { min-width: 32rem; }
-.markdown-table[data-columns="5"] table { min-width: 40rem; }
-.markdown-table thead { background: var(--surface-2); }
-.markdown-table .align-left { text-align: left; }
-.markdown-table .align-center { text-align: center; }
-.markdown-table .align-right { text-align: right; }
-@media (max-width: 600px) {
-  .markdown-table th, .markdown-table td { padding: .5rem; font-size: .9rem; }
-}
