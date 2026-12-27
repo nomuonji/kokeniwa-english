@@ -239,6 +239,8 @@ def render_article(cfg, article, related=()):
     worksheet = budget_worksheet() if guide else ""
     scripts = (f'<script src="{esc(layout.asset("/static/uscpa-budget-worksheet.js"))}" defer></script>'
                if guide else "")
+    styles = (f'<link rel="stylesheet" href="{esc(layout.asset("/static/article-tables.css"))}">'
+              if '<div class="markdown-table"' in article_body else "")
     name, cls, _ = _topic(article)
     related_html = ""
     if related:
@@ -299,4 +301,4 @@ def render_article(cfg, article, related=()):
         cfg, title=article["title"],
         description=article.get("description", article["title"]),
         path=path, content=content, jsonld=jsonld, og_type="article",
-        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/", wide=True, extra_scripts=scripts)
+        og_image=cover_og(article), breadcrumbs=crumbs, active_nav="/blog/", wide=True, extra_scripts=scripts, extra_styles=styles)
