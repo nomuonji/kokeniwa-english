@@ -234,7 +234,7 @@ def render_article(cfg, article, related=()):
     course_ad = (uscpa_course_ad(cfg["base_url"], "eligibility-guide") if guide else
                  uscpa_course_ad(cfg["base_url"]) if path == "/blog/accounting-english-basics/" else "")
     worksheet = budget_worksheet() if guide else ""
-    scripts = (f'<script src="{esc(layout.asset("/static/uscpa-budget.js"))}" defer></script>'
+    scripts = (f'<script src="{esc(layout.asset("/static/uscpa-budget-worksheet.js"))}" defer></script>'
                if guide else "")
     name, cls, _ = _topic(article)
     related_html = ""

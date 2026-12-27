@@ -7,7 +7,7 @@ def budget_worksheet():
   <h2 id="budget-heading">USCPA予算メモ</h2>
   <p>見積書や公式料金を入力すると、概算を計算できます。未確認の項目は空欄にし、
   かからないと確認できた項目は 0 と入力してください。入力内容は送信・保存されません。</p>
-  <form id="uscpa-budget-form" hidden>
+  <div id="uscpa-budget-fields">
     <fieldset>
       <legend>円で支払う費用</legend>
       <label>講座・教材費（円）<input name="course" type="number" min="0" max="1000000000" step="1" required></label>
@@ -23,9 +23,8 @@ def budget_worksheet():
       <label>想定為替レート（1ドルあたりの円）<input name="rate" type="number" min="0.01" max="1000000" step="0.01" required></label>
     </fieldset>
     <p>講座に含まれる単位費用は重複して入力しないでください。再受験分の試験料は、出願・試験料の合計に加えてください。</p>
-    <p><output id="uscpa-budget-result" aria-live="polite">すべての項目を入力すると概算を表示します。</output></p>
-    <button type="reset">入力をリセット</button>
-  </form>
-  <noscript><p>計算する場合は、円の費用と、ドルの費用の合計に為替レートを掛けた額を足してください。</p></noscript>
+    <p><output id="uscpa-budget-result" aria-live="polite">円の費用に、ドルの費用の合計と為替レートを掛けた額を足します。</output></p>
+    <button type="button" data-budget-reset disabled>入力をリセット</button>
+  </div>
 </section>
 """

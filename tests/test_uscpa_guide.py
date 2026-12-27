@@ -24,8 +24,9 @@ class UscpaGuideTest(unittest.TestCase):
             html = self.render("uscpa-eligibility-cost")
         self.assertIn('rel="canonical" href="https://en.kokeniwa.net/blog/uscpa-eligibility-cost/"', html)
         self.assertIn('id="budget-worksheet"', html)
-        self.assertIn('id="uscpa-budget-form" hidden', html)
-        self.assertIn('/static/uscpa-budget.js', html)
+        self.assertIn('id="uscpa-budget-fields"', html)
+        self.assertIn('/static/uscpa-budget-worksheet.js', html)
+        self.assertNotIn('<form id="uscpa-budget', html)
         self.assertIn('https://nasba.org/internationalexam/', html)
         self.assertIn('href="/blog/accounting-english-basics/"', html)
         self.assertNotIn('data-course-placement=', html)
@@ -33,7 +34,7 @@ class UscpaGuideTest(unittest.TestCase):
     def test_accounting_article_links_to_guide_without_worksheet(self):
         html = self.render("accounting-english-basics")
         self.assertIn('href="/blog/uscpa-eligibility-cost/"', html)
-        self.assertNotIn('id="uscpa-budget-form"', html)
+        self.assertNotIn('id="uscpa-budget-fields"', html)
 
     def test_guide_uses_its_own_course_placement(self):
         with patch("templates.blog.uscpa_course_ad", return_value="<aside>approved</aside>") as ad:
