@@ -5,7 +5,7 @@
 サイト上の難易度表示（バッジ・レベル別ページ・レベル絞り込み）を廃止した。
 データ側の difficulty フィールドは編集用に残してある。
 """
-from lib import config
+from lib import config, reading_public_cues
 from lib.render import esc
 from templates import layout
 
@@ -139,6 +139,8 @@ def render_problem(cfg, problems, index):
     p = problems[index]
     path = problem_url(p)
     panel_id = f"answer-{p['id']}"
+    cue = reading_public_cues.get_cue(p)
+    search_prompt = cue[1] if cue else p["question_ja"]
 
     if p["format"] == "quiz":
         choices = "".join(
@@ -176,6 +178,7 @@ def render_problem(cfg, problems, index):
 <article class="quiz"{quiz_attrs}>
   <div class="quiz-meta">{_badges(p)}</div>
   <p class="sentence-en" lang="en">{esc(p["sentence_en"])}</p>
+  {reading_public_cues.render(p)}
   {interaction}
 </article>
 {_category_continuation(problems, index)}
@@ -191,7 +194,7 @@ def render_problem(cfg, problems, index):
     return layout.page(
         cfg, title=f"英文解釈「{p['point']}」の練習問題 No.{p['id']}",
         description=f"{p['category']}「{p['point']}」の英文解釈を練習。"
-                    f"{_clip(p['sentence_en'], 70)}　{p['question_ja']} 全文訳つき・無料。",
+                    f"{_clip(p['sentence_en'], 70)}　{search_prompt} 全文訳つき・無料。",
         path=path, content=content, jsonld=jsonld, og_image="reading",
         breadcrumbs=[("/reading/", "英文解釈"),
                      (category_url(p["category"]), p["category"]),
