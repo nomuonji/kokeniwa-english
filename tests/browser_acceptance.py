@@ -152,6 +152,17 @@ def main():
                     for link in page.locator(".ke-toc a").all():
                         href=link.get_attribute("href")
                         assert page.evaluate("(h)=>!!document.getElementById(h.slice(1))",href),href
+                inspect(page,base+"/blog/uscpa-eligibility-cost/","uscpa-budget-"+name)
+                form=page.locator("#uscpa-budget-form")
+                form.wait_for(state="visible")
+                for field, value in {"course":"300000","units":"100000","other":"10000",
+                                     "evaluation":"250","domestic":"1000","international":"390",
+                                     "attempts":"4","rate":"150"}.items():
+                    form.locator(f'[name="{field}"]').fill(value)
+                assert "831,500" in page.locator("#uscpa-budget-result").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                form.get_by_role("button",name="入力をリセット").click()
+                page.wait_for_function("document.querySelector('#uscpa-budget-result').textContent.includes('入力')")
                 context.close()
             browser.close()
     finally:

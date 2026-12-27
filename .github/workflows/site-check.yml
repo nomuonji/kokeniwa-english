@@ -30,6 +30,10 @@ jobs:
         run: node tests/study-deep-link.test.cjs
       - name: USCPA affiliate link regression
         run: python -m unittest discover -s tests -p 'test_uscpa_affiliate.py'
+      - name: USCPA budget worksheet regression
+        run: node tests/uscpa-budget.test.cjs
+      - name: USCPA guide rendering regression
+        run: python -m unittest discover -s tests -p 'test_uscpa_guide.py'
       - name: Public library regression tests
         run: python -m unittest discover -s tests -p 'test_library.py'
       - name: Library JavaScript syntax check

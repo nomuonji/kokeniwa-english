@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "site"))
 from lib.affiliate import USCPA_ASIN, amazon_url, uscpa_book_cta
-from lib.uscpa_course import approved_creative, uscpa_course_ad
+from lib.uscpa_course import approved_creative, course_ad_html, uscpa_course_ad
 
 
 class Links(HTMLParser):
@@ -50,6 +50,15 @@ class UscpaCourseAdTest(unittest.TestCase):
 
     def test_preserves_approved_creative(self):
         self.assertEqual(approved_creative(self.offer(), self.SITE), self.CODE)
+
+    def test_guide_placement_requires_approval_and_preserves_code(self):
+        html = course_ad_html(self.offer(), self.SITE, "eligibility-guide")
+        self.assertIn('data-course-placement="eligibility-guide"', html)
+        self.assertIn(self.CODE, html)
+        self.assertIn("広告", html)
+        self.assertEqual(course_ad_html(self.offer(status="pending"), self.SITE, "eligibility-guide"), "")
+        with self.assertRaises(ValueError):
+            course_ad_html(self.offer(), self.SITE, "unrelated")
 
     def test_pending_or_other_site_never_renders(self):
         for change in ({"status": "pending"}, {"site_url": "https://ja.kokeniwa.net"},
