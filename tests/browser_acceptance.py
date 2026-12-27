@@ -157,8 +157,10 @@ def main():
                 assert tables.count() == 2
                 assert tables.first.locator("thead th").count() == 4
                 assert tables.first.locator("tbody tr").count() >= 5
+                dimensions=tables.first.evaluate("(el) => ({scroll:el.scrollWidth, client:el.clientWidth, overflow:getComputedStyle(el).overflowX})")
+                assert dimensions["overflow"] == "auto", dimensions
                 if width == 390:
-                    assert tables.first.evaluate("(el) => el.scrollWidth > el.clientWidth")
+                    assert dimensions["scroll"] > dimensions["client"], dimensions
                 inspect(page,base+"/blog/uscpa-eligibility-cost/","uscpa-budget-"+name)
                 form=page.locator("#uscpa-budget-fields")
                 form.wait_for(state="visible")
