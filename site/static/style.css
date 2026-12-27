@@ -1021,6 +1021,10 @@ a.card:active { transform: translateY(-1px) scale(.99); }
   vertical-align: top;
   overflow-wrap: anywhere;
 }
+.markdown-table[data-columns="2"] table { min-width: 16rem; }
+.markdown-table[data-columns="3"] table { min-width: 24rem; }
+.markdown-table[data-columns="4"] table { min-width: 32rem; }
+.markdown-table[data-columns="5"] table { min-width: 40rem; }
 .markdown-table thead { background: var(--surface-2); }
 .markdown-table .align-left { text-align: left; }
 .markdown-table .align-center { text-align: center; }
