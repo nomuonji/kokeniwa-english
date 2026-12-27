@@ -34,6 +34,8 @@ description: 英文契約書が読めないのは語彙のせいだけではあ�
 > Notwithstanding Section 8, the Buyer may terminate this Agreement immediately.
 > （第8条にかかわらず、買主は本契約を直ちに解除できる）
 
+参照先の同意要件と通知要件を読み合わせたい場合は、[subject to・provided that・notwithstanding の例文と読解練習](/blog/legal-english-contract-terms/)も参照してください。
+
 ### hereof / hereto / herein
 
 `here-` は「本契約」を指します。`hereof`＝本契約の、`hereto`＝本契約に対する、`herein`＝本契約中に。`the parties hereto` は「本契約の当事者」です。慣れるまでは `here-` を「this Agreement」に置き換えて読むと迷いません。
