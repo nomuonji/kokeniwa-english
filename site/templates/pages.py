@@ -1,5 +1,7 @@
 """トップ・SNS紹介・教材紹介・プライバシーポリシー・404。"""
 from lib.render import esc
+from lib.affiliate import (USCPA_ASIN, _AFFILIATE_NOTICE, KU_LANDING,
+                           amazon_url, with_tag)
 from templates import blog as blog_tpl
 from templates import layout
 from templates import reading as reading_tpl
@@ -320,7 +322,7 @@ KINDLE_BOOKS = [
         "volume": 1,
         "title": "USCPA頻出英単語1000",
         "subtitle": "科目別・例文対訳つき",
-        "asin": "B0HBJ6BKVZ",
+        "asin": USCPA_ASIN,
         "price": "¥500",
         "cover": "/static/covers/uscpa.jpg",
         "icon": "📊",
@@ -412,25 +414,7 @@ BILINGUAL_BOOKS = [
 ]
 
 
-# Amazonアソシエイト。既存のAmazon URLに tag= を付けるだけで成立する。
-# 表示にあたっては景品表示法・アソシエイト規約により、
-# 広告である旨の明示（_AFFILIATE_NOTICE）を同じページに必ず出すこと。
-ASSOCIATE_TAG = "kokeniwa-22"
-KU_LANDING = "https://www.amazon.co.jp/kindle-dbs/hz/subscribe/ku"
-
-_AFFILIATE_NOTICE = (
-    '<p class="affiliate-note">※ 当サイトは Amazon.co.jp アソシエイトとして、'
-    '適格販売により収入を得ています。</p>')
-
-
-def with_tag(url):
-    sep = "&" if "?" in url else "?"
-    return f"{url}{sep}tag={ASSOCIATE_TAG}"
-
-
-def amazon_url(asin):
-    return with_tag(f"https://www.amazon.co.jp/dp/{asin}")
-
+# Amazon links share the same tag and disclosure across book and study pages.
 
 def _book_strip():
     """トップページ用の表紙サムネイル列。選んだ本の紹介と購入ボタンへ。"""
@@ -447,7 +431,7 @@ def _book_card(b):
     points = "".join(f"<li>{esc(p)}</li>" for p in b["points"])
     if b["asin"]:
         buy = (f'<a class="follow-btn" href="{esc(amazon_url(b["asin"]))}" '
-               f'rel="noopener" target="_blank">Amazonで見る（{esc(b["price"])}）</a>')
+               f'rel="sponsored noopener" target="_blank">Amazonで見る（{esc(b["price"])}）</a>')
         status = ""
     else:
         buy = '<span class="book-soon">近日公開</span>'

@@ -28,6 +28,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_training_growth.py'
       - name: Study deep-link visibility regression
         run: node tests/study-deep-link.test.cjs
+      - name: USCPA affiliate link regression
+        run: python -m unittest discover -s tests -p 'test_uscpa_affiliate.py'
       - name: Public library regression tests
         run: python -m unittest discover -s tests -p 'test_library.py'
       - name: Library JavaScript syntax check
