@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lib import config, data_loader, md
+from lib import config, data_loader, md, study_guides
 from lib.render import esc, write_page
 from templates import blog as blog_tpl
 from templates import pages as pages_tpl
@@ -140,6 +140,7 @@ def build(cfg):
     indexable = set()  # sitemapに載せるパス（noindexは除外）
 
     def emit(path, html, noindex=False):
+        html = study_guides.add_links(path, html, articles, cfg["lang"])
         pages[path] = html
         if not noindex:
             indexable.add(path)
@@ -245,6 +246,8 @@ def build(cfg):
         dl_dir.mkdir(parents=True, exist_ok=True)
         for csv_file in sorted(anki_dir.glob("*.csv")):
             shutil.copy2(csv_file, dl_dir / csv_file.name)
+
+    study_guides.validate(indexable)
 
     # --- sitemap（noindexページは除外） / RSS / robots / _headers ---
     # 更新日が分かるコンテンツだけ lastmod を付ける
