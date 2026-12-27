@@ -37,7 +37,7 @@ Exact demand check at 2026-12-14; all listed edge terms have nonzero reported vo
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| 英文解釈 いらない | 480 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英文解釈 いらない | 480 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 | 英語 長文 頭に入ってこない | 210 | 1 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 | 英語 単語 わかるのに 読めない | 20 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 | 英語 長文 返り読み | 10 | 1 | covered | [/blog/english-long-reading-method/](https://en.kokeniwa.net/blog/english-long-reading-method/) |
@@ -244,13 +244,13 @@ Use group IDs as the planning units. Each group maps to an existing or proposed 
 - Edge: 反論を入口にして、短い実演で必要な人・不要な人を分ける。TOEIC/共通テスト/大学別は独立した証拠がない限り同じページの節にする。
 - Organic competition: 中〜高、関連する読解診断は塾も提供。『いらない』個別の順位は未取得。
 - Competitor/own-site evidence (2026-12-14): https://www.e-yobi.com/e-yobi/e-yobi-blog/7145/
-- Next gate: 自作の3問で語彙・構文・推論の誤答を分ける。既存問題へ。
+- 2026-12-27: 既存記事に語彙・構文・段落の根拠を分ける自作3問と解説を追加。試験別の学習判断と公式情報、既存の読解練習への導線を整備。単一ページで必要性を判断できる内容を確認。
 
 | Keyword | Monthly searches | Ads competition | Coverage status | Existing page |
 |---|---:|---:|---|---|
-| 英文解釈 いらない 人 | 70 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
-| 英文解釈 いらない 共通テスト | 20 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
-| toeic 英文解釈 いらない | 30 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英文解釈 いらない 人 | 70 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| 英文解釈 いらない 共通テスト | 20 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
+| toeic 英文解釈 いらない | 30 | 0 | covered | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 | 英文解釈 いらない 知恵袋 | 20 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 | 早稲田 英文解釈 いらない | 20 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |
 | 東大 英文解釈 いらない | 10 | 0 | review | [/blog/eibun-kaishaku-how-to/](https://en.kokeniwa.net/blog/eibun-kaishaku-how-to/) |

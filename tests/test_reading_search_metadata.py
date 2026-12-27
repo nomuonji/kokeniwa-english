@@ -57,6 +57,14 @@ class ReadingSearchMetadataTest(unittest.TestCase):
             titles.add(page.titles[0])
             descriptions.add(page.descriptions[0])
 
+    def test_structure_hub_has_independent_practice_only_on_that_hub(self):
+        structure = reading.render_category(self.config, self.problems, "構文把握")
+        other = reading.render_category(self.config, self.problems, "比較")
+        self.assertIn('id="structure-mini-practice"', structure)
+        self.assertIn("That the library closed early surprised the evening class.", structure)
+        self.assertIn("The seats reserved for visitors were still empty.", structure)
+        self.assertNotIn('id="structure-mini-practice"', other)
+
     def test_category_navigation_skips_unrelated_questions(self):
         first = dict(self.problems[0])
         unrelated = dict(self.problems[1], category="比較")
