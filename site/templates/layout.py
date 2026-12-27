@@ -231,7 +231,8 @@ def page(cfg, *, title, description, path, content, breadcrumbs=None,
 <link rel="stylesheet" href="{esc(asset("/static/pwa.css"))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap"></noscript>
 <link rel="stylesheet" href="{esc(asset("/static/pop.css"))}">
 <link rel="stylesheet" href="{esc(asset("/static/garden-pro.css"))}">
 {'<link rel="stylesheet" href="' + esc(asset('/static/library.css')) + '">' if path == '/library/' else ''}
