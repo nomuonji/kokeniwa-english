@@ -44,6 +44,7 @@ class UscpaGuideTest(unittest.TestCase):
         html = self.render("accounting-english-basics")
         self.assertIn('href="/blog/uscpa-eligibility-cost/"', html)
         self.assertNotIn('id="uscpa-budget-fields"', html)
+        self.assertNotIn('data-affiliate-placement="eligibility-guide"', html)
 
     def test_accounting_diagnostic_renders_answers_and_primary_sources(self):
         html = self.render("accounting-english-basics")
@@ -63,6 +64,13 @@ class UscpaGuideTest(unittest.TestCase):
         self.assertIn("<aside>approved</aside>", html)
         self.assertLess(html.index("USCPA講座を比較する"), html.index("<aside>approved</aside>"))
         self.assertLess(html.index("<aside>approved</aside>"), html.index("講座が必要か迷う場合"))
+
+    def test_guide_links_to_optional_uscpa_book(self):
+        html = self.render("uscpa-eligibility-cost")
+        self.assertEqual(html.count('data-affiliate-placement="eligibility-guide"'), 1)
+        self.assertIn('href="https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=kokeniwa-22"', html)
+        self.assertIn('rel="sponsored noopener"', html)
+        self.assertIn("無料カードを試したうえで", html)
 
 
 if __name__ == "__main__":
