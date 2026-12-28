@@ -82,6 +82,34 @@ def render_index(cfg, problems):
 
 # Independent examples for the categories with observed search interest.
 CATEGORY_PRACTICE = {
+    "関係詞・挿入": """
+<section class="scope-note"><h2>関係詞が文のどこを説明するか確かめる</h2>
+<p>関係詞の前の名詞と節の中の動詞をつなぎ、主節の動詞も探しましょう。</p>
+<details><summary lang="en">The editor who checked the figures asked for a correction.</summary><p>who checked the figures は editor を限定します。主節の動詞は asked です。数字を確認した編集者が訂正を求めました。</p></details>
+<details><summary lang="en">The report, which arrived on Friday, is already online.</summary><p>カンマで囲まれた which 節は report への補足です。主節の The report is already online だけでも文が成立します。</p></details>
+<p><a href="/reading/category/structure/">主節の骨格を読む練習へ →</a></p></section>
+""",
+    "分詞構文": """
+<section class="scope-note"><h2>分詞の動作と主節の主語を結びつける</h2>
+<p>分詞句の動作を誰が行うか確認し、主節との時間関係を考えます。</p>
+<details><summary lang="en">Having checked the address, Maya sent the parcel.</summary><p>Having checked は主節より前に確認を終えたことを示します。確認したのも発送したのも Maya です。</p></details>
+<details><summary lang="en">Walking past the station, he noticed a closed shop.</summary><p>Walking の動作主は he です。駅のそばを歩いている間に、閉まった店に気づきました。</p></details>
+<p><a href="/reading/category/structure/">主節の骨格を読む練習へ →</a></p></section>
+""",
+    "仮定法・助動詞": """
+<section class="scope-note"><h2>仮定の時点と結果を分けて読む</h2>
+<p>if 節の形と助動詞を比べ、現在の想定か過去の反実仮想かを確認します。</p>
+<details><summary lang="en">If the room were larger, we could hold the meeting here.</summary><p>were larger は現在の部屋をより広いと仮定しています。could hold はその場合に会議ができることを示します。</p></details>
+<details><summary lang="en">If she had saved the file, we would have had a copy.</summary><p>had saved は過去に保存していた場合を想定します。would have had はその場合にコピーがあったはずだという過去の結果です。</p></details>
+<p><a href="/reading/category/structure/">主節の骨格を読む練習へ →</a></p></section>
+""",
+    "否定": """
+<section class="scope-note"><h2>否定がどこまで掛かるかを確認する</h2>
+<p>not と数量を表す語の位置を見て、全体を否定しているのか一部を否定しているのか考えます。</p>
+<details><summary lang="en">Not all the seats were occupied.</summary><p>not all は「全席が埋まっていたわけではない」。空席があったことは分かりますが、全席が空いていたとは言えません。</p></details>
+<details><summary lang="en">None of the seats were occupied.</summary><p>none of the seats は一席も埋まっていなかったことを示します。not all より強い否定です。</p></details>
+<p><a href="/reading/category/structure/">主節の骨格を読む練習へ →</a></p></section>
+""",
     "省略・共通関係": """
 <section class="scope-note" aria-labelledby="ellipsis-mini-practice">
 <h2 id="ellipsis-mini-practice">省略された語を補って読む</h2>

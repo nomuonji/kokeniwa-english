@@ -83,5 +83,20 @@ class ReadingSearchMetadataTest(unittest.TestCase):
         self.assertNotIn("data-category-next", reading._category_continuation([first], 0))
 
 
+class ReadingCategoryPracticeTest(unittest.TestCase):
+    def test_public_category_examples_render_and_link_to_structure(self):
+        from lib import config
+        bank = (ROOT / "data/reading_problems.jsonl").read_text()
+        problems = [json.loads(line) for line in bank.splitlines() if line.strip()]
+        cfg = json.loads((ROOT / "site_config.json").read_text())
+        cfg["build_version"] = "test"
+        for category in ("関係詞・挿入", "分詞構文", "仮定法・助動詞", "否定"):
+            with self.subTest(category=category):
+                self.assertIn(category, config.CATEGORY_SLUGS)
+                html = reading.render_category(cfg, problems, category)
+                self.assertIn('href="/reading/category/structure/"', html)
+                self.assertGreaterEqual(html.count('<details>'), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
