@@ -5,7 +5,7 @@
 サイト上の難易度表示（バッジ・レベル別ページ・レベル絞り込み）を廃止した。
 データ側の difficulty フィールドは編集用に残してある。
 """
-from lib import config, reading_public_cues
+from lib import config, reading_public_cues, targeted_reading_practice
 from lib.render import esc
 from templates import layout
 
@@ -239,6 +239,7 @@ def render_problem(cfg, problems, index):
   {reading_public_cues.render(p)}
   {interaction}
 </article>
+{targeted_reading_practice.render(p)}
 {_category_continuation(problems, index)}
 <nav class="pager">{prev_link}{next_link}</nav><p><a href="/reading/">問題一覧へ戻る →</a></p>
 """
