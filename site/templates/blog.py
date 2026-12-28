@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from lib.render import esc
+from lib import structure_practice
 from lib.affiliate import uscpa_book_cta
 from lib.uscpa_budget import budget_worksheet
 from lib.uscpa_course import uscpa_course_ad
@@ -239,6 +240,9 @@ def render_article(cfg, article, related=()):
     worksheet = budget_worksheet() if guide else ""
     scripts = (f'<script src="{esc(layout.asset("/static/uscpa-budget-worksheet.js"))}" defer></script>'
                if guide else "")
+    structure = structure_practice.render() if path == "/blog/english-sentence-structure/" else ""
+    if structure:
+        scripts += f'<script src="{esc(layout.asset("/static/quiz.js"))}" defer></script>'
     styles = (f'<link rel="stylesheet" href="{esc(layout.asset("/static/article-tables.css"))}">'
               if '<div class="markdown-table"' in article_body else "")
     name, cls, _ = _topic(article)
@@ -267,6 +271,7 @@ def render_article(cfg, article, related=()):
 {toc}
 <div class="article-body">
 {article_body}
+{structure}
 {worksheet}
 {book_cta}
 {course_ad}

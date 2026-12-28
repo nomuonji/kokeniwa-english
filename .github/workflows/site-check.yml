@@ -40,6 +40,8 @@ jobs:
         run: node --check site/static/library.js
       - name: Editorial anchor regression tests
         run: python -m unittest discover -s tests -p 'test_editorial.py'
+      - name: Sentence structure practice regression
+        run: python -m unittest discover -s tests -p 'test_structure_practice.py'
       - name: Public reading cue regression
         run: python -m unittest discover -s tests -p 'test_reading_public_cues.py'
       - name: Reading search metadata regression
