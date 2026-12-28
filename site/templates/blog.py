@@ -243,7 +243,7 @@ def render_article(cfg, article, related=()):
     structure = structure_practice.render() if path == "/blog/english-sentence-structure/" else ""
     if structure:
         scripts += f'<script src="{esc(layout.asset("/static/quiz.js"))}" defer></script>'
-    styles = (f'<link rel="stylesheet"' href="{esc(layout.asset("/static/article-tables.css"))}">'
+    styles = (f'<link rel="stylesheet" href="{esc(layout.asset("/static/article-tables.css"))}">'
               if '<div class="markdown-table"' in article_body else "")
     name, cls, _ = _topic(article)
     related_html = ""
