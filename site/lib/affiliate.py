@@ -21,14 +21,21 @@ def amazon_url(asin):
 
 def uscpa_book_cta(placement):
     """Only call on the USCPA article and vocabulary trainer."""
-    if placement not in ("accounting-article", "uscpa-vocab"):
+    if placement not in ("accounting-article", "uscpa-vocab", "eligibility-guide"):
         raise ValueError("Unknown USCPA placement")
     url = escape(amazon_url(USCPA_ASIN), quote=True)
+    if placement == "eligibility-guide":
+        description = ("受験準備で会計英語の例文も続けて読みたい方へ。"
+                       "無料カードを試したうえで、KokeniwaのKindle版"
+                       "『USCPA頻出英単語1000』の科目別単語・例文・和訳を"
+                       "まとめて復習するか、収録内容を確認できます。")
+    else:
+        description = ("無料カードで意味を確認したあと、例文と和訳をまとめて読みたい方へ。"
+                       "KokeniwaのKindle版『USCPA頻出英単語1000』には科目別の単語と例文を収録しています。")
     return f"""
 <section class="note-box" aria-label="USCPA英単語の教材">
   <strong>USCPA英単語を例文と対訳で復習する</strong>
-  <p>無料カードで意味を確認したあと、例文と和訳をまとめて読みたい方へ。
-  KokeniwaのKindle版『USCPA頻出英単語1000』には科目別の単語と例文を収録しています。</p>
+  <p>{description}</p>
   <p><a class="follow-btn" href="{url}" rel="sponsored noopener" target="_blank"
         data-affiliate-placement="{placement}" data-affiliate-book="uscpa">Amazonで教材を見る ↗</a>
      <a href="/books/#book-uscpa">収録内容・読者特典を確認する →</a></p>

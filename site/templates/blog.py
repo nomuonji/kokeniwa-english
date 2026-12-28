@@ -230,7 +230,11 @@ def _practice_next(name):
 def render_article(cfg, article, related=()):
     article_body, toc = article_navigation(article['html'], True)
     path = article_url(article)
-    book_cta = uscpa_book_cta("accounting-article") if path == "/blog/accounting-english-basics/" else ""
+    book_placement = {
+        "/blog/accounting-english-basics/": "accounting-article",
+        "/blog/uscpa-eligibility-cost/": "eligibility-guide",
+    }.get(path)
+    book_cta = uscpa_book_cta(book_placement) if book_placement else ""
     guide = path == "/blog/uscpa-eligibility-cost/"
     course_ad = (uscpa_course_ad(cfg["base_url"], "eligibility-guide") if guide else
                  uscpa_course_ad(cfg["base_url"]) if path == "/blog/accounting-english-basics/" else "")

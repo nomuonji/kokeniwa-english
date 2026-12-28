@@ -20,7 +20,7 @@ class Links(HTMLParser):
 
 class UscpaAffiliateTest(unittest.TestCase):
     def test_contextual_links_and_disclosure(self):
-        for placement in ("accounting-article", "uscpa-vocab"):
+        for placement in ("accounting-article", "uscpa-vocab", "eligibility-guide"):
             with self.subTest(placement=placement):
                 html = uscpa_book_cta(placement)
                 parser = Links()
