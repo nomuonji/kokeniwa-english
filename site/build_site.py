@@ -253,6 +253,9 @@ def build(cfg):
     # 更新日が分かるコンテンツだけ lastmod を付ける
     lastmod = {blog_tpl.article_url(a): a.get("updated", a["date"]) for a in articles}
     lastmod.update({reading_articles_tpl.article_url(a): a["date"] for a in reading_articles})
+    # These category guides received substantive worked examples on this date.
+    lastmod.update({f"/reading/category/{slug}/": "2026-12-28"
+                    for slug in ("ellipsis", "nominal-constructions")})
     urls = "\n".join(
         f"  <url><loc>{cfg['base_url']}{path}</loc>"
         + (f"<lastmod>{lastmod[path]}</lastmod>" if path in lastmod else "")

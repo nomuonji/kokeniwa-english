@@ -80,8 +80,45 @@ def render_index(cfg, problems):
         breadcrumbs=[("/reading/", "英文解釈")], active_nav="/reading/")
 
 
+# Independent examples for the categories with observed search interest.
+CATEGORY_PRACTICE = {
+    "省略・共通関係": """
+<section class="scope-note" aria-labelledby="ellipsis-mini-practice">
+<h2 id="ellipsis-mini-practice">省略された語を補って読む</h2>
+<p>接続詞やセミコロンの前後を比べ、後半にない動詞を前半から補ってみましょう。</p>
+<details>
+<summary>The editor can review the draft today, and the designer can tomorrow.</summary>
+<p>後半は <em>the designer can [review the draft] tomorrow</em>。今日確認できるのは編集者、明日確認できるのはデザイナーです。<em>can</em> の後ろに共通の動詞句を補います。</p>
+</details>
+<details>
+<summary>Some readers prefer the audio; others, the transcript.</summary>
+<p>セミコロンの後は <em>others [prefer] the transcript</em>。前半の <em>prefer</em> を補うと、音声を好む人と文字起こしを好む人の対比になります。</p>
+</details>
+<p><a href="/reading/category/structure/">主節の骨格を読む練習へ →</a></p>
+</section>
+""",
+    "名詞構文・無生物主語": """
+<section class="scope-note" aria-labelledby="nominal-mini-practice">
+<h2 id="nominal-mini-practice">名詞を動詞に戻して読む</h2>
+<p>英語の主語をそのまま人の動作として訳せないときは、名詞が表す出来事と、その結果を分けてみましょう。</p>
+<details>
+<summary>The delay in approval pushed the launch into June.</summary>
+<p><em>delay in approval</em> は「承認が遅れたこと」。その結果、開始時期が6月にずれ込みました。<em>pushed</em> の主語は人ではなく、承認の遅れです。</p>
+</details>
+<details>
+<summary>A change in the exchange rate reduced the value of the payment.</summary>
+<p><em>change in the exchange rate</em> を「為替レートが変わったこと」と言い換えます。何が減ったのかは <em>the value of the payment</em>。支払額そのものが減ったとは限りません。</p>
+</details>
+<p><a href="/reading/category/structure/">主語と述語を見分ける練習へ →</a></p>
+</section>
+""",
+}
+
+
 def _category_practice(category):
     """Independent public examples for the structure hub."""
+    if category in CATEGORY_PRACTICE:
+        return CATEGORY_PRACTICE[category]
     if category != "構文把握":
         return ""
     return """
