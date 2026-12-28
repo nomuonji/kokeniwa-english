@@ -1,4 +1,4 @@
-const VERSION = 'b25690a37260e2fc';
+const VERSION = '2ff3524560ae40e3';
 const CACHE_NAME = 'kokeniwa-' + VERSION;
 const CORE = [
   '/',
