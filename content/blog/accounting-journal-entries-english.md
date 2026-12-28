@@ -1,6 +1,7 @@
 ---
 title: 仕訳を英語で読むための会計用語 — debit・creditからadjusting entryまで
 date: 2026-08-20
+updated: 2026-12-28
 topic: 会計英語
 description: 英語の仕訳と財務諸表を読むために、debit、credit、journal entry、accrual、adjusting entryなどを整理します。
 ---
@@ -42,6 +43,44 @@ description: 英語の仕訳と財務諸表を読むために、debit、credit�
 ## accrualのタイムライン
 
 サービスを先に受けて支払いが後なら、費用と未払金を先に計上します。支払いが先でサービスが後なら、前払費用から費用へ振り替えます。英語の説明を読んだら、取引日・計上日・支払日を三本の線に置くと、accrued、deferred、prepaidの違いが整理できます。
+
+## 仕訳を英語で読む練習
+
+以下は説明用の架空の取引です。税は省略しています。英語の文から「いつ発生したか」「現金は動いたか」を取り出し、借方と貸方を確かめてください。
+
+### 1. サービスを提供し、代金は後日受け取る
+
+*The company provided services worth ¥10,000 on account.*
+
+`on account` は掛け取引を示します。サービス提供済みで、まだ入金されていません。
+
+| 借方 Debit | 貸方 Credit |
+| --- | --- |
+| Accounts receivable 10,000 | Service revenue 10,000 |
+
+`record a receivable` は債権を計上することです。後日入金されたら Cash を借方、Accounts receivable を貸方に記録します。
+
+### 2. 期末に未払いの光熱費を計上する
+
+*At year-end, the company accrued ¥3,000 in utility expense.*
+
+`accrued` は、費用が発生した期間に計上する動きを表します。まだ支払っていないため、相手勘定は未払費用です。
+
+| 借方 Debit | 貸方 Credit |
+| --- | --- |
+| Utilities expense 3,000 | Accrued expenses payable 3,000 |
+
+### 3. 前払いした保険料のうち1か月分を費用にする
+
+*The company recognized one month of prepaid insurance as an expense.*
+
+12か月分12,000円を前払い済みなら、1か月分は1,000円です。現金はこの仕訳では動きません。
+
+| 借方 Debit | 貸方 Credit |
+| --- | --- |
+| Insurance expense 1,000 | Prepaid insurance 1,000 |
+
+`recognized ... as an expense` の `as` 以下が、何として計上したかを示します。
 
 ## 学習の確認問題
 
