@@ -12,9 +12,18 @@ description: 英語の文構造を、主節・従属節・修飾語・同格・�
 
 接続詞や関係代名詞が見えたら、まず主節とそれ以外を分けます。`Because the data was incomplete, the researchers delayed the publication.` では、主節は `the researchers delayed the publication` です。理由節を先に読んでも、主節の骨格を見失わないようにします。
 
-## 2. 動詞の数を数える
+## 2. 動詞の数ではなく、各主語に対応する動詞を探す
 
-長文で動詞が多く見えるのは、節が複数あるからです。`that`, `which`, `who`, `when`, `while`, `if` の後ろに新しい主語と動詞があるかを確認します。動詞の数と節の数が合わないときは、分詞、動名詞、過去分詞を本動詞と誤認している可能性があります。
+動詞らしい語が三つあっても、節が三つあるとは限りません。時制や主語との一致を担う形（定形）と、それ以外の形（非定形）を分けます。非定形の動詞にも節を作る場合があるため、単純な数合わせには頼りません。
+
+| 英文 | 主節の動詞表現と、ほかの動詞 |
+| --- | --- |
+| `The team has revised the report.` | `has revised` が一つの動詞表現。定形は `has` |
+| `The team revised and published the report.` | `revised` と `published` が同じ主語を共有 |
+| `The report submitted yesterday was incomplete.` | 主節は `was`。`submitted yesterday` は報告書を修飾 |
+| `The team decided to revise the report.` | 主節は `decided`。`to revise` は決めた内容 |
+
+たとえば三行目を「報告書が提出した」と読むと、誰が提出したかを取り違えます。報告書は提出された側です。主節に「不完全だった」と書いてから、修飾部分を戻すと、「昨日提出された報告書は不完全だった」になります。
 
 ## 3. 修飾語を一度外す
 
@@ -24,9 +33,14 @@ description: 英語の文構造を、主節・従属節・修飾語・同格・�
 
 `the fact that ...` の that節は fact の内容を説明する同格です。一方、`the report that I read` の that節は report を修飾する関係詞節です。前者は「どんな事実か」、後者は「どの報告か」と問い直すと区別しやすくなります。
 
-## 5. 省略を補う
+## 5. 省略や非定形節の意味を補って確認する
 
-比較、接続詞、分詞構文では、同じ語が省略されます。省略された部分を日本語の都合で勝手に補うのではなく、前後の文から同じ主語・動詞を探します。補った語を括弧で書けば、構造の推測と本文に書いてある情報を分けて管理できます。
+比較表現などで省略された語がある場合は、前後の文から補います。一方、分詞や不定詞は、いつも定形の文がそのまま省略されたものとして扱う必要はありません。意味上の主語・時間関係を確認します。
+
+- `I read the report more carefully than he did.` の `did` は、前の動作 `read the report` を受けています。
+- `Having read the report, I called the manager.` は、報告書を読んだ人と電話した人が同じ `I` です。読んだ後に電話した関係を踏まえて訳します。
+
+補った語を括弧に入れて書けば、実際の本文と解釈上の補足を区別できます。
 
 この五段階を一文ごとに使う必要はありません。迷った文だけに適用し、普段は主節と論理の向きだけを素早く取る。Kokeniwaの[読解問題](/reading/)で、構造を説明できなかった文を集めると、自分の弱点が「関係詞」なのか「分詞」なのか見えるようになります。
 
@@ -46,8 +60,26 @@ description: 英語の文構造を、主節・従属節・修飾語・同格・�
 
 文型名を覚えたら、次は `The editor called the draft confusing.` を分析してください。S は `The editor`、V は `called`、O は `the draft`、C は `confusing` です。原稿を「分かりにくい」と評した文で、`call` を「電話する」と訳すと構造と合いません。
 
+## 長い一文を実際に分けてみる
+
+> The report that the team had planned to publish was revised after the editor found two errors.
+
+次の順番で分解します。
+
+1. まず主節を作ると `The report was revised.`。報告書が改訂されたというのが中心です。
+2. `that the team had planned to publish` はどの報告書かを説明します。`had planned` は助動詞と過去分詞、`to publish` は計画した内容です。
+3. `after the editor found two errors` は改訂の時を説明します。`found` の主語は `the editor` です。
+4. 全体を戻すと「チームが公表する予定だった報告書は、編集者が二つの誤りを見つけた後に改訂された」となります。
+
+`publish` が主節の動詞だと誤認すると、報告書が公表済みだと読んでしまいます。本文は公表したとは言っていません。文型を振ることより、この違いを保持できたかを確認しましょう。
+
 ## 構造を書き込むテンプレート
 
 ノートには、英文を写し、主節を一行目、従属節を二行目に置きます。修飾語は矢印、同格はイコール、指示語は指す名詞を日本語で書く。たとえば `This trend, once considered temporary, has affected ...` なら、`This trend has affected ...` を先に書き、`once considered temporary` を trend の補足として戻します。見た目をきれいにする必要はありません。翌日に自分が再現できることが基準です。
 
 構造が取れたら、音読で確認します。主節の動詞を少し強く、挿入部分を軽く読むと、目で見た階層が耳にも残ります。文法問題のためだけに構造を分析するのではなく、読む・聞く・訳すを同じ骨格に揃えるのが狙いです。
+
+## 文法の確認資料
+
+- [Cambridge English Grammar Today: finite and non-finite verbs](https://dictionary.cambridge.org/us/grammar/british-grammar/finite) — 定形と非定形の区別。
+- [Cambridge English Grammar Today: clauses, finite and non-finite](https://dictionary.cambridge.org/us/grammar/british-grammar/clauses-finite-and-non-finite) — 非定形節にも補部・修飾節があること。用例と分解はこの記事の自作例です。
