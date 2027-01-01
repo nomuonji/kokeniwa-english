@@ -9,6 +9,38 @@
   function category(path) {
     return path==="/"?"home":path.split("/")[1];
   }
+  // Accept only the cohort labels produced by format_referral.py. Never send
+  // item IDs, arbitrary query parameters, or the affiliate tracking key.
+  function referralCohort(source, search) {
+    if (typeof source !== "string" || typeof search !== "string" || search.length > 1024) return null;
+    let kind, topic, item;
+    const words = /^\/(vocab|training)\/([a-z0-9-]+)\/$/.exec(source);
+    const reading = /^\/reading\/(\d{1,9})\/$/.exec(source);
+    if (words) {
+      kind = words[1];
+      topic = words[2];
+      if (kind === "vocab" && !["uscpa", "legal"].includes(topic)) return null;
+      if (kind === "training" && !["news", "drama", "phrasal", "idioms", "eiken-pre1"].includes(topic)) return null;
+    } else if (reading) {
+      kind = "reading";
+      topic = "reading";
+      item = reading[1];
+    } else return null;
+    let query;
+    try { query = new URLSearchParams(search); } catch (_) { return null; }
+    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+    if (keys.some(key => query.getAll(key).length !== 1) ||
+        query.get("utm_source") !== "threads" || query.get("utm_medium") !== "social" ||
+        query.get("utm_campaign") !== "kokeniwa_en_" + kind + "_" + topic) return null;
+    const content = /^(legacy|control|hook|quiz)-(w?\d{1,9})$/.exec(query.get("utm_content"));
+    if (!content) return null;
+    const variant = content[1], token = content[2];
+    if (kind === "reading" && (variant !== "legacy" || token !== item)) return null;
+    if (kind !== "reading" && !/^w\d{1,9}$/.test(token)) return null;
+    if (kind === "vocab" && variant !== "legacy") return null;
+    if (kind === "training" && topic !== "idioms" && !["legacy", "control"].includes(variant)) return null;
+    return {referral_source: "threads", referral_kind: kind, referral_topic: topic, referral_variant: variant};
+  }
   function classify(source, href, origin, placement) {
     if (!publicPath(source)) return null;
     let url;
@@ -54,12 +86,13 @@
     }
     return null;
   }
-  const api={classify,publicPath};
+  const api={classify,publicPath,referralCohort};
   if(typeof module==="object"&&module.exports){module.exports=api;return;}
   const doc=root.document;
   if(!doc||root.KokeniwaAnalyticsEnabled!==true||typeof root.gtag!=="function")return;
   const source=root.location.pathname;
   if(!publicPath(source))return;
+  const cohort=referralCohort(source,root.location.search);
   const main=doc.getElementById("main");
   if(!main)return;
   function track(event){
@@ -67,7 +100,12 @@
     if(!a||!main.contains(a)||event.defaultPrevented)return;
     const section=a.closest("[data-course-placement]");
     const hit=classify(source,a.href,root.location.origin,section&&section.dataset.coursePlacement);
-    if(hit)root.gtag("event",hit.name,{...hit.params,page_location:root.location.origin+source,transport_type:"beacon"});
+    if(hit) {
+      const params={...hit.params,page_location:root.location.origin+source,transport_type:"beacon"};
+      if(cohort && ["book_store_click","course_ad_click","course_source_click","book_detail_open","uscpa_guide_open"].includes(hit.name))
+        Object.assign(params,cohort);
+      root.gtag("event",hit.name,params);
+    }
   }
   main.addEventListener("click",track);
   main.addEventListener("auxclick",e=>{if(e.button===1)track(e);});
