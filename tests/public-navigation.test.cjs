@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const {classify,publicPath}=require("../site/static/public-navigation.js");
+const {classify,publicPath,referralCohort}=require("../site/static/public-navigation.js");
 const origin="https://example.test";
 assert.equal(classify("/blog/test/","/vocab/n2/?search=private#x",origin).name,"practice_open");
 assert.equal(classify("/blog/test/","/vocab/n2/?search=private#x",origin).params.destination,"/vocab/n2/");
@@ -52,3 +52,51 @@ for(const source of ["/blog/accounting-english-basics/","/vocab/uscpa/"]) {
 assert.equal(classify("/books/","#book-uscpa",origin).params.destination,"/books/book-uscpa");
 assert.equal(classify("/blog/accounting-english-basics/","/books/#book-unknown",origin).params.destination,"/books/");
 console.log("Public navigation events: route safety, product identity and query exclusion OK");
+
+
+// Compare only known campaign cohorts, without recording raw query or item IDs.
+const social = "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_vocab_uscpa&utm_content=legacy-w42";
+assert.deepEqual(referralCohort("/vocab/uscpa/", social), {
+  referral_source:"threads", referral_kind:"vocab", referral_topic:"uscpa", referral_variant:"legacy"
+});
+assert.deepEqual(referralCohort("/training/idioms/",
+  "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_training_idioms&utm_content=quiz-w12"), {
+  referral_source:"threads", referral_kind:"training", referral_topic:"idioms", referral_variant:"quiz"
+});
+assert.deepEqual(referralCohort("/reading/13/",
+  "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_reading_reading&utm_content=legacy-13"), {
+  referral_source:"threads", referral_kind:"reading", referral_topic:"reading", referral_variant:"legacy"
+});
+for (const [path, query] of [
+  ["/vocab/uscpa/", ""],
+  ["/vocab/legal/", social],
+  ["/vocab/uscpa/", social.replace("threads", "other")],
+  ["/vocab/uscpa/", social + "&utm_source=threads"],
+  ["/vocab/uscpa/", social.replace("legacy-w42", "quiz-w42")],
+  ["/vocab/uscpa/", social.replace("legacy-w42", "legacy-email@example.com")],
+  ["/reading/12/", "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_reading_reading&utm_content=legacy-13"],
+  ["/training/news/", "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_training_news&utm_content=quiz-w12"],
+  ["/blog/uscpa-eligibility-cost/", social]
+]) assert.equal(referralCohort(path, query), null);
+
+const vm = require("node:vm");
+const fs = require("node:fs");
+const handlers = {}, hits = [];
+const anchor = {href:"https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=private", closest:() => null};
+const main = {contains:a => a === anchor, addEventListener:(name, fn) => {handlers[name] = fn;}};
+const sandbox = {
+  URL, URLSearchParams, KokeniwaAnalyticsEnabled:true,
+  location:{origin:"https://en.kokeniwa.net", pathname:"/vocab/uscpa/", search:social+"&private=secret"},
+  document:{getElementById:id => id === "main" ? main : null},
+  gtag:(...args) => hits.push(JSON.parse(JSON.stringify(args)))
+};
+vm.runInNewContext(fs.readFileSync(require.resolve("../site/static/public-navigation.js"), "utf8"), sandbox);
+handlers.click({target:{closest:() => anchor}, defaultPrevented:false});
+assert.equal(hits.length, 1);
+assert.equal(hits[0][1], "book_store_click");
+assert.equal(hits[0][2].referral_topic, "uscpa");
+assert.equal(hits[0][2].page_location, "https://en.kokeniwa.net/vocab/uscpa/");
+for (const secret of ["private", "secret", "w42", "utm_"]) assert.ok(!JSON.stringify(hits).includes(secret));
+handlers.auxclick({button:2, target:{closest:() => anchor}});
+assert.equal(hits.length, 1);
+console.log("Threads revenue cohort attribution and query privacy OK");
