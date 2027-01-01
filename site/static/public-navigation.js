@@ -82,7 +82,7 @@
       }
       return cohort;
     } catch (_) {
-      if (storage && !direct) { try { storage.removeItem(key); } catch (_) {} }
+      if (storage) { try { storage.removeItem(key); } catch (_) {} }
       return direct;
     }
   }
