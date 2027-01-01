@@ -132,3 +132,22 @@ const denied={setItem(){throw Error("disabled")},getItem(){throw Error("disabled
 assert.deepEqual(visitCohort(landing,tags,"",origin,denied,1000),expected);
 assert.equal(visitCohort("/books/","",origin+landing,origin,denied,2000),null);
 console.log("Tab-scoped referral journey and expiry OK");
+
+const journeyHits=[];
+function openPage(path,search,referrer,href) {
+  let onClick;
+  const link={href,closest:()=>null};
+  const area={contains:a=>a===link,addEventListener:(name,fn)=>{if(name==="click")onClick=fn;}};
+  const context={URL,URLSearchParams,sessionStorage:storage,KokeniwaAnalyticsEnabled:true,
+    location:{origin,pathname:path,search},document:{referrer,getElementById:()=>area},
+    gtag:(...args)=>journeyHits.push(JSON.parse(JSON.stringify(args)))};
+  vm.runInNewContext(fs.readFileSync(require.resolve("../site/static/public-navigation.js"),"utf8"),context);
+  onClick({target:{closest:()=>link},defaultPrevented:false});
+}
+savedValues.clear();
+openPage(landing,tags,"https://www.threads.com/",origin+"/blog/uscpa-eligibility-cost/");
+openPage("/blog/uscpa-eligibility-cost/","",origin+landing,"https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret");
+assert.equal(journeyHits[1][1],"course_source_click");
+assert.equal(journeyHits[1][2].referral_topic,"uscpa");
+assert.ok(!JSON.stringify(journeyHits).includes("secret"));
+console.log("Revenue click after internal navigation OK");
