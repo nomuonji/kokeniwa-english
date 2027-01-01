@@ -41,6 +41,51 @@
     if (kind === "training" && topic !== "idioms" && !["legacy", "control"].includes(variant)) return null;
     return {referral_source: "threads", referral_kind: kind, referral_topic: topic, referral_variant: variant};
   }
+  // Keep only the validated labels for a short time in this tab, so that
+  // navigation to a guide or book page does not lose the landing cohort.
+  function storedCohort(value) {
+    if (!value || value.referral_source !== "threads") return null;
+    const kind = value.referral_kind, topic = value.referral_topic, variant = value.referral_variant;
+    const topics = {
+      vocab: ["uscpa", "legal"],
+      training: ["news", "drama", "phrasal", "idioms", "eiken-pre1"],
+      reading: ["reading"]
+    };
+    if (typeof kind !== "string" || !Object.prototype.hasOwnProperty.call(topics, kind) ||
+        !topics[kind].includes(topic)) return null;
+    const variants = kind !== "training" ? ["legacy"] :
+      topic === "idioms" ? ["legacy", "control", "hook", "quiz"] : ["legacy", "control"];
+    if (!variants.includes(variant)) return null;
+    return {referral_source:"threads", referral_kind:kind, referral_topic:topic, referral_variant:variant};
+  }
+  function visitCohort(source, search, referrer, origin, storage, now) {
+    const direct = referralCohort(source, search);
+    const key = "kokeniwa_threads_cohort_v1";
+    try {
+      if (direct) {
+        if (storage) storage.setItem(key, JSON.stringify({at:now, cohort:direct}));
+        return direct;
+      }
+      if (!storage) return null;
+      let internal = false;
+      try { internal = !!referrer && new URL(referrer).origin === origin; } catch (_) {}
+      const tagged = [...new URLSearchParams(search).keys()].some(k => /^utm_/i.test(k));
+      if (!publicPath(source) || !internal || tagged) {
+        storage.removeItem(key);
+        return null;
+      }
+      const saved = JSON.parse(storage.getItem(key) || "null");
+      const cohort = storedCohort(saved && saved.cohort);
+      if (!cohort || !Number.isFinite(saved.at) || now < saved.at || now - saved.at >= 30 * 60 * 1000) {
+        storage.removeItem(key);
+        return null;
+      }
+      return cohort;
+    } catch (_) {
+      if (storage) { try { storage.removeItem(key); } catch (_) {} }
+      return direct;
+    }
+  }
   function classify(source, href, origin, placement) {
     if (!publicPath(source)) return null;
     let url;
@@ -86,13 +131,15 @@
     }
     return null;
   }
-  const api={classify,publicPath,referralCohort};
+  const api={classify,publicPath,referralCohort,visitCohort};
   if(typeof module==="object"&&module.exports){module.exports=api;return;}
   const doc=root.document;
   if(!doc||root.KokeniwaAnalyticsEnabled!==true||typeof root.gtag!=="function")return;
   const source=root.location.pathname;
+  let storage;
+  try { storage=root.sessionStorage; } catch (_) {}
+  const cohort=visitCohort(source,root.location.search,doc.referrer,root.location.origin,storage,Date.now());
   if(!publicPath(source))return;
-  const cohort=referralCohort(source,root.location.search);
   const main=doc.getElementById("main");
   if(!main)return;
   function track(event){
