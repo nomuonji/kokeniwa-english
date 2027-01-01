@@ -100,3 +100,35 @@ for (const secret of ["private", "secret", "w42", "utm_"]) assert.ok(!JSON.strin
 handlers.auxclick({button:2, target:{closest:() => anchor}});
 assert.equal(hits.length, 1);
 console.log("Threads revenue cohort attribution and query privacy OK");
+
+const {visitCohort}=require("../site/static/public-navigation.js");
+const savedValues=new Map();
+const storage={
+  setItem:(key,value)=>savedValues.set(key,value),
+  getItem:key=>savedValues.get(key)||null,
+  removeItem:key=>savedValues.delete(key)
+};
+const landing="/vocab/uscpa/";
+const tags="?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_vocab_uscpa&utm_content=legacy-w42&private=secret";
+const expected={referral_source:"threads",referral_kind:"vocab",referral_topic:"uscpa",referral_variant:"legacy"};
+assert.deepEqual(visitCohort(landing,tags,"https://www.threads.com/",origin,storage,1000),expected);
+assert.ok(![...savedValues.values()].join().includes("secret"));
+assert.ok(![...savedValues.values()].join().includes("w42"));
+assert.deepEqual(visitCohort("/blog/uscpa-eligibility-cost/","",origin+landing,origin,storage,2000),expected);
+assert.deepEqual(visitCohort("/books/","",origin+"/blog/uscpa-eligibility-cost/",origin,storage,3000),expected);
+assert.equal(visitCohort("/books/","", "https://other.test/",origin,storage,4000),null);
+assert.equal(visitCohort("/books/","",origin+landing,origin,storage,5000),null);
+visitCohort(landing,tags,"",origin,storage,1000);
+assert.equal(visitCohort("/books/","",origin+landing,origin,storage,1801000),null);
+visitCohort(landing,tags,"",origin,storage,1000);
+assert.equal(visitCohort("/books/","?utm_source=other",origin+landing,origin,storage,2000),null);
+visitCohort(landing,tags,"",origin,storage,1000);
+assert.equal(visitCohort("/privacy/","",origin+landing,origin,storage,2000),null);
+storage.setItem("kokeniwa_threads_cohort_v1",JSON.stringify({at:1000,cohort:{...expected,referral_topic:"private"}}));
+assert.equal(visitCohort("/books/","",origin+landing,origin,storage,2000),null);
+storage.setItem("kokeniwa_threads_cohort_v1","{invalid");
+assert.equal(visitCohort("/books/","",origin+landing,origin,storage,2000),null);
+const denied={setItem(){throw Error("disabled")},getItem(){throw Error("disabled")},removeItem(){throw Error("disabled")}};
+assert.deepEqual(visitCohort(landing,tags,"",origin,denied,1000),expected);
+assert.equal(visitCohort("/books/","",origin+landing,origin,denied,2000),null);
+console.log("Tab-scoped referral journey and expiry OK");
