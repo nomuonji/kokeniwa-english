@@ -127,6 +127,8 @@ def render_trainer(cfg, set_key, by_subject):
 
     book_cta = (uscpa_book_cta("uscpa-vocab") if set_key == "uscpa" else
                 legal_book_cta("legal-vocab") if set_key == "legal" else "")
+    guide = ('<p>受験を検討している方は、<a href="/blog/uscpa-eligibility-cost/">USCPAの受験資格と費用の確認手順</a>も参考にしてください。</p>'
+             if set_key == "uscpa" else "")
     content = f"""
 <h1>{esc(vset["title"])}フラッシュカード</h1>
 <p class="lead">全{total}語を科目ごとに学べます。表示中の科目から検索し、カードをめくって意味を確認。
@@ -142,6 +144,7 @@ def render_trainer(cfg, set_key, by_subject):
   <strong>単語の意味を覚えたら、文の中で使われる形も確認。</strong>
   <p>無料カードは見出し語と定訳の復習用です。例文と和訳を含む同じ単語帳はKindle版で確認できます。</p>
   <p><a href="/books/#book-{esc(set_key)}">{esc(vset["title"])}の例文付き教材を見る →</a></p>
+  {guide}
 </section>
 {book_cta}
 {sns_html}
