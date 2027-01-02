@@ -27,6 +27,11 @@ assert.equal(classify("/blog/uscpa-eligibility-cost/",ad.replace(".net/",".net.e
 assert.equal(classify("/blog/uscpa-eligibility-cost/",ad,origin),null);
 const guide=classify("/blog/accounting-english-basics/","/blog/uscpa-eligibility-cost/?private=secret",origin);
 assert.equal(guide.name,"uscpa_guide_open");
+const vocabGuide=classify("/vocab/uscpa/","/blog/uscpa-eligibility-cost/?private=secret",origin);
+assert.equal(vocabGuide.name,"uscpa_guide_open");
+assert.equal(vocabGuide.params.source_section,"vocab");
+assert.ok(!JSON.stringify(vocabGuide).includes("secret"));
+assert.equal(classify("/vocab/legal/","/blog/uscpa-eligibility-cost/",origin),null);
 assert.ok(!JSON.stringify(guide).includes("secret"));
 for(const [url,id] of [
  ["https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret","abitus_uscpa"],
@@ -169,9 +174,12 @@ function openPage(path,search,referrer,href) {
 savedValues.clear();
 openPage(landing,tags,"https://www.threads.com/",origin+"/blog/uscpa-eligibility-cost/");
 openPage("/blog/uscpa-eligibility-cost/","",origin+landing,"https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret");
-assert.equal(journeyHits.length,1);
-assert.equal(journeyHits[0][1],"course_source_click");
+assert.equal(journeyHits.length,2);
+assert.equal(journeyHits[0][1],"uscpa_guide_open");
+assert.equal(journeyHits[0][2].source_section,"vocab");
 assert.equal(journeyHits[0][2].referral_topic,"uscpa");
+assert.equal(journeyHits[1][1],"course_source_click");
+assert.equal(journeyHits[1][2].referral_topic,"uscpa");
 assert.ok(!JSON.stringify(journeyHits).includes("secret"));
 console.log("Revenue click after internal navigation OK");
 
