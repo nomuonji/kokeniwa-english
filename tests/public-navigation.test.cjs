@@ -174,9 +174,12 @@ function openPage(path,search,referrer,href) {
 savedValues.clear();
 openPage(landing,tags,"https://www.threads.com/",origin+"/blog/uscpa-eligibility-cost/");
 openPage("/blog/uscpa-eligibility-cost/","",origin+landing,"https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret");
-assert.equal(journeyHits.length,1);
-assert.equal(journeyHits[0][1],"course_source_click");
+assert.equal(journeyHits.length,2);
+assert.equal(journeyHits[0][1],"uscpa_guide_open");
+assert.equal(journeyHits[0][2].source_section,"vocab");
 assert.equal(journeyHits[0][2].referral_topic,"uscpa");
+assert.equal(journeyHits[1][1],"course_source_click");
+assert.equal(journeyHits[1][2].referral_topic,"uscpa");
 assert.ok(!JSON.stringify(journeyHits).includes("secret"));
 console.log("Revenue click after internal navigation OK");
 
