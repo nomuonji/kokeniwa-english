@@ -54,6 +54,22 @@ assert.equal(classify("/blog/accounting-english-basics/","/books/#book-unknown",
 console.log("Public navigation events: route safety, product identity and query exclusion OK");
 
 
+// Distinguish a site-tagged link from ordinary store navigation without sending the tag.
+const bookUrl = "https://www.amazon.co.jp/dp/B0HBJ6BKVZ";
+const bookSource = "/blog/uscpa-eligibility-cost/";
+const bookMeta = {book:"uscpa", placement:"eligibility-guide"};
+const tagged = classify(bookSource, bookUrl + "?tag=kokeniwa-22&private=secret", origin, null, bookMeta);
+assert.equal(tagged.params.affiliate_status, "site_tag");
+assert.equal(tagged.params.placement, "eligibility-guide");
+assert.ok(!JSON.stringify(tagged).includes("kokeniwa-22"));
+assert.ok(!JSON.stringify(tagged).includes("secret"));
+assert.equal(classify(bookSource, bookUrl, origin, null, bookMeta).params.affiliate_status, "untagged");
+assert.equal(classify(bookSource, bookUrl + "?tag=another", origin, null, bookMeta).params.affiliate_status, "other_tag");
+assert.equal(classify(bookSource, bookUrl + "?tag=kokeniwa-22&tag=another", origin, null, bookMeta).params.affiliate_status, "ambiguous_tag");
+assert.equal(classify(bookSource, bookUrl + "?tag=kokeniwa-22", origin, null, {book:"uscpa",placement:"uscpa-vocab"}).params.placement, undefined);
+assert.equal(classify(bookSource, bookUrl.replace("co.jp","com") + "?tag=kokeniwa-22", origin, null, bookMeta).params.affiliate_status, "other_tag");
+assert.equal(classify(bookSource, bookUrl.replace("B0HBJ6BKVZ","B0H8WJ25GS") + "?tag=kokeniwa-22", origin, null, bookMeta).params.placement, undefined);
+
 // Compare only known campaign cohorts, without recording raw query or item IDs.
 const social = "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_vocab_uscpa&utm_content=legacy-w42";
 assert.deepEqual(referralCohort("/vocab/uscpa/", social), {
