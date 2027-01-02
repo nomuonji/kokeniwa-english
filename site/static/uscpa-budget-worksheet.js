@@ -24,6 +24,9 @@
     if (!panel || !result) return;
     const inputs = Array.from(panel.querySelectorAll("input[name]"));
     const reset = panel.querySelector("[data-budget-reset]");
+    const course = inputs.find(input => input.name === "course");
+    const presetStatus = document.getElementById("uscpa-budget-preset-status");
+    const presets = Array.from(panel.querySelectorAll("[data-course-yen]"));
     const yenFormat = new Intl.NumberFormat("ja-JP", {maximumFractionDigits: 0});
     const usdFormat = new Intl.NumberFormat("ja-JP", {maximumFractionDigits: 2});
     function update() {
@@ -33,9 +36,23 @@
         ? `概算 ${yenFormat.format(total.yen)} 円（ドル建て費用 ${usdFormat.format(total.usd)} ドルを含む）`
         : "すべての項目に有効な金額を入力すると概算を表示します。";
     }
-    panel.addEventListener("input", update);
+    presets.forEach(button => {
+      button.addEventListener("click", () => {
+        const amount = button.dataset.courseYen;
+        if (!course || !/^\d+$/.test(amount) || !Number.isSafeInteger(Number(amount)) || Number(amount) > 1000000000) return;
+        course.value = amount;
+        if (presetStatus) presetStatus.textContent = button.dataset.courseName + " の通常受講料を入力しました。ほかの費用も確認してください。";
+        update();
+      });
+      button.disabled = false;
+    });
+    panel.addEventListener("input", event => {
+      if (event.target === course && presetStatus) presetStatus.textContent = "";
+      update();
+    });
     reset.addEventListener("click", () => {
       inputs.forEach(input => { input.value = input.defaultValue; });
+      if (presetStatus) presetStatus.textContent = "";
       update();
     });
     reset.disabled = false;
