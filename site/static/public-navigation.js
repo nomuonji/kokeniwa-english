@@ -150,6 +150,7 @@
     if(source==="/blog/uscpa-eligibility-cost/" && url.protocol==="https:"){
       const sources = {
         "https://www.abitus.co.jp/uscpa/entry/tuition/":"abitus_uscpa",
+        "https://www.abitus.co.jp/information/uscpa/general_cb.html":"abitus_uscpa_campaign",
         "https://cpa-net.jp/course/uscpa/info/uscpa_courseoutline/":"cpa_uscpa"
       };
       const offer=sources[url.origin+url.pathname];

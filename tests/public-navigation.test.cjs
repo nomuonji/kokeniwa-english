@@ -30,6 +30,7 @@ assert.equal(guide.name,"uscpa_guide_open");
 assert.ok(!JSON.stringify(guide).includes("secret"));
 for(const [url,id] of [
  ["https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret","abitus_uscpa"],
+ ["https://www.abitus.co.jp/information/uscpa/general_cb.html?private=secret","abitus_uscpa_campaign"],
  ["https://cpa-net.jp/course/uscpa/info/uscpa_courseoutline/","cpa_uscpa"]
 ]){
  const hit=classify("/blog/uscpa-eligibility-cost/",url,origin);
