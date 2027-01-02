@@ -6,7 +6,7 @@ def budget_worksheet():
 <section class="note-box uscpa-budget" id="budget-worksheet" aria-labelledby="budget-heading">
   <h2 id="budget-heading">USCPA予算メモ</h2>
   <p>見積書や公式料金を入力すると、概算を計算できます。未確認の項目は空欄にし、
-  かからないと確認できた項目は 0 と入力してください。入力内容は送信・保存されません。</p>
+  かからないと確認できた項目は 0 と入力してください。未入力の項目がある間は入力済みの小計を通貨別に表示します。入力内容は送信・保存されません。</p>
   <div id="uscpa-budget-fields">
     <fieldset>
       <legend>講座の通常受講料を入力</legend>
