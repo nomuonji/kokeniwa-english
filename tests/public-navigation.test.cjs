@@ -173,3 +173,36 @@ assert.equal(journeyHits[0][1],"course_source_click");
 assert.equal(journeyHits[0][2].referral_topic,"uscpa");
 assert.ok(!JSON.stringify(journeyHits).includes("secret"));
 console.log("Revenue click after internal navigation OK");
+
+const ownedUs="/blog/uscpa-eligibility-cost/";
+const ownedLegal="/blog/legal-english-contract-terms/";
+const ownedQuery="?utm_source=threads&utm_medium=social&utm_campaign=owned_threads_otonano_reset&utm_content=run-12.candidate_34";
+const legalQuery=ownedQuery.replace("otonano_reset","velvetrain8");
+const ownedUsCohort={referral_source:"threads",referral_kind:"guide",referral_topic:"uscpa-eligibility-cost",referral_variant:"owned"};
+const ownedLegalCohort={...ownedUsCohort,referral_topic:"legal-english-contract-terms"};
+assert.deepEqual(referralCohort(ownedUs,ownedQuery),ownedUsCohort);
+assert.deepEqual(referralCohort(ownedLegal,legalQuery),ownedLegalCohort);
+for(const [path,query] of [
+  [ownedLegal,ownedQuery], [ownedUs,legalQuery],
+  [ownedUs,ownedQuery+"&utm_content=run.other"],
+  [ownedUs,ownedQuery.replace("run-12.candidate_34","private@example.com")],
+  [ownedUs,ownedQuery.replace("threads","other")],
+  ["/blog/other/",ownedQuery]
+]) assert.equal(referralCohort(path,query),null);
+savedValues.clear();
+assert.deepEqual(visitCohort(ownedUs,ownedQuery+"&private=secret","https://www.threads.com/",origin,storage,1000),ownedUsCohort);
+assert.deepEqual(visitCohort("/books/","",origin+ownedUs,origin,storage,2000),ownedUsCohort);
+for(const secret of ["run-12","candidate_34","private","secret"]) assert.ok(![...savedValues.values()].join().includes(secret));
+assert.equal(visitCohort("/books/","", "https://other.test/",origin,storage,3000),null);
+journeyHits.length=0;
+openPage(ownedUs,ownedQuery+"&private=secret","https://www.threads.com/",origin+"/books/#book-uscpa");
+assert.equal(journeyHits[0][1],"book_detail_open");
+assert.equal(journeyHits[0][2].referral_topic,"uscpa-eligibility-cost");
+assert.ok(!JSON.stringify(journeyHits).includes("candidate_34"));
+journeyHits.length=0;
+openPage(ownedLegal,legalQuery,"https://www.threads.com/","https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=kokeniwa-22");
+assert.equal(journeyHits[0][1],"book_store_click");
+assert.equal(journeyHits[0][2].referral_topic,"legal-english-contract-terms");
+assert.equal(journeyHits[1][1],"book_affiliate_click");
+assert.ok(!JSON.stringify(journeyHits).includes("kokeniwa-22"));
+console.log("Owned Threads guide attribution and private token exclusion OK");
