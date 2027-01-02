@@ -27,6 +27,11 @@ assert.equal(classify("/blog/uscpa-eligibility-cost/",ad.replace(".net/",".net.e
 assert.equal(classify("/blog/uscpa-eligibility-cost/",ad,origin),null);
 const guide=classify("/blog/accounting-english-basics/","/blog/uscpa-eligibility-cost/?private=secret",origin);
 assert.equal(guide.name,"uscpa_guide_open");
+const vocabGuide=classify("/vocab/uscpa/","/blog/uscpa-eligibility-cost/?private=secret",origin);
+assert.equal(vocabGuide.name,"uscpa_guide_open");
+assert.equal(vocabGuide.params.source_section,"vocab");
+assert.ok(!JSON.stringify(vocabGuide).includes("secret"));
+assert.equal(classify("/vocab/legal/","/blog/uscpa-eligibility-cost/",origin),null);
 assert.ok(!JSON.stringify(guide).includes("secret"));
 for(const [url,id] of [
  ["https://www.abitus.co.jp/uscpa/entry/tuition/?private=secret","abitus_uscpa"],
