@@ -11,7 +11,7 @@ from pathlib import Path
 
 from lib.render import esc
 from lib import structure_practice
-from lib.affiliate import uscpa_book_cta
+from lib.affiliate import legal_book_cta, uscpa_book_cta
 from lib.uscpa_budget import budget_worksheet
 from lib.uscpa_course import uscpa_course_ad
 from templates import layout
@@ -234,7 +234,12 @@ def render_article(cfg, article, related=()):
         "/blog/accounting-english-basics/": "accounting-article",
         "/blog/uscpa-eligibility-cost/": "eligibility-guide",
     }.get(path)
-    book_cta = uscpa_book_cta(book_placement) if book_placement else ""
+    legal_placement = {
+        "/blog/legal-english-contract-terms/": "legal-contract-article",
+        "/blog/legal-english-first-steps/": "legal-first-steps-article",
+    }.get(path)
+    book_cta = (uscpa_book_cta(book_placement) if book_placement else
+                legal_book_cta(legal_placement) if legal_placement else "")
     guide = path == "/blog/uscpa-eligibility-cost/"
     course_ad = (uscpa_course_ad(cfg["base_url"], "eligibility-guide") if guide else
                  uscpa_course_ad(cfg["base_url"]) if path == "/blog/accounting-english-basics/" else "")
