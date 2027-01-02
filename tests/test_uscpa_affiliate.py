@@ -120,6 +120,8 @@ class LegalAffiliateTest(unittest.TestCase):
         self.assertIn('data-affiliate-placement="legal-vocab"', legal)
         self.assertNotIn('data-affiliate-placement="legal-vocab"', uscpa)
         self.assertIn('data-affiliate-placement="uscpa-vocab"', uscpa)
+        self.assertIn('href="/blog/uscpa-eligibility-cost/"', uscpa)
+        self.assertNotIn('href="/blog/uscpa-eligibility-cost/"', legal)
 
 
 if __name__ == "__main__":
