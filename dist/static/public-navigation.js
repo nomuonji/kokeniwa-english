@@ -13,6 +13,23 @@
   // item IDs, arbitrary query parameters, or the affiliate tracking key.
   function referralCohort(source, search) {
     if (typeof source !== "string" || typeof search !== "string" || search.length > 1024) return null;
+    let query;
+    try { query = new URLSearchParams(search); } catch (_) { return null; }
+    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+    if (keys.some(key => query.getAll(key).length !== 1) ||
+        query.get("utm_source") !== "threads" || query.get("utm_medium") !== "social") return null;
+    // The owned-content router uses a reviewed runId.candidateId token. Retain
+    // only the known guide and account cohort, never the token itself.
+    const guides = {
+      "/blog/uscpa-eligibility-cost/": {campaign:"owned_threads_otonano_reset", topic:"uscpa-eligibility-cost"},
+      "/blog/legal-english-contract-terms/": {campaign:"owned_threads_velvetrain8", topic:"legal-english-contract-terms"}
+    };
+    if (Object.prototype.hasOwnProperty.call(guides, source)) {
+      const guide = guides[source];
+      if (query.get("utm_campaign") !== guide.campaign ||
+          !/^[a-z0-9_-]{1,80}\.[a-z0-9_-]{1,80}$/i.test(query.get("utm_content"))) return null;
+      return {referral_source:"threads", referral_kind:"guide", referral_topic:guide.topic, referral_variant:"owned"};
+    }
     let kind, topic, item;
     const words = /^\/(vocab|training)\/([a-z0-9-]+)\/$/.exec(source);
     const reading = /^\/reading\/(\d{1,9})\/$/.exec(source);
@@ -26,12 +43,7 @@
       topic = "reading";
       item = reading[1];
     } else return null;
-    let query;
-    try { query = new URLSearchParams(search); } catch (_) { return null; }
-    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-    if (keys.some(key => query.getAll(key).length !== 1) ||
-        query.get("utm_source") !== "threads" || query.get("utm_medium") !== "social" ||
-        query.get("utm_campaign") !== "kokeniwa_en_" + kind + "_" + topic) return null;
+    if (query.get("utm_campaign") !== "kokeniwa_en_" + kind + "_" + topic) return null;
     const content = /^(legacy|control|hook|quiz)-(w?\d{1,9})$/.exec(query.get("utm_content"));
     if (!content) return null;
     const variant = content[1], token = content[2];
@@ -49,11 +61,12 @@
     const topics = {
       vocab: ["uscpa", "legal"],
       training: ["news", "drama", "phrasal", "idioms", "eiken-pre1"],
-      reading: ["reading"]
+      reading: ["reading"],
+      guide: ["uscpa-eligibility-cost", "legal-english-contract-terms"]
     };
     if (typeof kind !== "string" || !Object.prototype.hasOwnProperty.call(topics, kind) ||
         !topics[kind].includes(topic)) return null;
-    const variants = kind !== "training" ? ["legacy"] :
+    const variants = kind === "guide" ? ["owned"] : kind !== "training" ? ["legacy"] :
       topic === "idioms" ? ["legacy", "control", "hook", "quiz"] : ["legacy", "control"];
     if (!variants.includes(variant)) return null;
     return {referral_source:"threads", referral_kind:kind, referral_topic:topic, referral_variant:variant};
