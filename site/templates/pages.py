@@ -1,6 +1,6 @@
 """トップ・SNS紹介・教材紹介・プライバシーポリシー・404。"""
 from lib.render import esc
-from lib.affiliate import (USCPA_ASIN, _AFFILIATE_NOTICE, KU_LANDING,
+from lib.affiliate import (LEGAL_ASIN, USCPA_ASIN, _AFFILIATE_NOTICE, KU_LANDING,
                            amazon_url, with_tag)
 from templates import blog as blog_tpl
 from templates import layout
@@ -340,7 +340,7 @@ KINDLE_BOOKS = [
         "volume": 2,
         "title": "法律英単語1000",
         "subtitle": "分野別・例文対訳つき",
-        "asin": "B0GYRD22QP",
+        "asin": LEGAL_ASIN,
         "price": "¥500",
         "cover": "/static/covers/legal.jpg",
         "icon": "⚖️",
