@@ -106,8 +106,8 @@
     if(url.origin===origin){
       if(source==="/blog/accounting-english-basics/" && url.pathname==="/blog/uscpa-eligibility-cost/")
         return {name:"uscpa_guide_open",params:{source_section:"blog",source_path:source}};
-      if(url.pathname==="/books/" && url.hash==="#book-uscpa" && source!=="/books/")
-        return {name:"book_detail_open",params:{source_section:category(source),source_path:source,destination:"/books/book-uscpa"}};
+      if(url.pathname==="/books/" && /^#book-(uscpa|legal)$/.test(url.hash) && source!=="/books/")
+        return {name:"book_detail_open",params:{source_section:category(source),source_path:source,destination:"/books/"+url.hash.slice(1)}};
       if(!publicPath(url.pathname)||url.pathname===source) {
         if(url.pathname===source && source==="/books/" && /^#book-(reading|uscpa|legal)$/.test(url.hash))
           return {name:"book_detail_open",params:{source_section:"books",destination:"/books/"+url.hash.slice(1)}};
@@ -131,14 +131,17 @@
         const params = {source_section:category(source),source_path:source,book_id:bookId,
           marketplace:url.hostname,affiliate_status:affiliateStatus};
         const placements = {
-          "accounting-article":"/blog/accounting-english-basics/",
-          "uscpa-vocab":"/vocab/uscpa/",
-          "eligibility-guide":"/blog/uscpa-eligibility-cost/"
+          "accounting-article":{source:"/blog/accounting-english-basics/",book:"uscpa",id:"B0HBJ6BKVZ"},
+          "uscpa-vocab":{source:"/vocab/uscpa/",book:"uscpa",id:"B0HBJ6BKVZ"},
+          "eligibility-guide":{source:"/blog/uscpa-eligibility-cost/",book:"uscpa",id:"B0HBJ6BKVZ"},
+          "legal-vocab":{source:"/vocab/legal/",book:"legal",id:"B0GYRD22QP"},
+          "legal-contract-article":{source:"/blog/legal-english-contract-terms/",book:"legal",id:"B0GYRD22QP"},
+          "legal-first-steps-article":{source:"/blog/legal-english-first-steps/",book:"legal",id:"B0GYRD22QP"}
         };
-        if (affiliateStatus === "site_tag" && bookId === "B0HBJ6BKVZ" &&
-            bookPlacement && bookPlacement.book === "uscpa" &&
-            Object.prototype.hasOwnProperty.call(placements, bookPlacement.placement) &&
-            placements[bookPlacement.placement] === source) {
+        const expected = bookPlacement && Object.prototype.hasOwnProperty.call(placements, bookPlacement.placement)
+          ? placements[bookPlacement.placement] : null;
+        if (affiliateStatus === "site_tag" && expected && expected.id === bookId &&
+            expected.book === bookPlacement.book && expected.source === source) {
           params.placement = bookPlacement.placement;
         }
         return {name:"book_store_click",params};
