@@ -109,15 +109,17 @@ const sandbox = {
 };
 vm.runInNewContext(fs.readFileSync(require.resolve("../site/static/public-navigation.js"), "utf8"), sandbox);
 handlers.click({target:{closest:() => anchor}, defaultPrevented:false});
-assert.equal(hits.length, 1);
+assert.equal(hits.length, 2);
 assert.equal(hits[0][1], "book_store_click");
+assert.equal(hits[1][1], "book_affiliate_click");
+assert.deepEqual(hits[1][2], hits[0][2]);
 assert.equal(hits[0][2].referral_topic, "uscpa");
 assert.equal(hits[0][2].affiliate_status, "site_tag");
 assert.equal(hits[0][2].placement, "uscpa-vocab");
 assert.equal(hits[0][2].page_location, "https://en.kokeniwa.net/vocab/uscpa/");
 for (const secret of ["private", "secret", "w42", "utm_"]) assert.ok(!JSON.stringify(hits).includes(secret));
 handlers.auxclick({button:2, target:{closest:() => anchor}});
-assert.equal(hits.length, 1);
+assert.equal(hits.length, 2);
 console.log("Threads revenue cohort attribution and query privacy OK");
 
 const {visitCohort}=require("../site/static/public-navigation.js");
