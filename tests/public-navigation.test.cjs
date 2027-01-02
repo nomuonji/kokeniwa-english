@@ -54,6 +54,22 @@ assert.equal(classify("/blog/accounting-english-basics/","/books/#book-unknown",
 console.log("Public navigation events: route safety, product identity and query exclusion OK");
 
 
+// Distinguish a site-tagged link from ordinary store navigation without sending the tag.
+const bookUrl = "https://www.amazon.co.jp/dp/B0HBJ6BKVZ";
+const bookSource = "/blog/uscpa-eligibility-cost/";
+const bookMeta = {book:"uscpa", placement:"eligibility-guide"};
+const tagged = classify(bookSource, bookUrl + "?tag=kokeniwa-22&private=secret", origin, null, bookMeta);
+assert.equal(tagged.params.affiliate_status, "site_tag");
+assert.equal(tagged.params.placement, "eligibility-guide");
+assert.ok(!JSON.stringify(tagged).includes("kokeniwa-22"));
+assert.ok(!JSON.stringify(tagged).includes("secret"));
+assert.equal(classify(bookSource, bookUrl, origin, null, bookMeta).params.affiliate_status, "untagged");
+assert.equal(classify(bookSource, bookUrl + "?tag=another", origin, null, bookMeta).params.affiliate_status, "other_tag");
+assert.equal(classify(bookSource, bookUrl + "?tag=kokeniwa-22&tag=another", origin, null, bookMeta).params.affiliate_status, "ambiguous_tag");
+assert.equal(classify(bookSource, bookUrl + "?tag=kokeniwa-22", origin, null, {book:"uscpa",placement:"uscpa-vocab"}).params.placement, undefined);
+assert.equal(classify(bookSource, bookUrl.replace("co.jp","com") + "?tag=kokeniwa-22", origin, null, bookMeta).params.affiliate_status, "other_tag");
+assert.equal(classify(bookSource, bookUrl.replace("B0HBJ6BKVZ","B0H8WJ25GS") + "?tag=kokeniwa-22", origin, null, bookMeta).params.placement, undefined);
+
 // Compare only known campaign cohorts, without recording raw query or item IDs.
 const social = "?utm_source=threads&utm_medium=social&utm_campaign=kokeniwa_en_vocab_uscpa&utm_content=legacy-w42";
 assert.deepEqual(referralCohort("/vocab/uscpa/", social), {
@@ -82,7 +98,8 @@ for (const [path, query] of [
 const vm = require("node:vm");
 const fs = require("node:fs");
 const handlers = {}, hits = [];
-const anchor = {href:"https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=private", closest:() => null};
+const anchor = {href:"https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=kokeniwa-22&private=secret",
+  dataset:{affiliateBook:"uscpa", affiliatePlacement:"uscpa-vocab"}, closest:() => null};
 const main = {contains:a => a === anchor, addEventListener:(name, fn) => {handlers[name] = fn;}};
 const sandbox = {
   URL, URLSearchParams, KokeniwaAnalyticsEnabled:true,
@@ -92,13 +109,17 @@ const sandbox = {
 };
 vm.runInNewContext(fs.readFileSync(require.resolve("../site/static/public-navigation.js"), "utf8"), sandbox);
 handlers.click({target:{closest:() => anchor}, defaultPrevented:false});
-assert.equal(hits.length, 1);
+assert.equal(hits.length, 2);
 assert.equal(hits[0][1], "book_store_click");
+assert.equal(hits[1][1], "book_affiliate_click");
+assert.deepEqual(hits[1][2], hits[0][2]);
 assert.equal(hits[0][2].referral_topic, "uscpa");
+assert.equal(hits[0][2].affiliate_status, "site_tag");
+assert.equal(hits[0][2].placement, "uscpa-vocab");
 assert.equal(hits[0][2].page_location, "https://en.kokeniwa.net/vocab/uscpa/");
 for (const secret of ["private", "secret", "w42", "utm_"]) assert.ok(!JSON.stringify(hits).includes(secret));
 handlers.auxclick({button:2, target:{closest:() => anchor}});
-assert.equal(hits.length, 1);
+assert.equal(hits.length, 2);
 console.log("Threads revenue cohort attribution and query privacy OK");
 
 const {visitCohort}=require("../site/static/public-navigation.js");

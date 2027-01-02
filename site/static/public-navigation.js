@@ -86,7 +86,7 @@
       return direct;
     }
   }
-  function classify(source, href, origin, placement) {
+  function classify(source, href, origin, placement, bookPlacement) {
     if (!publicPath(source)) return null;
     let url;
     try {url=new URL(href,new URL(source,origin));} catch (_) {return null;}
@@ -109,7 +109,27 @@
     }
     if(url.protocol==="https:"&&/^(?:www\.)?amazon\.(?:co\.jp|com)$/.test(url.hostname)){
       const match=url.pathname.match(/^\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/i);
-      if(match)return {name:"book_store_click",params:{source_section:category(source),source_path:source,book_id:match[1].toUpperCase(),marketplace:url.hostname}};
+      if (match) {
+        const bookId = match[1].toUpperCase();
+        const tags = url.searchParams.getAll("tag");
+        const affiliateStatus = tags.length > 1 ? "ambiguous_tag" :
+          !tags[0] ? "untagged" :
+          tags[0] === "kokeniwa-22" && /^(?:www\.)?amazon\.co\.jp$/.test(url.hostname) ? "site_tag" : "other_tag";
+        const params = {source_section:category(source),source_path:source,book_id:bookId,
+          marketplace:url.hostname,affiliate_status:affiliateStatus};
+        const placements = {
+          "accounting-article":"/blog/accounting-english-basics/",
+          "uscpa-vocab":"/vocab/uscpa/",
+          "eligibility-guide":"/blog/uscpa-eligibility-cost/"
+        };
+        if (affiliateStatus === "site_tag" && bookId === "B0HBJ6BKVZ" &&
+            bookPlacement && bookPlacement.book === "uscpa" &&
+            Object.prototype.hasOwnProperty.call(placements, bookPlacement.placement) &&
+            placements[bookPlacement.placement] === source) {
+          params.placement = bookPlacement.placement;
+        }
+        return {name:"book_store_click",params};
+      }
     }
     if(source==="/blog/uscpa-eligibility-cost/" && url.protocol==="https:"){
       const sources = {
@@ -146,12 +166,19 @@
     const a=event.target&&event.target.closest&&event.target.closest("a[href]");
     if(!a||!main.contains(a)||event.defaultPrevented)return;
     const section=a.closest("[data-course-placement]");
-    const hit=classify(source,a.href,root.location.origin,section&&section.dataset.coursePlacement);
+    const bookPlacement = a.dataset && {
+      book:a.dataset.affiliateBook, placement:a.dataset.affiliatePlacement
+    };
+    const hit=classify(source,a.href,root.location.origin,section&&section.dataset.coursePlacement,bookPlacement);
     if(hit) {
       const params={...hit.params,page_location:root.location.origin+source,transport_type:"beacon"};
       if(cohort && ["book_store_click","course_ad_click","course_source_click","book_detail_open","uscpa_guide_open"].includes(hit.name))
         Object.assign(params,cohort);
       root.gtag("event",hit.name,params);
+      // A separate GA4 event makes the site-tagged subset visible without
+      // requiring a custom dimension. It measures a click, never a sale.
+      if (hit.name === "book_store_click" && hit.params.affiliate_status === "site_tag")
+        root.gtag("event","book_affiliate_click",params);
     }
   }
   main.addEventListener("click",track);
