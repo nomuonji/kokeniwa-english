@@ -104,8 +104,8 @@
     let url;
     try {url=new URL(href,new URL(source,origin));} catch (_) {return null;}
     if(url.origin===origin){
-      if(source==="/blog/accounting-english-basics/" && url.pathname==="/blog/uscpa-eligibility-cost/")
-        return {name:"uscpa_guide_open",params:{source_section:"blog",source_path:source}};
+      if(["/blog/accounting-english-basics/","/vocab/uscpa/"].includes(source) && url.pathname==="/blog/uscpa-eligibility-cost/")
+        return {name:"uscpa_guide_open",params:{source_section:category(source),source_path:source}};
       if(url.pathname==="/books/" && /^#book-(uscpa|legal)$/.test(url.hash) && source!=="/books/")
         return {name:"book_detail_open",params:{source_section:category(source),source_path:source,destination:"/books/"+url.hash.slice(1)}};
       if(!publicPath(url.pathname)||url.pathname===source) {
