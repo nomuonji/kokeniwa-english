@@ -15,16 +15,34 @@ const fields = Object.entries(values).map(([name, value]) => ({
 }));
 const events = {};
 const reset = {disabled:true, addEventListener:(name,fn) => {events["reset-"+name]=fn;}};
+const presets = [
+  {dataset:{courseYen:"713900", courseName:"アビタス ライト"}, disabled:true},
+  {dataset:{courseYen:"429000", courseName:"CPA会計学院 レギュラー"}, disabled:true},
+  {dataset:{courseYen:"-1", courseName:"無効"}, disabled:true}
+].map((button, index) => ({...button, addEventListener:(name, fn) => {events["preset-"+index+"-"+name]=fn;}}));
 const panel = {
-  querySelectorAll:() => fields, querySelector:() => reset,
+  querySelectorAll:selector => selector === "input[name]" ? fields : presets, querySelector:() => reset,
   addEventListener:(name,fn) => {events[name]=fn;}
 };
 const result = {textContent:""};
-const document = {readyState:"complete", getElementById:id => id === "uscpa-budget-fields" ? panel : result};
+const presetStatus = {textContent:""};
+const document = {readyState:"complete", getElementById:id => id === "uscpa-budget-fields" ? panel : id === "uscpa-budget-preset-status" ? presetStatus : result};
 vm.runInNewContext(fs.readFileSync(require.resolve("../site/static/uscpa-budget-worksheet.js"), "utf8"),
   {document, Intl, module:{exports:{}}});
 assert.equal(reset.disabled, false);
 assert.match(result.textContent, /831,500/);
+assert.equal(presets[0].disabled, false);
+events["preset-0-click"]();
+assert.equal(fields.find(field => field.name === "course").value, "713900");
+assert.equal(fields.find(field => field.name === "units").value, "100000");
+assert.match(presetStatus.textContent, /アビタス/);
+assert.match(result.textContent, /1,245,400/);
+events["preset-1-click"]();
+assert.equal(fields.find(field => field.name === "course").value, "429000");
+events["preset-2-click"]();
+assert.equal(fields.find(field => field.name === "course").value, "429000");
+events.input({target:fields.find(field => field.name === "course")});
+assert.equal(presetStatus.textContent, "");
 events["reset-click"]();
 assert.match(result.textContent, /入力/);
 console.log("USCPA budget calculations and invalid inputs OK");
