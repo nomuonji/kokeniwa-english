@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "site"))
-from lib.affiliate import USCPA_ASIN, amazon_url, uscpa_book_cta
+from lib.affiliate import LEGAL_ASIN, USCPA_ASIN, amazon_url, legal_book_cta, uscpa_book_cta
 from lib.uscpa_course import approved_creative, course_ad_html, uscpa_course_ad
 
 
@@ -82,6 +82,44 @@ class UscpaCourseAdTest(unittest.TestCase):
         offer = json.loads(OFFER_FILE.read_text(encoding="utf-8"))
         if offer["status"] == "pending":
             self.assertEqual(uscpa_course_ad(self.SITE), "")
+
+
+class LegalAffiliateTest(unittest.TestCase):
+    def test_contextual_links_and_disclosure(self):
+        for placement in ("legal-vocab", "legal-contract-article", "legal-first-steps-article"):
+            with self.subTest(placement=placement):
+                html = legal_book_cta(placement)
+                parser = Links()
+                parser.feed(html)
+                direct = [a for a in parser.links if a.get("data-affiliate-placement") == placement]
+                self.assertEqual(len(direct), 1)
+                self.assertEqual(direct[0]["href"], amazon_url(LEGAL_ASIN))
+                self.assertEqual(direct[0]["data-affiliate-book"], "legal")
+                self.assertTrue({"sponsored", "noopener"}.issubset(direct[0]["rel"].split()))
+                self.assertIn("Amazon.co.jp アソシエイト", html)
+                self.assertIn("/books/#book-legal", [a["href"] for a in parser.links])
+        with self.assertRaises(ValueError):
+            legal_book_cta("uscpa-vocab")
+
+    def test_only_related_pages_render_the_link(self):
+        import json
+        from lib import md
+        from templates import blog, vocab
+        root = Path(__file__).resolve().parents[1]
+        cfg = json.loads((root / "site_config.json").read_text(encoding="utf-8"))
+        cfg["build_version"] = "test"
+        for slug, placement in (("legal-english-contract-terms", "legal-contract-article"),
+                                ("legal-english-first-steps", "legal-first-steps-article")):
+            with self.subTest(slug=slug):
+                source = (root / "content" / "blog" / (slug + ".md")).read_text(encoding="utf-8")
+                meta, body = md.render_article(source)
+                html = blog.render_article(cfg, {**meta, "slug": slug, "html": body})
+                self.assertIn('data-affiliate-placement="' + placement + '"', html)
+        legal = vocab.render_trainer(cfg, "legal", {"contracts": [{}]})
+        uscpa = vocab.render_trainer(cfg, "uscpa", {"far": [{}]})
+        self.assertIn('data-affiliate-placement="legal-vocab"', legal)
+        self.assertNotIn('data-affiliate-placement="legal-vocab"', uscpa)
+        self.assertIn('data-affiliate-placement="uscpa-vocab"', uscpa)
 
 
 if __name__ == "__main__":
