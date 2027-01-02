@@ -175,6 +175,10 @@
       if(cohort && ["book_store_click","course_ad_click","course_source_click","book_detail_open","uscpa_guide_open"].includes(hit.name))
         Object.assign(params,cohort);
       root.gtag("event",hit.name,params);
+      // A separate GA4 event makes the site-tagged subset visible without
+      // requiring a custom dimension. It measures a click, never a sale.
+      if (hit.name === "book_store_click" && hit.params.affiliate_status === "site_tag")
+        root.gtag("event","book_affiliate_click",params);
     }
   }
   main.addEventListener("click",track);
