@@ -98,7 +98,8 @@ for (const [path, query] of [
 const vm = require("node:vm");
 const fs = require("node:fs");
 const handlers = {}, hits = [];
-const anchor = {href:"https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=private", closest:() => null};
+const anchor = {href:"https://www.amazon.co.jp/dp/B0HBJ6BKVZ?tag=kokeniwa-22&private=secret",
+  dataset:{affiliateBook:"uscpa", affiliatePlacement:"uscpa-vocab"}, closest:() => null};
 const main = {contains:a => a === anchor, addEventListener:(name, fn) => {handlers[name] = fn;}};
 const sandbox = {
   URL, URLSearchParams, KokeniwaAnalyticsEnabled:true,
@@ -111,6 +112,8 @@ handlers.click({target:{closest:() => anchor}, defaultPrevented:false});
 assert.equal(hits.length, 1);
 assert.equal(hits[0][1], "book_store_click");
 assert.equal(hits[0][2].referral_topic, "uscpa");
+assert.equal(hits[0][2].affiliate_status, "site_tag");
+assert.equal(hits[0][2].placement, "uscpa-vocab");
 assert.equal(hits[0][2].page_location, "https://en.kokeniwa.net/vocab/uscpa/");
 for (const secret of ["private", "secret", "w42", "utm_"]) assert.ok(!JSON.stringify(hits).includes(secret));
 handlers.auxclick({button:2, target:{closest:() => anchor}});
