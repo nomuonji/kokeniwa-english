@@ -208,3 +208,18 @@ assert.equal(journeyHits[1][2].referral_topic,"legal-english-contract-terms");
 assert.equal(journeyHits[2][1],"book_affiliate_click");
 assert.ok(!JSON.stringify(journeyHits).includes("kokeniwa-22"));
 console.log("Owned Threads guide attribution and private token exclusion OK");
+
+// Legal placements must match the product, book and actual source page.
+for(const [source,placement] of [
+  ["/vocab/legal/","legal-vocab"],
+  ["/blog/legal-english-contract-terms/","legal-contract-article"],
+  ["/blog/legal-english-first-steps/","legal-first-steps-article"]
+]) {
+  const url="https://www.amazon.co.jp/dp/B0GYRD22QP?tag=kokeniwa-22";
+  const meta={book:"legal",placement};
+  assert.equal(classify(source,url,origin,null,meta).params.placement,placement);
+  assert.equal(classify(source,url,origin,null,{book:"uscpa",placement}).params.placement,undefined);
+  assert.equal(classify(source,url.replace("B0GYRD22QP","B0HBJ6BKVZ"),origin,null,meta).params.placement,undefined);
+  assert.equal(classify("/blog/other/",url,origin,null,meta).params.placement,undefined);
+  assert.equal(classify(source,"/books/#book-legal",origin).params.destination,"/books/book-legal");
+}

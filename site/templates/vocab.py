@@ -12,7 +12,7 @@
   - フラッシュカードページは noindex（検索から単語一覧が丸見えになるのを防ぐ）
 """
 from lib import config
-from lib.affiliate import uscpa_book_cta
+from lib.affiliate import legal_book_cta, uscpa_book_cta
 from lib.render import esc
 from templates import layout
 
@@ -125,7 +125,8 @@ def render_trainer(cfg, set_key, by_subject):
                     f'<a href="{esc(sns["url"])}" rel="noopener" target="_blank">{esc(sns["handle"])}</a> '
                     f'で配信中。流れてきた語をここで復習できます。</div>')
 
-    book_cta = uscpa_book_cta("uscpa-vocab") if set_key == "uscpa" else ""
+    book_cta = (uscpa_book_cta("uscpa-vocab") if set_key == "uscpa" else
+                legal_book_cta("legal-vocab") if set_key == "legal" else "")
     content = f"""
 <h1>{esc(vset["title"])}フラッシュカード</h1>
 <p class="lead">全{total}語を科目ごとに学べます。表示中の科目から検索し、カードをめくって意味を確認。

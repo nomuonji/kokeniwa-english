@@ -1,9 +1,10 @@
-"""Amazon Associates links and contextual USCPA book guidance."""
+"""Amazon Associates links and contextual book guidance."""
 from html import escape
 
 ASSOCIATE_TAG = "kokeniwa-22"
 KU_LANDING = "https://www.amazon.co.jp/kindle-dbs/hz/subscribe/ku"
 USCPA_ASIN = "B0HBJ6BKVZ"
+LEGAL_ASIN = "B0GYRD22QP"
 _AFFILIATE_NOTICE = (
     '<p class="affiliate-note">※ 当サイトは Amazon.co.jp アソシエイトとして、'
     '適格販売により収入を得ています。</p>'
@@ -39,6 +40,23 @@ def uscpa_book_cta(placement):
   <p><a class="follow-btn" href="{url}" rel="sponsored noopener" target="_blank"
         data-affiliate-placement="{placement}" data-affiliate-book="uscpa">Amazonで教材を見る ↗</a>
      <a href="/books/#book-uscpa">収録内容・読者特典を確認する →</a></p>
+  {_AFFILIATE_NOTICE}
+</section>
+"""
+
+
+def legal_book_cta(placement):
+    """Show the matching legal vocabulary book only on related learning pages."""
+    if placement not in ("legal-vocab", "legal-contract-article", "legal-first-steps-article"):
+        raise ValueError("Unknown legal placement")
+    url = escape(amazon_url(LEGAL_ASIN), quote=True)
+    return f"""
+<section class="note-box" aria-label="法律英単語の教材">
+  <strong>法律英単語を例文と対訳で復習する</strong>
+  <p>契約や会社法など10分野の英単語を例文で確認したい方へ。KokeniwaのKindle版『法律英単語1000』に定訳と例文の和訳を収録しています。</p>
+  <p><a class="follow-btn" href="{url}" rel="sponsored noopener" target="_blank"
+        data-affiliate-placement="{placement}" data-affiliate-book="legal">Amazonで教材を見る ↗</a>
+     <a href="/books/#book-legal">収録内容・読者特典を確認する →</a></p>
   {_AFFILIATE_NOTICE}
 </section>
 """
